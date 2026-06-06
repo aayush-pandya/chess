@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://b32lt5qt1uqql" path="res://images/black_pieces/bn.png" id="12_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://b6vwkosk3jvf2" path="res://images/black_pieces/bb.png" id="13_264po"]
 [ext_resource type="Texture2D" uid="uid://uek5reti5exy" path="res://images/other/hint_circle.png" id="14_1kice"]
+[ext_resource type="Script" uid="uid://bn3gv7eiveftj" path="res://scripts/board_wrapper.cs" id="16_ca42v"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yqjtg"]
 animations = [{
@@ -123,3 +124,6 @@ tile_set = SubResource("TileSet_264po")
 
 [node name="HintLayer" type="TileMapLayer" parent="." unique_id=1974327071]
 tile_set = SubResource("TileSet_js0lu")
+
+[node name="BoardWrapper" type="Node2D" parent="." unique_id=445276386]
+script = ExtResource("16_ca42v")

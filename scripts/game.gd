@@ -2,10 +2,10 @@ extends Node2D
 
 @onready var piece_layer: TileMapLayer = $PieceLayer
 @onready var hint_layer: TileMapLayer = $HintLayer
+@onready var board_wrapper: Node2D = $BoardWrapper
 
 func _ready() -> void:
-	set_pieces("PNBRQKPPpnbrqkppPNBRQKPPpnbrqkppPNBRQKPPpnbrqkppPNBRQKPPpnbrqkpp")
-
+	set_pieces("PPPPppppNNNNnnnnBBBBbbbbRRRRrrrrQQQQqqqqKKKKkkkk               p")
 
 func _process(delta: float) -> void:
 	pass
@@ -15,7 +15,7 @@ func set_pieces(position):
 	var column = 0
 	
 	for i in range(64):
-		row = int(floor(i / 8))
+		row = 7 - int(floor(i / 8))
 		column = i % 8
 		
 		var coords = Vector2i(column, row)

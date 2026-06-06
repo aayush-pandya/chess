@@ -13,14 +13,13 @@ config_version=5
 config/name="chess"
 config/description="chess"
 run/main_scene="uid://ig4xt0d1kjln"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.6", "C#", "Forward Plus")
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [display]
 
 window/size/viewport_width=1120
-window/size/viewport_height=1120
 
 [dotnet]
 
