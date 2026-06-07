@@ -3,9 +3,81 @@ extends Node2D
 @onready var piece_layer: TileMapLayer = $PieceLayer
 @onready var hint_layer: TileMapLayer = $HintLayer
 @onready var board_wrapper: Node2D = $BoardWrapper
+@onready var piece_holder: Node2D = $PieceHolder
+
+var piece = preload("res://scenes/piece.tscn")
+
+var tile_size = 140
+var starting_position = "rnbqkbnrpppppppp                                PPPPPPPPRNBQKBNR"
+var start = [
+	0b01100,
+	0b01100,
+	0b01100,
+	0b01100,
+	0b01100,
+	0b01100,
+	0b01100,
+	0b01100,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+	0b01000,
+]
 
 func _ready() -> void:
-	set_pieces("PPPPppppNNNNnnnnBBBBbbbbRRRRrrrrQQQQqqqqKKKKkkkk               p")
+	set_pieces(start)
 
 func _process(delta: float) -> void:
 	pass
@@ -15,24 +87,29 @@ func set_pieces(position):
 	var column = 0
 	
 	for i in range(64):
-		row = 7 - int(floor(i / 8))
-		column = i % 8
+		if position[i] & 7 == 0:
+			continue
 		
-		var coords = Vector2i(column, row)
+		row = 8 - int(floor(i / 8))
+		column = (i % 8) + 1
+		var coords = Vector2i((column * tile_size) - tile_size / 2, (row * tile_size) - tile_size / 2)
 		
 		var piece_id = -1
-		match position[i]:
-			"P": piece_id = 1
-			"N": piece_id = 2
-			"B": piece_id = 3
-			"R": piece_id = 4
-			"Q": piece_id = 5
-			"K": piece_id = 6
-			"p": piece_id = 7
-			"n": piece_id = 8
-			"b": piece_id = 9
-			"r": piece_id = 10
-			"q": piece_id = 11
-			"k": piece_id = 12
+		var piece_type = position[i] & 7 # last three bits (...--111)
+		var piece_color = position[i] & 24 # two bits before the type (...11---)
 		
-		piece_layer.set_cell(coords, piece_id, Vector2i(0, 0))
+		match piece_type:
+			0b001: piece_id = 1
+			0b010: piece_id = 2
+			0b011: piece_id = 3
+			0b100: piece_id = 4
+			0b101: piece_id = 5
+			0b110: piece_id = 6
+			0b111: piece_id = 7
+		
+		print(piece_id)
+		var instance = piece.instantiate()
+		piece_holder.add_child(instance)
+		instance.global_position = coords
+		instance.animation = str(piece_color)
+		instance.frame = piece_id - 1

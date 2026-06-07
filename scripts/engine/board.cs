@@ -21,6 +21,11 @@ public class Board
         board = new int[64];
     }
 
+    public int[] GetBoard() // not a copy
+    {
+        return board;
+    }
+
     // ignores whether or not its legal
     public void MakeMove(int StartingSquare, int EndingSquare, int? promotionPieceType)
     {
@@ -41,6 +46,4 @@ public class Board
     {
         board[targetSquare] = emptySquare;
     }
-
-    
 }

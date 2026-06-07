@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Chess;
+using System.Linq;
 
 public partial class board_wrapper : Node
 {
@@ -20,8 +21,10 @@ public partial class board_wrapper : Node
 		
 	}
 
-	public String GetBoard()
+	public Godot.Collections.Array<int> GetBoard()
 	{
-		return "";
+		Godot.Collections.Array<int> gdBoard = new Godot.Collections.Array<int>();
+		foreach (int piece in board.GetBoard()) gdBoard.Append(piece);
+		return gdBoard;
 	}
 }

@@ -115,6 +115,9 @@ sources/0 = SubResource("TileSetAtlasSource_v2yb1")
 [node name="Game" type="Node2D" unique_id=1222237744]
 script = ExtResource("1_ir15t")
 
+[node name="BoardWrapper" type="Node2D" parent="." unique_id=445276386]
+script = ExtResource("16_ca42v")
+
 [node name="BoardImages" type="AnimatedSprite2D" parent="." unique_id=959545003]
 position = Vector2(560, 560)
 sprite_frames = SubResource("SpriteFrames_yqjtg")
@@ -122,8 +125,7 @@ sprite_frames = SubResource("SpriteFrames_yqjtg")
 [node name="PieceLayer" type="TileMapLayer" parent="." unique_id=251453955]
 tile_set = SubResource("TileSet_264po")
 
+[node name="PieceHolder" type="Node2D" parent="." unique_id=336088116]
+
 [node name="HintLayer" type="TileMapLayer" parent="." unique_id=1974327071]
 tile_set = SubResource("TileSet_js0lu")
-
-[node name="BoardWrapper" type="Node2D" parent="." unique_id=445276386]
-script = ExtResource("16_ca42v")
