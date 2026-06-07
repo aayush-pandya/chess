@@ -20,10 +20,15 @@ config/icon="res://icon.svg"
 [display]
 
 window/size/viewport_width=1120
+window/size/viewport_height=1120
 
 [dotnet]
 
 project/assembly_name="chess"
+
+[global_group]
+
+squares=""
 
 [input]
 

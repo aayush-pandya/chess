@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://b6vwkosk3jvf2" path="res://images/black_pieces/bb.png" id="13_264po"]
 [ext_resource type="Texture2D" uid="uid://uek5reti5exy" path="res://images/other/hint_circle.png" id="14_1kice"]
 [ext_resource type="Script" uid="uid://bn3gv7eiveftj" path="res://scripts/board_wrapper.cs" id="16_ca42v"]
+[ext_resource type="PackedScene" uid="uid://dnl07tumudt35" path="res://scenes/square.tscn" id="17_rysoc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yqjtg"]
 animations = [{
@@ -114,18 +115,284 @@ sources/0 = SubResource("TileSetAtlasSource_v2yb1")
 
 [node name="Game" type="Node2D" unique_id=1222237744]
 script = ExtResource("1_ir15t")
+metadata/_edit_lock_ = true
 
 [node name="BoardWrapper" type="Node2D" parent="." unique_id=445276386]
 script = ExtResource("16_ca42v")
+metadata/_edit_lock_ = true
 
 [node name="BoardImages" type="AnimatedSprite2D" parent="." unique_id=959545003]
 position = Vector2(560, 560)
 sprite_frames = SubResource("SpriteFrames_yqjtg")
+metadata/_edit_lock_ = true
 
 [node name="PieceLayer" type="TileMapLayer" parent="." unique_id=251453955]
 tile_set = SubResource("TileSet_264po")
+metadata/_edit_lock_ = true
 
 [node name="PieceHolder" type="Node2D" parent="." unique_id=336088116]
+metadata/_edit_lock_ = true
 
 [node name="HintLayer" type="TileMapLayer" parent="." unique_id=1974327071]
 tile_set = SubResource("TileSet_js0lu")
+metadata/_edit_lock_ = true
+
+[node name="SquarePoses" type="Node2D" parent="." unique_id=1730808124]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Square" parent="SquarePoses" unique_id=1613880529 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(70, 70)
+
+[node name="Square2" parent="SquarePoses" unique_id=592359962 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(70, 210)
+
+[node name="Square3" parent="SquarePoses" unique_id=479091022 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(70, 350)
+
+[node name="Square4" parent="SquarePoses" unique_id=321966942 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(70, 490)
+
+[node name="Square5" parent="SquarePoses" unique_id=610925678 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(70, 630)
+
+[node name="Square6" parent="SquarePoses" unique_id=505701939 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(70, 770)
+
+[node name="Square7" parent="SquarePoses" unique_id=2012031220 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(70, 910)
+
+[node name="Square8" parent="SquarePoses" unique_id=2076037802 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(70, 1050)
+
+[node name="Square9" parent="SquarePoses" unique_id=548738033 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(210, 70)
+
+[node name="Square10" parent="SquarePoses" unique_id=692679588 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(210, 210)
+
+[node name="Square11" parent="SquarePoses" unique_id=2110770264 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(210, 350)
+
+[node name="Square12" parent="SquarePoses" unique_id=810262230 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(210, 490)
+
+[node name="Square13" parent="SquarePoses" unique_id=1712759214 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(210, 630)
+
+[node name="Square14" parent="SquarePoses" unique_id=516914933 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(210, 770)
+
+[node name="Square15" parent="SquarePoses" unique_id=544009208 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(210, 910)
+
+[node name="Square16" parent="SquarePoses" unique_id=1748336034 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(210, 1050)
+
+[node name="Square17" parent="SquarePoses" unique_id=869290011 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(350, 70)
+
+[node name="Square18" parent="SquarePoses" unique_id=1265062252 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(350, 210)
+
+[node name="Square19" parent="SquarePoses" unique_id=2137276111 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(350, 350)
+
+[node name="Square20" parent="SquarePoses" unique_id=2146708128 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(350, 490)
+
+[node name="Square21" parent="SquarePoses" unique_id=1976845986 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(350, 630)
+
+[node name="Square22" parent="SquarePoses" unique_id=1892300922 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(350, 770)
+
+[node name="Square23" parent="SquarePoses" unique_id=2136208275 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(350, 910)
+
+[node name="Square24" parent="SquarePoses" unique_id=1602928046 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(350, 1050)
+
+[node name="Square25" parent="SquarePoses" unique_id=179644529 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(490, 70)
+
+[node name="Square26" parent="SquarePoses" unique_id=825402303 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(490, 210)
+
+[node name="Square27" parent="SquarePoses" unique_id=1316225648 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(490, 350)
+
+[node name="Square28" parent="SquarePoses" unique_id=309055648 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(490, 490)
+
+[node name="Square29" parent="SquarePoses" unique_id=671361961 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(490, 630)
+
+[node name="Square30" parent="SquarePoses" unique_id=2000010736 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(490, 770)
+
+[node name="Square31" parent="SquarePoses" unique_id=983910275 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(490, 910)
+
+[node name="Square32" parent="SquarePoses" unique_id=35822030 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(490, 1050)
+
+[node name="Square33" parent="SquarePoses" unique_id=1707426793 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(630, 70)
+
+[node name="Square34" parent="SquarePoses" unique_id=1324636719 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(630, 210)
+
+[node name="Square35" parent="SquarePoses" unique_id=60351597 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(630, 350)
+
+[node name="Square36" parent="SquarePoses" unique_id=1100207871 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(630, 490)
+
+[node name="Square37" parent="SquarePoses" unique_id=1001129871 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(630, 630)
+
+[node name="Square38" parent="SquarePoses" unique_id=1379120221 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(630, 770)
+
+[node name="Square39" parent="SquarePoses" unique_id=1919793338 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(630, 910)
+
+[node name="Square40" parent="SquarePoses" unique_id=1980438594 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(630, 1050)
+
+[node name="Square41" parent="SquarePoses" unique_id=1657360120 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(770, 70)
+
+[node name="Square42" parent="SquarePoses" unique_id=2099591934 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(770, 210)
+
+[node name="Square43" parent="SquarePoses" unique_id=1287825854 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(770, 350)
+
+[node name="Square44" parent="SquarePoses" unique_id=339161707 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(770, 490)
+
+[node name="Square45" parent="SquarePoses" unique_id=1359399362 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(770, 630)
+
+[node name="Square46" parent="SquarePoses" unique_id=740504188 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(770, 770)
+
+[node name="Square47" parent="SquarePoses" unique_id=673324295 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(770, 910)
+
+[node name="Square48" parent="SquarePoses" unique_id=1649668086 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(770, 1050)
+
+[node name="Square49" parent="SquarePoses" unique_id=600221420 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(910, 70)
+
+[node name="Square50" parent="SquarePoses" unique_id=1075836674 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(910, 210)
+
+[node name="Square51" parent="SquarePoses" unique_id=2040490602 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(910, 350)
+
+[node name="Square52" parent="SquarePoses" unique_id=1398141937 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(910, 490)
+
+[node name="Square53" parent="SquarePoses" unique_id=1687909034 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(910, 630)
+
+[node name="Square54" parent="SquarePoses" unique_id=2077355706 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(910, 770)
+
+[node name="Square55" parent="SquarePoses" unique_id=1019620354 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(910, 910)
+
+[node name="Square56" parent="SquarePoses" unique_id=1726963157 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(910, 1050)
+
+[node name="Square57" parent="SquarePoses" unique_id=210340965 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(1050, 70)
+
+[node name="Square58" parent="SquarePoses" unique_id=511032760 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(1050, 210)
+
+[node name="Square59" parent="SquarePoses" unique_id=253425574 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(1050, 350)
+
+[node name="Square60" parent="SquarePoses" unique_id=1618939416 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(1050, 490)
+
+[node name="Square61" parent="SquarePoses" unique_id=759993587 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(1050, 630)
+
+[node name="Square62" parent="SquarePoses" unique_id=1159954269 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(1050, 770)
+
+[node name="Square63" parent="SquarePoses" unique_id=630157366 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(1050, 910)
+
+[node name="Square64" parent="SquarePoses" unique_id=1077353245 instance=ExtResource("17_rysoc")]
+top_level = true
+position = Vector2(1050, 1050)
