@@ -1,7 +1,6 @@
 using Godot;
 using System;
 using Chess;
-using System.Linq;
 
 public partial class board_wrapper : Node
 {
@@ -14,6 +13,14 @@ public partial class board_wrapper : Node
 
 	public override void _Process(double delta)
 	{
+	}
+
+	public bool MakeMove(Move move) 
+	{
+
+		board.MakeMove(move);
+
+		return true;
 	}
 
 	public void SetBoard(String fromCoord, String toCoord)

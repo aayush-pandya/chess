@@ -1,5 +1,6 @@
 using System;
 using Chess;
+
 using static Chess.Piece;
 
 namespace Chess;
