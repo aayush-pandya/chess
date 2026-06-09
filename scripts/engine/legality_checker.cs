@@ -101,6 +101,7 @@ public static class LegalityChecker
         {
             boardClass.MakeMove(move);
             // undo move after checking stuff
+            boardClass.UndoMove();
             return true;
         }
 

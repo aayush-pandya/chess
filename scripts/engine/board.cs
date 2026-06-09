@@ -1,5 +1,6 @@
 using System;
 using Chess;
+using System.Collections.Generic;
 
 using static Chess.Piece;
 
@@ -8,9 +9,13 @@ namespace Chess;
 public class Board
 {
 	public static int[] board;
-    public static int halfmoveClock = 0;
-    public static int fullmoveClock = 1;
-    public static int? enpassantSquare = null;
+
+	public static List<int[]> boardHistory = new List<int[]>();
+	public static List<ushort> clockHistory = new List<ushort>();
+
+	// first 8 bits for halfmove clock
+	// second 8 btis for fullmove clock
+	public static ushort clocks = 0b0000000000000001;
 
     public Board()
     {
@@ -30,13 +35,24 @@ public class Board
     // ignores whether or not its legal
     public void MakeMove(Move move)
     {
+		int[] newBoard = (int[])board.Clone();
+		boardHistory.Add(newBoard);
+		clockHistory.Add(clocks);
+
         int pieceType;
         if (move.promotionPieceType == null) pieceType = board[move.startingSquare];
         else pieceType = move.promotionPieceType;
 
         board[move.targetSquare] = pieceType;
         board[move.startingSquare] = emptySquare;
+
+		// update clocks
     }
+
+	public void UndoMove()
+	{
+		
+	}
 
     public void AddPiece(int targetSquare, int pieceType)
     {

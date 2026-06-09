@@ -12,4 +12,6 @@ public static class Piece
 
     public const int White = 8;
     public const int Black = 16;
+
+    public const int isEnpassantSquare = 32;
 }
