@@ -91,12 +91,16 @@ public static class LegalityChecker
         }
         else if (pieceType == King)
         {
-            //
+            int[] neighbors = GetSurroundingIndicies(startingSquare);
+            legalMoves.AddRange(neighbors);
         }
 
         legalMoves.RemoveAll(index => index == -1); // out of bounds indicies
+
         if (legalMoves.Contains(targetSquare))
         {
+            boardClass.MakeMove(move);
+            // undo move after checking stuff
             return true;
         }
 
