@@ -31,7 +31,7 @@ public partial class board_wrapper : Node
 	public Godot.Collections.Array<int> GetBoard()
 	{
 		Godot.Collections.Array<int> gdBoard = new Godot.Collections.Array<int>();
-		foreach (int piece in board.GetBoard()) gdBoard.Append(piece);
+		foreach (int piece in board.GetBoard()) gdBoard.Add(piece);
 		return gdBoard;
 	}
 }

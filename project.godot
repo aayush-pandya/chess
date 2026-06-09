@@ -29,6 +29,7 @@ project/assembly_name="chess"
 [global_group]
 
 squares=""
+pieces=""
 
 [input]
 

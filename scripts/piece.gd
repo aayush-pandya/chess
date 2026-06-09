@@ -5,11 +5,13 @@ extends AnimatedSprite2D
 var selected = false
 var current_square # only for drag and drop
 var squares = []
+var pieces = []
 var tile_size = 140
 var select_first = true
 
 func _ready():
 	squares = get_tree().get_nodes_in_group("squares")
+	pieces = get_tree().get_nodes_in_group("pieces")
 
 func select_shortest():
 	var shortest_dist = tile_size / 2
@@ -22,7 +24,8 @@ func select_shortest():
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if Input.is_action_pressed("click"):
-		selected = true
+		if pieces.all(func(piece): return !piece.selected):
+			selected = true
 
 func _physics_process(delta: float) -> void:
 	if select_first:

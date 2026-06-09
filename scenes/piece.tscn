@@ -66,7 +66,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_qmp8p"]
 radius = 50.0
 
-[node name="Piece" type="AnimatedSprite2D" unique_id=313614608]
+[node name="Piece" type="AnimatedSprite2D" unique_id=313614608 groups=["pieces"]]
 sprite_frames = SubResource("SpriteFrames_qmp8p")
 animation = &"8"
 script = ExtResource("13_7gvqu")
