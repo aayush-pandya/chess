@@ -76,15 +76,18 @@ public static class LegalityChecker
         }
         else if (pieceType == Bishop)
         {
-            //
+            var bishopMoves = GetSlidingMoves(board, startingSquare, bishopDirections);
+            legalMoves.AddRange(bishopMoves);
         }
         else if (pieceType == Rook)
         {
-            //
+            var rookMoves = GetSlidingMoves(board, startingSquare, rookDirections);
+            legalMoves.AddRange(rookMoves);
         }
         else if (pieceType == Queen)
         {
-            //
+            var queenMoves = GetSlidingMoves(board, startingSquare, queenDirections);
+            legalMoves.AddRange(queenMoves);
         }
         else if (pieceType == King)
         {
@@ -148,7 +151,7 @@ public static class LegalityChecker
         return moves;
     }
 
-    public List<int> GetSlidingMoves(int index, int[][] directions)
+    public static List<int> GetSlidingMoves(int[] intBoard, int index, int[][] directions)
     {
         // for bishop, rook, and queen
         var moves = new List<int>();
@@ -166,10 +169,10 @@ public static class LegalityChecker
 
                 if (newFile >= 0 && newFile < 8 && newRank >= 0 && newRank < 8)
                 {
-                    var tSpot = board[newPos];
-                    var sSpot = board[index];
-                    if (tSpot.Type == Empty) moves.Add(newPos);
-                    else if (tSpot.Color != sSpot.Color) { moves.Add(newPos); break; }
+                    var tSpot = intBoard[newPos];
+                    var sSpot = intBoard[index];
+                    if ((tSpot & 7) == emptySquare) moves.Add(newPos);
+                    else if ((tSpot & 24) != (sSpot & 24)) { moves.Add(newPos); break; }
                     else break;
                 }
                 else break;

@@ -51,6 +51,38 @@ public class Board
 
 public static class Square
 {
+    public static readonly int[][] knightDirections = [
+		[-1, 2], [1, 2],
+		[-2, 1], [2, 1],
+		[-1, -2], [1, -2],
+		[-2, -1], [2, -1]
+	];
+	
+	public static readonly int[][] bishopDirections = [
+		[-1, 1], // up and left
+		[1, 1], // up and right
+		[1, -1], // down and right
+		[-1, -1], // down and left
+	];
+
+	public static readonly int[][] rookDirections = [
+		[0, 1], // up
+		[1, 0], // right
+		[0, -1], // down
+		[-1, 0], // left
+	];
+
+    public static readonly int[][] queenDirections = [
+		[-1, 1], // up and left
+		[1, 1], // up and right
+		[1, -1], // down and right
+		[-1, -1], // down and left
+        [0, 1], // up
+		[1, 0], // right
+		[0, -1], // down
+		[-1, 0], // left
+	]; 
+
     public static int GetSquare(int file_index, int rank_index)
 	{
 		return file_index + (rank_index * 8);
