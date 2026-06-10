@@ -16,7 +16,8 @@ public class Board
 
 	// first 8 bits for halfmove clock
 	// second 8 bits for fullmove clock
-	public static ushort clocks = 0b0000000000000001;
+	public static ushort clocks = 0x1;
+    public static byte nextTurn = 8; // white, 16 is black
 
     public Board()
     {
@@ -36,10 +37,22 @@ public class Board
     // ignores whether or not its legal
     public void MakeMove(Move move)
     {
+        // save a copy of everything
 		int[] newBoard = (int[])board.Clone();
 		boardHistory.Add(newBoard);
 		clockHistory.Add(clocks);
 
+        // update clocks
+        ushort fullmoveClock = (ushort)(clocks & 0xFFFF);
+        ushort halfmoveClock = (ushort)(clocks >> 16);
+
+        halfmoveClock++;
+        if ((board[move.startingSquare] & 7) == Pawn || (board[move.targetSquare] & 7) != emptySquare) halfmoveClock = 0;
+		if (nextTurn == Black) fullmoveClock++;
+
+        clocks = (ushort)((halfmoveClock << 16) | fullmoveClock);
+
+        // move
         int pieceType;
         if (move.promotionPieceType == null) pieceType = board[move.startingSquare];
         else pieceType = move.promotionPieceType;
@@ -47,12 +60,16 @@ public class Board
         board[move.targetSquare] = pieceType;
         board[move.startingSquare] = emptySquare;
 
-		// update clocks
+        nextTurn ^= 24; // xor
     }
 
 	public void UndoMove()
 	{
-		
+		board = boardHistory[^1];
+		clocks = clockHistory[^1];
+		boardHistory.RemoveAt(boardHistory.Count - 1);
+		clockHistory.RemoveAt(clockHistory.Count - 1);
+        nextTurn ^= 24; // toggles the turn
 	}
 
     public void AddPiece(int targetSquare, int pieceType)
