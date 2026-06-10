@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Chess;
 
 using static Chess.Piece;
@@ -9,39 +10,18 @@ namespace Chess;
 
 public static class LegalityChecker
 {
-    public static bool IsLegal(Board boardClass, Move move)
+    public static List<int> GeneratePseudoLegalMoves(Board boardClass, int startingSquare)
     {
         int[] board = boardClass.GetBoard();
-
-        int startingSquare = move.startingSquare;
-        int targetSquare = move.targetSquare;
+        var moves = new List<int>();
 
         int pieceType = board[startingSquare] & 7;
         int pieceColor = board[startingSquare] & 24;
 
-        bool isCapture = !((board[targetSquare] & 7) == emptySquare);
-
-        List<int> legalMoves = new List<int>();
-
         // can't move an empty square
         if (pieceType == emptySquare)
         {
-            return false;
-        }
-
-        if (isCapture)
-        {
-            // can't capture your own piece
-            if (pieceColor == (board[targetSquare] & 24))
-            {
-                return false;
-            }
-
-            // can't capture a king
-            if ((board[targetSquare] & 7) == King)
-            {
-                return false;
-            }
+            return moves;
         }
 
         if (pieceType == Pawn)
@@ -50,62 +30,82 @@ public static class LegalityChecker
 
             if (pieceColor == White)
             {
-                legalMoves.Add(neighbors[1]);
-
-                if (isCapture)
-                {
-                    legalMoves.Add(neighbors[0]);
-                    legalMoves.Add(neighbors[2]);
-                }
+                moves.Add(neighbors[1]);
+                if ((board[neighbors[0]] & 7) != emptySquare) moves.Add(neighbors[0]);
+                if ((board[neighbors[2]] & 7) != emptySquare) moves.Add(neighbors[2]);
             }
             else
             {
-                legalMoves.Add(neighbors[7]);
-
-                if (isCapture)
-                {
-                    legalMoves.Add(neighbors[6]);
-                    legalMoves.Add(neighbors[8]);
-                }
+                moves.Add(neighbors[7]);
+                if ((board[neighbors[6]] & 7) != emptySquare) moves.Add(neighbors[6]);
+                if ((board[neighbors[8]] & 7) != emptySquare) moves.Add(neighbors[8]);
             }
         }
         else if (pieceType == Knight)
         {
             int[] LMoves = GetKnightMoves(startingSquare);
-            legalMoves.AddRange(LMoves);
+            moves.AddRange(LMoves);
         }
         else if (pieceType == Bishop)
         {
             var bishopMoves = GetSlidingMoves(board, startingSquare, bishopDirections);
-            legalMoves.AddRange(bishopMoves);
+            moves.AddRange(bishopMoves);
         }
         else if (pieceType == Rook)
         {
             var rookMoves = GetSlidingMoves(board, startingSquare, rookDirections);
-            legalMoves.AddRange(rookMoves);
+            moves.AddRange(rookMoves);
         }
         else if (pieceType == Queen)
         {
             var queenMoves = GetSlidingMoves(board, startingSquare, queenDirections);
-            legalMoves.AddRange(queenMoves);
+            moves.AddRange(queenMoves);
         }
         else if (pieceType == King)
         {
             int[] neighbors = GetSurroundingIndicies(startingSquare);
-            legalMoves.AddRange(neighbors);
+            moves.AddRange(neighbors);
         }
 
-        legalMoves.RemoveAll(index => index == -1); // out of bounds indicies
+        moves.RemoveAll(index => index == -1); // out of bounds indicies from king and pawn
 
-        if (legalMoves.Contains(targetSquare))
+        return moves;
+    }
+
+    public static bool IsLegal(Board boardClass, Move move)
+    {
+        int[] board = boardClass.GetBoard();
+
+        int startingSquare = move.startingSquare;
+        int targetSquare = move.targetSquare;
+
+        var pseudoLegalMoves = GeneratePseudoLegalMoves(boardClass, startingSquare);
+
+        // no moves so a move can't be legal
+        if (pseudoLegalMoves.Count == 0) return false;
+
+        int pieceColor = board[startingSquare] & 24;
+        bool isCapture = !((board[targetSquare] & 7) == emptySquare);
+
+        if (isCapture)
         {
-            boardClass.MakeMove(move);
-            // undo move after checking stuff
-            boardClass.UndoMove();
-            return true;
+            // can't capture your own piece
+            if (pieceColor == (board[targetSquare] & 24)) return false;
+
+            // can't capture a king
+            if ((board[targetSquare] & 7) == King) return false;
         }
 
-        return false;
+        // check if move is in list of legal moves
+        if (!pseudoLegalMoves.Contains(targetSquare)) return false;
+
+        // check that the king won't be in check after the move
+        int kingSquare = Array.IndexOf(board, King | pieceColor);
+        boardClass.MakeMove(move);
+        if (GenerateAttackers(board, kingSquare).Count == 0) return false;
+        boardClass.UndoMove();
+
+        return true;
     }
 
     public static int[] GetSurroundingIndicies(int index)
@@ -185,5 +185,14 @@ public static class LegalityChecker
         }
 
         return moves;
+    }
+
+    public static List<int> GenerateAttackers(int[] intBoard, int kingSquare)
+    {
+        var attackers = new List<int>();
+
+
+
+        return attackers;
     }
 }
