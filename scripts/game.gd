@@ -25,6 +25,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+func piece_moved():
+	for piece_node in get_tree().get_nodes_in_group("pieces"):
+		pass
+	
+	#var grid_pos = piece_layer.local_to_map(piece_node.global_position)
+	#print(grid_pos)
+
 func set_pieces(position):
 	var row = 7
 	var column = 0
@@ -33,9 +40,9 @@ func set_pieces(position):
 		if position[i] & 7 == 0:
 			continue
 		
-		row = 8 - int(floor(i / 8))
+		row = 8 - int(floor(i / 8.0))
 		column = (i % 8) + 1
-		var coords = Vector2i((column * tile_size) - tile_size / 2, (row * tile_size) - tile_size / 2)
+		var coords = Vector2i((column * tile_size) - tile_size / 2.0, (row * tile_size) - tile_size / 2.0)
 		
 		var piece_id = -1
 		var piece_type = position[i] & 7 # last three bits (...--111)

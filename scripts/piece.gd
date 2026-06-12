@@ -2,6 +2,8 @@ extends AnimatedSprite2D
 
 # drag and drop the pieces
 
+signal moved
+
 var selected = false
 var current_square # only for drag and drop
 var squares = []
@@ -14,7 +16,7 @@ func _ready():
 	pieces = get_tree().get_nodes_in_group("pieces")
 
 func select_shortest():
-	var shortest_dist = tile_size / 2
+	var shortest_dist = tile_size / 2.0
 	
 	for child in squares:
 		var distance = global_position.distance_to(child.global_position)
@@ -24,7 +26,7 @@ func select_shortest():
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if Input.is_action_pressed("click"):
-		if pieces.all(func(piece): return !piece.selected):
+		if get_tree().get_nodes_in_group("pieces").all(func(piece): return !piece.selected):
 			selected = true
 
 func _physics_process(delta: float) -> void:
@@ -41,3 +43,4 @@ func _input(event):
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 			selected = false
 			select_shortest()
+			emit_signal("moved")

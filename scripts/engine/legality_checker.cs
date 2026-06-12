@@ -72,6 +72,17 @@ public static class LegalityChecker
         return moves;
     }
 
+    public static List<int> GenerateAttackers(int[] intBoard, int kingSquare)
+    {
+        var attackers = new List<int>();
+
+        foreach (int piece in intBoard)
+        {
+        }
+
+        return attackers;
+    }
+
     public static bool IsLegal(Board boardClass, Move move)
     {
         int[] board = boardClass.GetBoard();
@@ -187,12 +198,4 @@ public static class LegalityChecker
         return moves;
     }
 
-    public static List<int> GenerateAttackers(int[] intBoard, int kingSquare)
-    {
-        var attackers = new List<int>();
-
-
-
-        return attackers;
-    }
 }
