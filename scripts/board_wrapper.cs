@@ -1,11 +1,11 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using Chess;
 
 using static Chess.LegalityChecker;
 using static Chess.Square;
 using static Chess.Piece;
-using System.Collections.Generic;
 
 public partial class board_wrapper : Node
 {
@@ -22,9 +22,9 @@ public partial class board_wrapper : Node
 		Move move = new Move(startingSquare, targetSquare, promotionPieceType);
 		if (!IsLegal(board, move)) return false;
 
+		board.ClearBoardFlags(isEnpassantSquare);
 		if ((Math.Abs(startingSquare - targetSquare) == 16) && (board.GetBoard()[startingSquare] & 7) == Pawn)
 		{
-			board.ClearBoardFlags(isEnpassantSquare);
 			board.SetFlag((startingSquare + targetSquare) / 2, isEnpassantSquare);
 		}
 

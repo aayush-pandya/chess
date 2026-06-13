@@ -30,40 +30,44 @@ public static class LegalityChecker
   
             if (pieceColor == White)
             {
-                if ((board[neighbors[1]] & 7) == emptySquare) moves.Add(neighbors[1]);
+                if ((board[neighbors[1]] & 7) == emptySquare) 
+                {
+                    moves.Add(neighbors[1]);
+                    doublePawnIndex = startingSquare - 16;
+                    if (((board[doublePawnIndex] & 7) == emptySquare) && (GetRankIndex(startingSquare) == 6)) moves.Add(doublePawnIndex);
+                }
 
                 if (neighbors[0] != -1)
                 {
                     if ((board[neighbors[0]] & 7) != emptySquare) moves.Add(neighbors[0]);
-                    if (((board[neighbors[0]] & 32) == 1) && ((board[neighbors[3]] & 7) == Pawn)) moves.Add(neighbors[0]);
+                    if (((board[neighbors[0]] & 32) == isEnpassantSquare) && ((board[neighbors[3]] & 7) == Pawn) && ((board[neighbors[3]] & 24) == Black)) moves.Add(neighbors[0]);
                 }
                 if (neighbors[2] != -1)
                 {
                     if ((board[neighbors[2]] & 7) != emptySquare) moves.Add(neighbors[2]);
-                    if (((board[neighbors[2]] & 32) == 1) && ((board[neighbors[5]] & 7) == Pawn)) moves.Add(neighbors[2]);
+                    if (((board[neighbors[2]] & 32) == isEnpassantSquare) && ((board[neighbors[5]] & 7) == Pawn) && ((board[neighbors[3]] & 24) == Black)) moves.Add(neighbors[2]);
                 }
-
-                doublePawnIndex = startingSquare - 16;
-                if (((board[doublePawnIndex] & 7) == emptySquare) && (GetRankIndex(startingSquare) == 6)) moves.Add(doublePawnIndex);
             }
             else
             {
-                if ((board[neighbors[7]] & 7) == emptySquare) moves.Add(neighbors[7]);
+                if ((board[neighbors[7]] & 7) == emptySquare) 
+                {
+                    moves.Add(neighbors[7]);
+                    doublePawnIndex = startingSquare + 16;
+                    if (((board[doublePawnIndex] & 7) == emptySquare) && (GetRankIndex(startingSquare) == 1)) moves.Add(doublePawnIndex);
+                }
 
                 if (neighbors[6] != -1)
                 {
                     if ((board[neighbors[6]] & 7) != emptySquare) moves.Add(neighbors[6]);
-                    if (((board[neighbors[6]] & 32) == 1) && ((board[neighbors[3]] & 7) == Pawn)) moves.Add(neighbors[6]);
+                    if (((board[neighbors[6]] & 32) == isEnpassantSquare) && ((board[neighbors[3]] & 7) == Pawn) && ((board[neighbors[3]] & 24) == White)) moves.Add(neighbors[6]);
                 }
 
                 if (neighbors[8] != -1)
                 {
                     if ((board[neighbors[8]] & 7) != emptySquare) moves.Add(neighbors[8]);
-                    if (((board[neighbors[8]] & 32) == 1) && ((board[neighbors[5]] & 7) == Pawn)) moves.Add(neighbors[8]);
+                    if (((board[neighbors[8]] & 32) == isEnpassantSquare) && ((board[neighbors[5]] & 7) == Pawn) && ((board[neighbors[3]] & 24) == White)) moves.Add(neighbors[8]);
                 }
-
-                doublePawnIndex = startingSquare + 16;
-                if (((board[doublePawnIndex] & 7) == emptySquare) && (GetRankIndex(startingSquare) == 1)) moves.Add(doublePawnIndex);
             }
         }
         else if (pieceType == Knight)

@@ -23,11 +23,6 @@ var start = [
 
 func _ready() -> void:
 	set_pieces(start)
-	
-	for piece_node in get_tree().get_nodes_in_group("pieces"):
-		piece_node.connect("clicked_on", show_hint_squares)
-		piece_node.connect("moved", piece_moved)
-		
 	board_wrapper.SetBoard(start)
 
 func piece_moved(node):
@@ -43,6 +38,10 @@ func piece_moved(node):
 
 	# snap piece back
 	if !legal: node.current_square = Vector2(starting_square.x - (tile_size / 2), starting_square.y - (tile_size / 2))
+	else: 
+		hint_layer.clear()
+		for piece in get_tree().get_nodes_in_group("pieces"): piece.queue_free()
+		set_pieces(board_wrapper.GetBoard())
 
 func show_hint_squares(node):
 	hint_layer.clear()
@@ -88,3 +87,6 @@ func set_pieces(position):
 		instance.animation = str(piece_color)
 		instance.frame = piece_id - 1
 		instance.add_to_group("pieces")
+		instance.connect("clicked_on", show_hint_squares)
+		instance.connect("moved", piece_moved)
+	
