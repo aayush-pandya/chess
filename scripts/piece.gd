@@ -6,6 +6,7 @@ signal moved
 
 var selected = false
 var current_square # only for drag and drop
+var previous_square # fro determining the moves
 var squares = []
 var pieces = []
 var tile_size = 140
@@ -32,6 +33,7 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 func _physics_process(delta: float) -> void:
 	if select_first:
 		select_shortest()
+		select_first = false
 	
 	if selected:
 		global_position = lerp(global_position, get_global_mouse_position(), delta * 25)
@@ -39,8 +41,11 @@ func _physics_process(delta: float) -> void:
 		global_position = lerp(global_position, current_square, delta * 10)
 
 func _input(event):
+	if !selected: return
+	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 			selected = false
+			previous_square = current_square
 			select_shortest()
-			emit_signal("moved")
+			moved.emit(self)

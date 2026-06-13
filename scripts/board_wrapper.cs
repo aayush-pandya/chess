@@ -19,18 +19,36 @@ public partial class board_wrapper : Node
 	// {
 	// }
 
+	public int GDConvertIndex(int posX, int posY, int tileSize)
+	{
+		// gd board coords to c#
+		return GetSquare(posX / tileSize, posY / tileSize) - 8 - 1;
+	}
+
 	public bool MakeMove(int startingSquare, int targetSquare, int promotionPieceType) 
 	{
+		GD.Print("Starting square :");
+		GD.Print(startingSquare);
+		GD.Print("target square :");
+		GD.Print(targetSquare);
+		
+
+		// move
 		Move move = new Move(startingSquare, targetSquare, promotionPieceType);
 		if (!IsLegal(board, move)) return false;
-		
+
 		board.MakeMove(move);
 		return true;
 	}
 
-	public void SetBoard(String fromCoord, String toCoord)
+	public void SetBoard(Godot.Collections.Array gdBoard)
 	{
-		
+		int index = 0;
+		foreach (int piece in gdBoard)
+		{
+			board.AddPiece(index, piece);
+			index++;
+		}
 	}
 
 	public Godot.Collections.Array<int> GetBoard()

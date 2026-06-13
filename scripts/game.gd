@@ -21,16 +21,28 @@ var start = [
 
 func _ready() -> void:
 	set_pieces(start)
+	
+	for piece_node in get_tree().get_nodes_in_group("pieces"):
+		piece_node.connect("moved", piece_moved)
 
 func _process(delta: float) -> void:
 	pass
 
-func piece_moved():
-	for piece_node in get_tree().get_nodes_in_group("pieces"):
-		pass
+func piece_moved(node):
+	var starting_square = snapped(node.previous_square, Vector2(tile_size, tile_size))
+	var current_square = snapped(node.current_square, Vector2(tile_size, tile_size))
+	print(starting_square, " to ", current_square)
 	
-	#var grid_pos = piece_layer.local_to_map(piece_node.global_position)
-	#print(grid_pos)
+	if starting_square == current_square: return # no move
+	var legal = board_wrapper.MakeMove(
+		board_wrapper.GDConvertIndex(starting_square.x, starting_square.y, tile_size), 
+		board_wrapper.GDConvertIndex(current_square.x, current_square.y, tile_size), 
+		0b01100 # rook temporarily
+	)
+	
+	if !legal: node.current_square = Vector2(starting_square.x - (tile_size / 2), starting_square.y - (tile_size / 2))
+	print("move was legal: ")
+	print(legal)
 
 func set_pieces(position):
 	var row = 7
@@ -57,10 +69,12 @@ func set_pieces(position):
 			0b110: piece_id = 6
 			0b111: piece_id = 7
 		
-		print(piece_id)
 		var instance = piece.instantiate()
 		piece_holder.add_child(instance)
+		
 		instance.global_position = coords
 		instance.animation = str(piece_color)
 		instance.frame = piece_id - 1
 		instance.add_to_group("pieces")
+		
+		board_wrapper.SetBoard(position)
