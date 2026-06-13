@@ -16,16 +16,6 @@ public partial class board_wrapper : Node
 		GD.Print("board wrapper connected");
 	}
 
-	// public override void _Process(double delta)
-	// {
-	// }
-
-	public int GDConvertIndex(int posX, int posY, int tileSize)
-	{
-		// gd board coords to c#
-		return GetSquare(posX / tileSize, posY / tileSize) - 8 - 1;
-	}
-
 	public bool MakeMove(int startingSquare, int targetSquare, int promotionPieceType) 
 	{
 		// move
@@ -34,11 +24,6 @@ public partial class board_wrapper : Node
 
 		board.MakeMove(move);
 		return true;
-	}
-
-	public Godot.Collections.Array<int> GetPseudoLegalMoves(int startingSquare)
-	{
-		return ArrayToGD(GeneratePseudoLegalMoves(board, startingSquare));
 	}
 
 	public void SetBoard(Godot.Collections.Array gdBoard)
@@ -57,9 +42,23 @@ public partial class board_wrapper : Node
 		return gdBoard;
 	}
 
+	public Godot.Collections.Array<int> GetPseudoLegalMoves(int startingSquare)
+	{
+		return ArrayToGD(GeneratePseudoLegalMoves(board, startingSquare));
+	}
+
+	// conversions between c# and godot
+
 	public Godot.Collections.Array<int> ArrayToGD(List<int> arr)
 	{
 		Godot.Collections.Array<int> gd = [.. arr];
 		return gd;
 	}
+
+	public int GDConvertIndex(int posX, int posY, int tileSize)
+	{
+		// gd board coords to c#
+		return GetSquare(posX / tileSize, posY / tileSize) - 8 - 1;
+	}
+
 }

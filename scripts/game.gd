@@ -27,9 +27,6 @@ func _ready() -> void:
 		
 	board_wrapper.SetBoard(start)
 
-func _process(delta: float) -> void:
-	pass
-
 func piece_moved(node):
 	var starting_square = snapped(node.previous_square, Vector2(tile_size, tile_size))
 	var current_square = snapped(node.current_square, Vector2(tile_size, tile_size))
