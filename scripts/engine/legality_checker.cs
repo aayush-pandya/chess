@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using Chess;
 
 using static Chess.Piece;
@@ -30,13 +29,13 @@ public static class LegalityChecker
 
             if (pieceColor == White)
             {
-                moves.Add(neighbors[1]);
+                if ((board[neighbors[1]] & 7) == emptySquare) moves.Add(neighbors[1]);
                 if ((board[neighbors[0]] & 7) != emptySquare) moves.Add(neighbors[0]);
                 if ((board[neighbors[2]] & 7) != emptySquare) moves.Add(neighbors[2]);
             }
             else
             {
-                moves.Add(neighbors[7]);
+                if ((board[neighbors[7]] & 7) == emptySquare) moves.Add(neighbors[7]);
                 if ((board[neighbors[6]] & 7) != emptySquare) moves.Add(neighbors[6]);
                 if ((board[neighbors[8]] & 7) != emptySquare) moves.Add(neighbors[8]);
             }
@@ -113,7 +112,7 @@ public static class LegalityChecker
         // check that the king won't be in check after the move
         int kingSquare = Array.IndexOf(board, King | pieceColor);
         boardClass.MakeMove(move);
-        if (GenerateAttackers(board, kingSquare).Count == 0) return false;
+        if (GenerateAttackers(board, kingSquare).Count > 0) return false;
         boardClass.UndoMove();
 
         return true;

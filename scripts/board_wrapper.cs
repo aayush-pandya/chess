@@ -5,6 +5,7 @@ using Chess;
 using static Chess.LegalityChecker;
 using static Chess.Square;
 using static Chess.Piece;
+using System.Collections.Generic;
 
 public partial class board_wrapper : Node
 {
@@ -31,7 +32,8 @@ public partial class board_wrapper : Node
 		GD.Print(startingSquare);
 		GD.Print("target square :");
 		GD.Print(targetSquare);
-		
+		GD.Print("oh no");
+		GD.Print(ArrayToGD(GeneratePseudoLegalMoves(board, startingSquare)));
 
 		// move
 		Move move = new Move(startingSquare, targetSquare, promotionPieceType);
@@ -55,5 +57,11 @@ public partial class board_wrapper : Node
 	{
 		Godot.Collections.Array<int> gdBoard = [.. board.GetBoard()];
 		return gdBoard;
+	}
+
+	public Godot.Collections.Array<int> ArrayToGD(List<int> arr)
+	{
+		Godot.Collections.Array<int> gd = [.. arr];
+		return gd;
 	}
 }

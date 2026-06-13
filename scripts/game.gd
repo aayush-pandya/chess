@@ -9,14 +9,14 @@ var piece = preload("res://scenes/piece.tscn")
 
 var tile_size = 140
 var start = [
-	0b01100, 0b01010, 0b01011, 0b01101, 0b01110, 0b01011, 0b01010, 0b01100,
+	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
+	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
+	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
+	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
+	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
+	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
 	0b01001, 0b01001, 0b01001, 0b01001, 0b01001, 0b01001, 0b01001, 0b01001,
-	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
-	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
-	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
-	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
-	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
-	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
+	0b01100, 0b01010, 0b01011, 0b01101, 0b01110, 0b01011, 0b01010, 0b01100,
 ]
 
 func _ready() -> void:
@@ -24,6 +24,8 @@ func _ready() -> void:
 	
 	for piece_node in get_tree().get_nodes_in_group("pieces"):
 		piece_node.connect("moved", piece_moved)
+		
+	board_wrapper.SetBoard(start)
 
 func _process(delta: float) -> void:
 	pass
@@ -52,7 +54,7 @@ func set_pieces(position):
 		if position[i] & 7 == 0:
 			continue
 		
-		row = 8 - int(floor(i / 8.0))
+		row = int(floor(i / 8.0)) + 1
 		column = (i % 8) + 1
 		var coords = Vector2i((column * tile_size) - tile_size / 2.0, (row * tile_size) - tile_size / 2.0)
 		
@@ -76,5 +78,3 @@ func set_pieces(position):
 		instance.animation = str(piece_color)
 		instance.frame = piece_id - 1
 		instance.add_to_group("pieces")
-		
-		board_wrapper.SetBoard(position)
