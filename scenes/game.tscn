@@ -134,6 +134,7 @@ metadata/_edit_lock_ = true
 metadata/_edit_lock_ = true
 
 [node name="HintLayer" type="TileMapLayer" parent="." unique_id=1974327071]
+z_index = 5
 tile_set = SubResource("TileSet_js0lu")
 metadata/_edit_lock_ = true
 

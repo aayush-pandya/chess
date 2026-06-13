@@ -54,7 +54,7 @@ public class Board
 
         // move
         int pieceType;
-        if (move.promotionPieceType == null) pieceType = board[move.startingSquare];
+        if ((move.promotionPieceType & 7) == 0) pieceType = board[move.startingSquare];
         else pieceType = move.promotionPieceType;
 
         board[move.targetSquare] = pieceType;

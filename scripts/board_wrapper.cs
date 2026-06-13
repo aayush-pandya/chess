@@ -28,19 +28,17 @@ public partial class board_wrapper : Node
 
 	public bool MakeMove(int startingSquare, int targetSquare, int promotionPieceType) 
 	{
-		GD.Print("Starting square :");
-		GD.Print(startingSquare);
-		GD.Print("target square :");
-		GD.Print(targetSquare);
-		GD.Print("oh no");
-		GD.Print(ArrayToGD(GeneratePseudoLegalMoves(board, startingSquare)));
-
 		// move
 		Move move = new Move(startingSquare, targetSquare, promotionPieceType);
 		if (!IsLegal(board, move)) return false;
 
 		board.MakeMove(move);
 		return true;
+	}
+
+	public Godot.Collections.Array<int> GetPseudoLegalMoves(int startingSquare)
+	{
+		return ArrayToGD(GeneratePseudoLegalMoves(board, startingSquare));
 	}
 
 	public void SetBoard(Godot.Collections.Array gdBoard)

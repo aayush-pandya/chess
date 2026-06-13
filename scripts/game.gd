@@ -39,12 +39,20 @@ func piece_moved(node):
 	var legal = board_wrapper.MakeMove(
 		board_wrapper.GDConvertIndex(starting_square.x, starting_square.y, tile_size), 
 		board_wrapper.GDConvertIndex(current_square.x, current_square.y, tile_size), 
-		0b01100 # rook temporarily
+		0b000000
 	)
 	
 	if !legal: node.current_square = Vector2(starting_square.x - (tile_size / 2), starting_square.y - (tile_size / 2))
 	print("move was legal: ")
 	print(legal)
+	#highlight_squares(board_wrapper.GetPseudoLegalMoves(board_wrapper.GDConvertIndex(starting_square.x, starting_square.y, tile_size)))
+#
+#func highlight_squares(squares):
+	#for square in squares:
+		#var y = int(floor((square + 9) / 8.0))
+		#var x = int((square + 9) % 8)
+		#
+		#hint_layer.set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
 
 func set_pieces(position):
 	var row = 7

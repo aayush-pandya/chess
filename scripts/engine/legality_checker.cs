@@ -30,14 +30,14 @@ public static class LegalityChecker
             if (pieceColor == White)
             {
                 if ((board[neighbors[1]] & 7) == emptySquare) moves.Add(neighbors[1]);
-                if ((board[neighbors[0]] & 7) != emptySquare) moves.Add(neighbors[0]);
-                if ((board[neighbors[2]] & 7) != emptySquare) moves.Add(neighbors[2]);
+                if (neighbors[0] != -1 && (board[neighbors[0]] & 7) != emptySquare) moves.Add(neighbors[0]);
+                if (neighbors[2] != -1 && (board[neighbors[2]] & 7) != emptySquare) moves.Add(neighbors[2]);
             }
             else
             {
                 if ((board[neighbors[7]] & 7) == emptySquare) moves.Add(neighbors[7]);
-                if ((board[neighbors[6]] & 7) != emptySquare) moves.Add(neighbors[6]);
-                if ((board[neighbors[8]] & 7) != emptySquare) moves.Add(neighbors[8]);
+                if (neighbors[6] != -1 && (board[neighbors[6]] & 7) != emptySquare) moves.Add(neighbors[6]);
+                if (neighbors[8] != -1 && (board[neighbors[8]] & 7) != emptySquare) moves.Add(neighbors[8]);
             }
         }
         else if (pieceType == Knight)
@@ -112,7 +112,10 @@ public static class LegalityChecker
         // check that the king won't be in check after the move
         int kingSquare = Array.IndexOf(board, King | pieceColor);
         boardClass.MakeMove(move);
-        if (GenerateAttackers(board, kingSquare).Count > 0) return false;
+        if (GenerateAttackers(board, kingSquare).Count > 0) {
+            boardClass.UndoMove();
+            return false;
+        }
         boardClass.UndoMove();
 
         return true;
@@ -148,6 +151,7 @@ public static class LegalityChecker
         ];
 
         int[] moves = new int[8];
+        Array.Fill(moves, -1);
 
         int oldRank = GetRankIndex(index);
         int oldFile = GetFileIndex(index);
