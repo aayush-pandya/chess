@@ -3,6 +3,7 @@ extends AnimatedSprite2D
 # drag and drop the pieces
 
 signal moved
+signal clicked_on
 
 var selected = false
 var current_square # only for drag and drop
@@ -29,10 +30,14 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 	if Input.is_action_pressed("click"):
 		if get_tree().get_nodes_in_group("pieces").all(func(piece): return !piece.selected):
 			selected = true
+	
+	if Input.is_action_just_pressed("click"):
+		clicked_on.emit(self)
 
 func _physics_process(delta: float) -> void:
 	if select_first:
 		select_shortest()
+		previous_square = current_square
 		select_first = false
 	
 	if selected:

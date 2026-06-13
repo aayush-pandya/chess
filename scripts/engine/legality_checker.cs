@@ -93,6 +93,7 @@ public static class LegalityChecker
         }
 
         moves.RemoveAll(index => index == -1); // out of bounds indicies from king and pawn
+        moves.RemoveAll(square => pieceColor == (board[square] & 24)); // eating your own piece
 
         return moves;
     }

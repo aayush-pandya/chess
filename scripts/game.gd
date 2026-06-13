@@ -25,6 +25,7 @@ func _ready() -> void:
 	set_pieces(start)
 	
 	for piece_node in get_tree().get_nodes_in_group("pieces"):
+		piece_node.connect("clicked_on", show_hint_squares)
 		piece_node.connect("moved", piece_moved)
 		
 	board_wrapper.SetBoard(start)
@@ -39,18 +40,21 @@ func piece_moved(node):
 		board_wrapper.GDConvertIndex(current_square.x, current_square.y, tile_size), 
 		0b000000
 	)
-	
-	#highlight_squares(board_wrapper.GetPseudoLegalMoves(board_wrapper.GDConvertIndex(starting_square.x, starting_square.y, tile_size)))
 
 	# snap piece back
 	if !legal: node.current_square = Vector2(starting_square.x - (tile_size / 2), starting_square.y - (tile_size / 2))
 
-#func highlight_squares(squares):
-	#for square in squares:
-		#var y = int(floor((square + 9) / 8.0))
-		#var x = int((square + 9) % 8)
-		#
-		#hint_layer.set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
+func show_hint_squares(node):
+	hint_layer.clear()
+	var square = snapped(node.previous_square, Vector2(tile_size, tile_size))
+	square = board_wrapper.GDConvertIndex(square.x, square.y, tile_size)
+	var legal_moves = board_wrapper.GetPseudoLegalMoves(square)
+	
+	for move in legal_moves:
+		var y = int(move / 8)
+		var x = int(move % 8)
+		
+		hint_layer.set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
 
 func set_pieces(position):
 	var row = 7

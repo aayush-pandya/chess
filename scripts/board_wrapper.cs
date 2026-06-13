@@ -24,6 +24,7 @@ public partial class board_wrapper : Node
 
 		if ((Math.Abs(startingSquare - targetSquare) == 16) && (board.GetBoard()[startingSquare] & 7) == Pawn)
 		{
+			board.ClearBoardFlags(isEnpassantSquare);
 			board.SetFlag((startingSquare + targetSquare) / 2, isEnpassantSquare);
 		}
 

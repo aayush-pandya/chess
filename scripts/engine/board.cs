@@ -86,4 +86,12 @@ public class Board
     {
         board[targetSquare] |= flag;
     }
+
+    public void ClearBoardFlags(int flag)
+    {
+        for (int i = 0; i < board.Length; i++)
+        {
+            board[i] -= flag;
+        }
+    }
 }
