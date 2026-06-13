@@ -5,12 +5,14 @@ extends Node2D
 @onready var board_wrapper: Node2D = $BoardWrapper
 @onready var piece_holder: Node2D = $PieceHolder
 
+@export var game_type = "normal"
+
 var piece = preload("res://scenes/piece.tscn")
 
 var tile_size = 140
 var start = [
-	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
-	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
+	0b10100, 0b10010, 0b10011, 0b10101, 0b10110, 0b10011, 0b10010, 0b10100,
+	0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001,
 	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
 	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
 	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
@@ -30,20 +32,19 @@ func _ready() -> void:
 func piece_moved(node):
 	var starting_square = snapped(node.previous_square, Vector2(tile_size, tile_size))
 	var current_square = snapped(node.current_square, Vector2(tile_size, tile_size))
-	print(starting_square, " to ", current_square)
-	
 	if starting_square == current_square: return # no move
+	
 	var legal = board_wrapper.MakeMove(
 		board_wrapper.GDConvertIndex(starting_square.x, starting_square.y, tile_size), 
 		board_wrapper.GDConvertIndex(current_square.x, current_square.y, tile_size), 
 		0b000000
 	)
 	
-	if !legal: node.current_square = Vector2(starting_square.x - (tile_size / 2), starting_square.y - (tile_size / 2))
-	print("move was legal: ")
-	print(legal)
 	#highlight_squares(board_wrapper.GetPseudoLegalMoves(board_wrapper.GDConvertIndex(starting_square.x, starting_square.y, tile_size)))
-#
+
+	# snap piece back
+	if !legal: node.current_square = Vector2(starting_square.x - (tile_size / 2), starting_square.y - (tile_size / 2))
+
 #func highlight_squares(squares):
 	#for square in squares:
 		#var y = int(floor((square + 9) / 8.0))

@@ -81,4 +81,9 @@ public class Board
     {
         board[targetSquare] = emptySquare;
     }
+
+    public void SetFlag(int targetSquare, int flag)
+    {
+        board[targetSquare] |= flag;
+    }
 }
