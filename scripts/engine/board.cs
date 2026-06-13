@@ -91,7 +91,7 @@ public class Board
     {
         for (int i = 0; i < board.Length; i++)
         {
-            board[i] -= flag;
+            board[i] &= ~flag;
         }
     }
 }

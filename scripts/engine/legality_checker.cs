@@ -45,7 +45,7 @@ public static class LegalityChecker
                 if (neighbors[2] != -1)
                 {
                     if ((board[neighbors[2]] & 7) != emptySquare) moves.Add(neighbors[2]);
-                    if (((board[neighbors[2]] & 32) == isEnpassantSquare) && ((board[neighbors[5]] & 7) == Pawn) && ((board[neighbors[3]] & 24) == Black)) moves.Add(neighbors[2]);
+                    if (((board[neighbors[2]] & 32) == isEnpassantSquare) && ((board[neighbors[5]] & 7) == Pawn) && ((board[neighbors[5]] & 24) == Black)) moves.Add(neighbors[2]);
                 }
             }
             else
@@ -102,15 +102,14 @@ public static class LegalityChecker
         return moves;
     }
 
-    public static List<int> GenerateAttackers(int[] intBoard, int kingSquare)
+    public static bool IsAttacked(Board boardClass, int squareAttacked)
     {
-        var attackers = new List<int>();
-
-        foreach (int piece in intBoard)
+        for (int square = 0; square < 64; square++)
         {
+            if (GeneratePseudoLegalMoves(boardClass, square).Contains(squareAttacked)) return true;
         }
 
-        return attackers;
+        return false;
     }
 
     public static bool IsLegal(Board boardClass, Move move)
@@ -141,9 +140,9 @@ public static class LegalityChecker
         if (!pseudoLegalMoves.Contains(targetSquare)) return false;
 
         // check that the king won't be in check after the move
-        int kingSquare = Array.IndexOf(board, King | pieceColor);
         boardClass.MakeMove(move);
-        if (GenerateAttackers(board, kingSquare).Count > 0) {
+        int kingSquare = Array.IndexOf(board, King | pieceColor);
+        if (IsAttacked(boardClass, kingSquare)) {
             boardClass.UndoMove();
             return false;
         }

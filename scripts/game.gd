@@ -4,6 +4,7 @@ extends Node2D
 @onready var hint_layer: TileMapLayer = $HintLayer
 @onready var board_wrapper: Node2D = $BoardWrapper
 @onready var piece_holder: Node2D = $PieceHolder
+@onready var promotion_popup: PopupPanel = $PromotionPopup
 
 @export var game_type = "normal"
 
@@ -29,6 +30,14 @@ func piece_moved(node):
 	var starting_square = snapped(node.previous_square, Vector2(tile_size, tile_size))
 	var current_square = snapped(node.current_square, Vector2(tile_size, tile_size))
 	if starting_square == current_square: return # no move
+	
+	#if node.frame == 0:
+		#if ((current_square.y / 140.0 == 1) and node.animation == str(8)) or ((current_square.y / 140.0 == 8) and node.animation == str(16)):
+			#var popup_position = Vector2(current_square.x, current_square.y + 140)
+			#promotion_popup.popup(Rect2(popup_position.x, popup_position.y, promotion_popup.rect_size.x, promotion_popup.rect_size.y))
+			#return # need a separate function for promotion
+	#
+	#print(current_square)
 	
 	var legal = board_wrapper.MakeMove(
 		board_wrapper.GDConvertIndex(starting_square.x, starting_square.y, tile_size), 

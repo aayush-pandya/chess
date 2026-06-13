@@ -397,3 +397,36 @@ position = Vector2(1050, 910)
 [node name="Square64" parent="SquarePoses" unique_id=1077353245 instance=ExtResource("17_rysoc")]
 top_level = true
 position = Vector2(1050, 1050)
+
+[node name="PromotionPopup" type="PopupPanel" parent="." unique_id=463103638]
+oversampling_override = 1.0
+title = "Select a promotion piece type:"
+position = Vector2i(0, 36)
+size = Vector2i(612, 156)
+borderless = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PromotionPopup" unique_id=93942542]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 608.0
+offset_bottom = 152.0
+
+[node name="QueenButton" type="Button" parent="PromotionPopup/HBoxContainer" unique_id=1653252827]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+icon = ExtResource("6_kvpfn")
+
+[node name="RookButton" type="Button" parent="PromotionPopup/HBoxContainer" unique_id=1365609519]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+icon = ExtResource("5_vtaks")
+
+[node name="KnightButton" type="Button" parent="PromotionPopup/HBoxContainer" unique_id=970977531]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+icon = ExtResource("3_gee14")
+
+[node name="BishopButton" type="Button" parent="PromotionPopup/HBoxContainer" unique_id=316558097]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+icon = ExtResource("4_0tnpc")
