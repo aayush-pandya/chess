@@ -35,7 +35,7 @@ public static class LegalityChecker
                 {
                     moves.Add(neighbors[1]);
                     doublePawnIndex = startingSquare - 16;
-                    if ((GetPieceType(board[doublePawnIndex]) == emptySquare) && (GetRankIndex(startingSquare) == 6)) moves.Add(doublePawnIndex);
+                    if ((GetRankIndex(startingSquare) == 6) && (GetPieceType(board[doublePawnIndex]) == emptySquare)) moves.Add(doublePawnIndex);
                 }
 
                 if (neighbors[0] != -1)
@@ -59,7 +59,7 @@ public static class LegalityChecker
                 {
                     moves.Add(neighbors[7]);
                     doublePawnIndex = startingSquare + 16;
-                    if ((GetPieceType(board[doublePawnIndex]) == emptySquare) && (GetRankIndex(startingSquare) == 1)) moves.Add(doublePawnIndex);
+                    if ((GetRankIndex(startingSquare) == 1) && (GetPieceType(board[doublePawnIndex]) == emptySquare)) moves.Add(doublePawnIndex);
                 }
 
                 if (neighbors[6] != -1)
@@ -160,16 +160,21 @@ public static class LegalityChecker
 
         // check that the king won't be in check after the move
         boardClass.MakeMove(move);
-        int kingSquare = Array.IndexOf(board, King | pieceColor);
-        if (kingSquare == -1)
+        int kingSquare = -1;
+        for (int i = 0; i < 64; i++)
         {
-            kingSquare = Array.IndexOf(board, kingSquare | pieceColor | hasMoved);
+            if (GetPieceType(board[i]) == King && GetPieceColor(board[i]) == pieceColor)
+            {
+                kingSquare = i;
+                break;
+            }
         }
 
         if (IsAttacked(boardClass, kingSquare)) {
             boardClass.UndoMove();
             return false;
         }
+
         boardClass.UndoMove();
 
         return true;
