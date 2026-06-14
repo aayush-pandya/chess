@@ -7,34 +7,8 @@ using static Chess.Square;
 
 namespace Chess;
 
-public class Board
+public partial class Board
 {
-	public static int[] board;
-
-	public static List<int[]> boardHistory = new List<int[]>();
-	public static List<ushort> clockHistory = new List<ushort>();
-
-	// first 8 bits for halfmove clock
-	// second 8 bits for fullmove clock
-	public static ushort clocks = 0x1;
-    public static byte nextTurn = 8; // white, 16 is black
-
-    public Board()
-    {
-        board = new int[64];
-    }
-
-    public void ClearBoard()
-    {
-        board = new int[64];
-    }
-
-    public int[] GetBoard()
-    {
-        return board; // not a copy
-    }
-
-    // ignores whether or not its legal
     public void MakeMove(Move move)
     {
         // save a copy of everything
@@ -52,13 +26,27 @@ public class Board
 
         clocks = (ushort)((halfmoveClock << 16) | fullmoveClock);
 
+        // remove en passanted piece
+        if ((GetPieceType(move.startingSquare) == Pawn) && ((move.targetSquare & 32) == isEnpassantSquare))
+        {
+            RemovePiece(GetSquare(GetFileIndex(move.targetSquare), GetRankIndex(move.startingSquare)));
+        }
+
         // move
+        ClearBoardFlags(isEnpassantSquare);
+		if ((Math.Abs(move.startingSquare - move.targetSquare) == 16) && GetPieceType(board[move.startingSquare]) == Pawn)
+		{
+			SetFlag((move.startingSquare + move.targetSquare) / 2, isEnpassantSquare);
+		}
+
         int pieceType;
-        if ((move.promotionPieceType & 7) == 0) pieceType = board[move.startingSquare];
+        if (GetPieceType(move.promotionPieceType) == emptySquare) pieceType = board[move.startingSquare];
         else pieceType = move.promotionPieceType;
 
         board[move.targetSquare] = pieceType;
         board[move.startingSquare] = emptySquare;
+        SetFlag(move.targetSquare, hasMoved);
+        RemoveFlag(move.startingSquare, hasMoved);
 
         nextTurn ^= 24; // xor
     }
@@ -71,27 +59,4 @@ public class Board
 		clockHistory.RemoveAt(clockHistory.Count - 1);
         nextTurn ^= 24; // toggles the turn
 	}
-
-    public void AddPiece(int targetSquare, int pieceType)
-    {
-        board[targetSquare] = pieceType;
-    }
-
-    public void RemovePiece(int targetSquare)
-    {
-        board[targetSquare] = emptySquare;
-    }
-
-    public void SetFlag(int targetSquare, int flag)
-    {
-        board[targetSquare] |= flag;
-    }
-
-    public void ClearBoardFlags(int flag)
-    {
-        for (int i = 0; i < board.Length; i++)
-        {
-            board[i] &= ~flag;
-        }
-    }
 }

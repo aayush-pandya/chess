@@ -14,8 +14,9 @@ public static class LegalityChecker
         int[] board = boardClass.GetBoard();
         var moves = new List<int>();
 
-        int pieceType = board[startingSquare] & 7;
-        int pieceColor = board[startingSquare] & 24;
+        int pieceType = GetPieceType(board[startingSquare]);
+        int pieceColor = GetPieceColor(board[startingSquare]);
+        bool hasPieceMoved = (board[startingSquare] & 64) == hasMoved;
 
         // can't move an empty square
         if (pieceType == emptySquare)
@@ -30,43 +31,51 @@ public static class LegalityChecker
   
             if (pieceColor == White)
             {
-                if ((board[neighbors[1]] & 7) == emptySquare) 
+                if (GetPieceType(board[neighbors[1]]) == emptySquare) 
                 {
                     moves.Add(neighbors[1]);
                     doublePawnIndex = startingSquare - 16;
-                    if (((board[doublePawnIndex] & 7) == emptySquare) && (GetRankIndex(startingSquare) == 6)) moves.Add(doublePawnIndex);
+                    if ((GetPieceType(board[doublePawnIndex]) == emptySquare) && (GetRankIndex(startingSquare) == 6)) moves.Add(doublePawnIndex);
                 }
 
                 if (neighbors[0] != -1)
                 {
-                    if ((board[neighbors[0]] & 7) != emptySquare) moves.Add(neighbors[0]);
-                    if (((board[neighbors[0]] & 32) == isEnpassantSquare) && ((board[neighbors[3]] & 7) == Pawn) && ((board[neighbors[3]] & 24) == Black)) moves.Add(neighbors[0]);
+                    if (GetPieceType(board[neighbors[0]]) != emptySquare) moves.Add(neighbors[0]);
+                    if (((board[neighbors[0]] & 32) == isEnpassantSquare) 
+                        && (GetPieceType(board[neighbors[3]]) == Pawn) 
+                        && (GetPieceColor(board[neighbors[3]]) == Black)) moves.Add(neighbors[0]);
                 }
                 if (neighbors[2] != -1)
                 {
-                    if ((board[neighbors[2]] & 7) != emptySquare) moves.Add(neighbors[2]);
-                    if (((board[neighbors[2]] & 32) == isEnpassantSquare) && ((board[neighbors[5]] & 7) == Pawn) && ((board[neighbors[5]] & 24) == Black)) moves.Add(neighbors[2]);
+                    if (GetPieceType(board[neighbors[2]]) != emptySquare) moves.Add(neighbors[2]);
+                    if (((board[neighbors[2]] & 32) == isEnpassantSquare) 
+                        && (GetPieceType(board[neighbors[5]]) == Pawn) 
+                        && (GetPieceColor(board[neighbors[5]]) == Black)) moves.Add(neighbors[2]);
                 }
             }
             else
             {
-                if ((board[neighbors[7]] & 7) == emptySquare) 
+                if (GetPieceType(board[neighbors[7]]) == emptySquare) 
                 {
                     moves.Add(neighbors[7]);
                     doublePawnIndex = startingSquare + 16;
-                    if (((board[doublePawnIndex] & 7) == emptySquare) && (GetRankIndex(startingSquare) == 1)) moves.Add(doublePawnIndex);
+                    if ((GetPieceType(board[doublePawnIndex]) == emptySquare) && (GetRankIndex(startingSquare) == 1)) moves.Add(doublePawnIndex);
                 }
 
                 if (neighbors[6] != -1)
                 {
-                    if ((board[neighbors[6]] & 7) != emptySquare) moves.Add(neighbors[6]);
-                    if (((board[neighbors[6]] & 32) == isEnpassantSquare) && ((board[neighbors[3]] & 7) == Pawn) && ((board[neighbors[3]] & 24) == White)) moves.Add(neighbors[6]);
+                    if (GetPieceType(board[neighbors[6]]) != emptySquare) moves.Add(neighbors[6]);
+                    if (((board[neighbors[6]] & 32) == isEnpassantSquare) 
+                        && (GetPieceType(board[neighbors[3]]) == Pawn)
+                        && (GetPieceColor(board[neighbors[3]]) == White)) moves.Add(neighbors[6]);
                 }
 
                 if (neighbors[8] != -1)
                 {
-                    if ((board[neighbors[8]] & 7) != emptySquare) moves.Add(neighbors[8]);
-                    if (((board[neighbors[8]] & 32) == isEnpassantSquare) && ((board[neighbors[5]] & 7) == Pawn) && ((board[neighbors[3]] & 24) == White)) moves.Add(neighbors[8]);
+                    if (GetPieceType(board[neighbors[8]]) != emptySquare) moves.Add(neighbors[8]);
+                    if (((board[neighbors[8]] & 32) == isEnpassantSquare) 
+                        && (GetPieceType(board[neighbors[5]]) == Pawn) 
+                        && (GetPieceColor(board[neighbors[5]]) == White)) moves.Add(neighbors[8]);
                 }
             }
         }
@@ -94,6 +103,16 @@ public static class LegalityChecker
         {
             int[] neighbors = GetSurroundingIndicies(startingSquare);
             moves.AddRange(neighbors);
+
+            // kingside castling
+            if (!hasPieceMoved)
+            {
+                if (pieceColor == Black)
+                {
+                    
+                }
+            }
+
         }
 
         moves.RemoveAll(index => index == -1); // out of bounds indicies from king and pawn
@@ -142,6 +161,11 @@ public static class LegalityChecker
         // check that the king won't be in check after the move
         boardClass.MakeMove(move);
         int kingSquare = Array.IndexOf(board, King | pieceColor);
+        if (kingSquare == -1)
+        {
+            kingSquare = Array.IndexOf(board, kingSquare | pieceColor | hasMoved);
+        }
+
         if (IsAttacked(boardClass, kingSquare)) {
             boardClass.UndoMove();
             return false;
@@ -230,5 +254,4 @@ public static class LegalityChecker
 
         return moves;
     }
-
 }

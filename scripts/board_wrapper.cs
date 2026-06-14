@@ -22,12 +22,6 @@ public partial class board_wrapper : Node
 		Move move = new Move(startingSquare, targetSquare, promotionPieceType);
 		if (!IsLegal(board, move)) return false;
 
-		board.ClearBoardFlags(isEnpassantSquare);
-		if ((Math.Abs(startingSquare - targetSquare) == 16) && (board.GetBoard()[startingSquare] & 7) == Pawn)
-		{
-			board.SetFlag((startingSquare + targetSquare) / 2, isEnpassantSquare);
-		}
-
 		board.MakeMove(move);
 		return true;
 	}

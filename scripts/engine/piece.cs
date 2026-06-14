@@ -14,4 +14,16 @@ public static class Piece
     public const int Black = 16;
 
     public const int isEnpassantSquare = 32;
+    public const int hasMoved = 64;
+    public const int canCastle = 128;
+
+    public static int GetPieceType(int piece)
+    {
+        return piece & 7;
+    }
+
+    public static int GetPieceColor(int piece)
+    {
+        return piece & 24;
+    }
 }
