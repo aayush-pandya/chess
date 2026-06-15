@@ -45,6 +45,7 @@ public partial class Board
         {
             int pieceColor = GetPieceColor(board[move.startingSquare]);
 
+            // hardcoded values because im too lazy
             // kingside castling
             if (move.startingSquare < move.targetSquare)
             {
@@ -59,6 +60,21 @@ public partial class Board
                     board[5] = board[7];
                     RemovePiece(7);
                     SetFlag(5, hasMoved);
+                }
+            }
+            else // queenside castling
+            {
+                if (pieceColor == White)
+                {
+                    board[59] = board[56];
+                    RemovePiece(56);
+                    SetFlag(59, hasMoved);
+                }
+                else
+                {
+                    board[3] = board[0];
+                    RemovePiece(0);
+                    SetFlag(3, hasMoved);
                 }
             }
         }

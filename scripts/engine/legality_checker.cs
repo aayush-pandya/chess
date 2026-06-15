@@ -108,7 +108,7 @@ public static class LegalityChecker
             {
                 // kingside castling
                 if (pieceColor == White 
-                    && GetPieceType(board[63]) == Rook && GetPieceColor(board[63]) == pieceColor && (board[63] & 64) == hasMoved 
+                    && GetPieceType(board[63]) == Rook && GetPieceColor(board[63]) == pieceColor && (board[63] & 64) != hasMoved 
                     && GetPieceType(board[61]) == emptySquare && GetPieceType(board[62]) == emptySquare)
                 {
                     if (!IsAttacked(boardClass, startingSquare, pieceColor) && !IsAttacked(boardClass, 61, pieceColor) && !IsAttacked(boardClass, 62, pieceColor))
@@ -117,8 +117,8 @@ public static class LegalityChecker
                     }
                 }
 
-                if (pieceColor == Black 
-                    && GetPieceType(board[7]) == Rook && GetPieceColor(board[7]) == pieceColor && (board[7] & 64) == hasMoved
+                else if (pieceColor == Black 
+                    && GetPieceType(board[7]) == Rook && GetPieceColor(board[7]) == pieceColor && (board[7] & 64) != hasMoved
                     && GetPieceType(board[5]) == emptySquare && GetPieceType(board[6]) == emptySquare)
                 {
                     if (!IsAttacked(boardClass, startingSquare, pieceColor) && !IsAttacked(boardClass, 5, pieceColor) && !IsAttacked(boardClass, 6, pieceColor))
@@ -128,7 +128,25 @@ public static class LegalityChecker
                 }
 
                 // queenside castling (bum)
+                if (pieceColor == White 
+                    && GetPieceType(board[56]) == Rook && GetPieceColor(board[56]) == pieceColor && (board[56] & 64) != hasMoved
+                    && GetPieceType(board[57]) == emptySquare && GetPieceType(board[58]) == emptySquare && GetPieceType(board[59]) == emptySquare)
+                {
+                    if (!IsAttacked(boardClass, startingSquare, pieceColor) && !IsAttacked(boardClass, 58, pieceColor) && !IsAttacked(boardClass, 59, pieceColor))
+                    {
+                        moves.Add(58);
+                    }
+                }
 
+                else if (pieceColor == Black 
+                    && GetPieceType(board[0]) == Rook && GetPieceColor(board[0]) == pieceColor && (board[0] & 64) != hasMoved
+                    && GetPieceType(board[1]) == emptySquare && GetPieceType(board[2]) == emptySquare && GetPieceType(board[3]) == emptySquare)
+                {
+                    if (!IsAttacked(boardClass, startingSquare, pieceColor) && !IsAttacked(boardClass, 2, pieceColor) && !IsAttacked(boardClass, 3, pieceColor))
+                    {
+                        moves.Add(2);
+                    }
+                }
             }
 
         }
