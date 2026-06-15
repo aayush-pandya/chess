@@ -156,6 +156,42 @@ public static class LegalityChecker
         return moves;
     }
 
+    public static List<Move> GenerateLegalMoves(Board boardClass, int startingSquare)
+    {
+        var moves = new List<Move>();
+        int[] board = boardClass.GetBoard();
+        
+        foreach (int targetSquare in GeneratePseudoLegalMoves(boardClass, startingSquare))
+        {
+            if (IsLegal(boardClass, startingSquare, targetSquare))
+            {
+                if ()
+                Move move = new Move(startingSquare, targetSquare, );
+                moves.Add(targetSquare);
+            }
+        }
+
+        return moves;
+    }
+
+    public static List<int> GenerateAllLegalMoves(Board boardClass, int pieceColor)
+    {
+        var moves = new List<int>();
+        int[] board = boardClass.GetBoard();
+
+        for (int i = 0; i < 64; i++)
+        {
+            if (GetPieceColor(board[i]) == pieceColor)
+            {
+                moves.AddRange(GenerateLegalMoves(boardClass, i));
+            }
+        }
+
+
+
+        return moves;
+    }
+
     public static bool IsAttacked(Board boardClass, int squareAttacked, int pieceColor)
     {
         int[] board = boardClass.GetBoard();
@@ -169,12 +205,9 @@ public static class LegalityChecker
         return false;
     }
 
-    public static bool IsLegal(Board boardClass, Move move)
+    public static bool IsLegal(Board boardClass, int startingSquare, int targetSquare)
     {
         int[] board = boardClass.GetBoard();
-
-        int startingSquare = move.startingSquare;
-        int targetSquare = move.targetSquare;
 
         var pseudoLegalMoves = GeneratePseudoLegalMoves(boardClass, startingSquare);
 
@@ -197,7 +230,8 @@ public static class LegalityChecker
         if (!pseudoLegalMoves.Contains(targetSquare)) return false;
 
         // check that the king won't be in check after the move
-        boardClass.MakeMove(move);
+        Move tempMove = new Move(startingSquare, targetSquare, 0b000000);
+        boardClass.MakeMove(tempMove);
 
         if (IsInCheck(boardClass, pieceColor)) {
             boardClass.UndoMove();
@@ -314,10 +348,8 @@ public static class LegalityChecker
 
     public static Outcome? DetermineOutcome(Board boardClass, int pieceColor)
     {
-        if (IsInCheck(boardClass, pieceColor))
-        {
-            
-        }
+        int numLegalMoves = 0;
+        bool inCheck = IsInCheck(boardClass, pieceColor);
 
 
         return null;

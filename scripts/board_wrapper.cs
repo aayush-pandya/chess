@@ -21,7 +21,7 @@ public partial class board_wrapper : Node
 		// move
 		
 		Move move = new Move(startingSquare, targetSquare, promotionPieceType);
-		if (!IsLegal(board, move)) return false;
+		if (!IsLegal(board, startingSquare, targetSquare, promotionPieceType)) return false;
 
 		board.MakeMove(move);
 		GD.Print(GetBoard());
