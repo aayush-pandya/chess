@@ -7,6 +7,8 @@ extends Node2D
 @onready var promotion_popup: PopupPanel = $PromotionPopup
 
 @export var game_type = "normal"
+const save_path = "res://scripts/record.txt"
+var game_end = false
 
 var piece = preload("res://scenes/piece.tscn")
 
@@ -51,10 +53,41 @@ func piece_moved(node):
 		node.current_square = Vector2(starting_square.x - (tile_size / 2), starting_square.y - (tile_size / 2))
 	else: 
 		hint_layer.clear()
-		for piece in get_tree().get_nodes_in_group("pieces"): piece.queue_free()
-		set_pieces(board_wrapper.GetBoard())
+		update_board()
 		
-	print(board_wrapper.GetOutcome())
+	var white_outcome: String = board_wrapper.GetOutcome(true).to_lower() # white
+	var black_outcome: String = board_wrapper.GetOutcome(false).to_lower() # black
+	
+	print("white: " + white_outcome)
+	print("black: " + black_outcome)
+	
+	if white_outcome == "ongoing" and black_outcome == "ongoing":
+		var start_time = Time.get_ticks_usec()
+		board_wrapper.MakeBotMove()
+		var end_time = Time.get_ticks_usec()
+		print(end_time - start_time, " microseconds")
+		update_board()
+	elif black_outcome.to_lower() == "checkmate" and !game_end:
+		var file = FileAccess.open(save_path, FileAccess.READ_WRITE)
+		if file:
+			file.seek_end()
+			file.store_line("LOSS")
+			file.close()
+		game_end = true
+	elif white_outcome.to_lower() == "checkmate" and !game_end:
+		var file = FileAccess.open(save_path, FileAccess.READ_WRITE)
+		if file:
+			file.seek_end()
+			file.store_line("WIN")
+			file.close()
+		game_end = true
+	elif (black_outcome.to_lower() == "stalemate" or white_outcome.to_lower() == "stalemate") and !game_end:
+		var file = FileAccess.open(save_path, FileAccess.READ_WRITE)
+		if file:
+			file.seek_end()
+			file.store_line("DRAW")
+			file.close()
+		game_end = true
 
 func show_hint_squares(node):
 	hint_layer.clear()
@@ -69,6 +102,10 @@ func show_hint_squares(node):
 		var x = int(move % 8)
 		
 		hint_layer.set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
+
+func update_board():
+	for piece in get_tree().get_nodes_in_group("pieces"): piece.queue_free()
+	set_pieces(board_wrapper.GetBoard())
 
 func set_pieces(position):
 	var row = 7

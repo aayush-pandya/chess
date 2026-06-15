@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using Chess;
 
+using Chess.Bot;
+
 using static Chess.LegalityChecker;
 using static Chess.Square;
 using static Chess.Piece;
@@ -10,6 +12,7 @@ using static Chess.Piece;
 public partial class board_wrapper : Node
 {
 	Board board = new Board();
+	ChessBot bot = new ChessBot();
 
 	public override void _Ready()
 	{
@@ -19,12 +22,19 @@ public partial class board_wrapper : Node
 	public bool MakeMove(int startingSquare, int targetSquare, int promotionPieceType) 
 	{
 		// move
-		
 		Move move = new Move(startingSquare, targetSquare, promotionPieceType);
 		if (!IsLegal(board, startingSquare, targetSquare)) return false;
 
 		board.MakeMove(move);
 		return true;
+	}
+
+	public void MakeBotMove()
+	{
+		GD.Print("making move...");
+		Move botMove = bot.SelectMove(board);
+		board.MakeMove(botMove);
+		GD.Print("move made");
 	}
 
 	public void SetBoard(Godot.Collections.Array gdBoard)
@@ -48,9 +58,10 @@ public partial class board_wrapper : Node
 		return ArrayToGD(GeneratePseudoLegalMoves(board, startingSquare));
 	}
 
-	public string GetOutcome()
+	public string GetOutcome(bool color)
 	{
-		return DetermineOutcome(board, Black).ToString();
+		int pieceColor = color ? White : Black;
+		return DetermineOutcome(board, pieceColor).ToString();
 	}
 
 	// conversions between c# and godot
