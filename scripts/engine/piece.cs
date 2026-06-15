@@ -15,7 +15,6 @@ public static class Piece
 
     public const int isEnpassantSquare = 32;
     public const int hasMoved = 64;
-    public const int canCastle = 128;
 
     public static int GetPieceType(int piece)
     {

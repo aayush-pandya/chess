@@ -9,7 +9,7 @@ namespace Chess;
 
 public static class LegalityChecker
 {
-    public static List<int> GeneratePseudoLegalMoves(Board boardClass, int startingSquare)
+    public static List<int> GeneratePseudoLegalMoves(Board boardClass, int startingSquare, bool ignoreCastling=false)
     {
         int[] board = boardClass.GetBoard();
         var moves = new List<int>();
@@ -104,13 +104,31 @@ public static class LegalityChecker
             int[] neighbors = GetSurroundingIndicies(startingSquare);
             moves.AddRange(neighbors);
 
-            // kingside castling
-            if (!hasPieceMoved)
+            if (!ignoreCastling && !hasPieceMoved)
             {
-                if (pieceColor == Black)
+                // kingside castling
+                if (pieceColor == White 
+                    && GetPieceType(board[63]) == Rook && GetPieceColor(board[63]) == pieceColor && (board[63] & 64) == hasMoved 
+                    && GetPieceType(board[61]) == emptySquare && GetPieceType(board[62]) == emptySquare)
                 {
-                    
+                    if (!IsAttacked(boardClass, startingSquare, pieceColor) && !IsAttacked(boardClass, 61, pieceColor) && !IsAttacked(boardClass, 62, pieceColor))
+                    {
+                        moves.Add(62);
+                    }
                 }
+
+                if (pieceColor == Black 
+                    && GetPieceType(board[7]) == Rook && GetPieceColor(board[7]) == pieceColor && (board[7] & 64) == hasMoved
+                    && GetPieceType(board[5]) == emptySquare && GetPieceType(board[6]) == emptySquare)
+                {
+                    if (!IsAttacked(boardClass, startingSquare, pieceColor) && !IsAttacked(boardClass, 5, pieceColor) && !IsAttacked(boardClass, 6, pieceColor))
+                    {
+                        moves.Add(6);
+                    }
+                }
+
+                // queenside castling (bum)
+
             }
 
         }
@@ -121,11 +139,14 @@ public static class LegalityChecker
         return moves;
     }
 
-    public static bool IsAttacked(Board boardClass, int squareAttacked)
+    public static bool IsAttacked(Board boardClass, int squareAttacked, int pieceColor)
     {
+        int[] board = boardClass.GetBoard();
+
         for (int square = 0; square < 64; square++)
         {
-            if (GeneratePseudoLegalMoves(boardClass, square).Contains(squareAttacked)) return true;
+            if (GetPieceColor(board[square]) == pieceColor) continue;
+            if (GeneratePseudoLegalMoves(boardClass, square, ignoreCastling: true).Contains(squareAttacked)) return true;
         }
 
         return false;
@@ -170,7 +191,7 @@ public static class LegalityChecker
             }
         }
 
-        if (IsAttacked(boardClass, kingSquare)) {
+        if (IsAttacked(boardClass, kingSquare, pieceColor)) {
             boardClass.UndoMove();
             return false;
         }

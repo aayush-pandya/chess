@@ -26,18 +26,42 @@ public partial class Board
 
         clocks = (ushort)((halfmoveClock << 16) | fullmoveClock);
 
-        // remove en passanted piece
-        if ((GetPieceType(move.startingSquare) == Pawn) && ((move.targetSquare & 32) == isEnpassantSquare))
+        ////////// move //////////
+
+        // en passant
+        if ((GetPieceType(board[move.startingSquare]) == Pawn) && ((board[move.targetSquare] & 32) == isEnpassantSquare))
         {
             RemovePiece(GetSquare(GetFileIndex(move.targetSquare), GetRankIndex(move.startingSquare)));
         }
 
-        // move
         ClearBoardFlags(isEnpassantSquare);
 		if ((Math.Abs(move.startingSquare - move.targetSquare) == 16) && GetPieceType(board[move.startingSquare]) == Pawn)
 		{
 			SetFlag((move.startingSquare + move.targetSquare) / 2, isEnpassantSquare);
 		}
+
+        // castling (assumes its legal)
+        if ((GetPieceType(board[move.startingSquare]) == King) && (Math.Abs(move.startingSquare - move.targetSquare) == 2))
+        {
+            int pieceColor = GetPieceColor(board[move.startingSquare]);
+
+            // kingside castling
+            if (move.startingSquare < move.targetSquare)
+            {
+                if (pieceColor == White)
+                {
+                    board[61] = board[63];
+                    RemovePiece(63);
+                    SetFlag(61, hasMoved);
+                }
+                else
+                {
+                    board[5] = board[7];
+                    RemovePiece(7);
+                    SetFlag(5, hasMoved);
+                }
+            }
+        }
 
         int pieceType;
         if (GetPieceType(move.promotionPieceType) == emptySquare) pieceType = board[move.startingSquare];

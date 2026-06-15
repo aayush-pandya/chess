@@ -19,10 +19,12 @@ public partial class board_wrapper : Node
 	public bool MakeMove(int startingSquare, int targetSquare, int promotionPieceType) 
 	{
 		// move
+		
 		Move move = new Move(startingSquare, targetSquare, promotionPieceType);
 		if (!IsLegal(board, move)) return false;
 
 		board.MakeMove(move);
+		GD.Print(GetBoard());
 		return true;
 	}
 
