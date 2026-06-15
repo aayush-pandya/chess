@@ -81,3 +81,21 @@ public enum Outcome
 	BlackWin = -1,
 	Draw = 0,
 }
+
+public enum GameEnd
+{
+	Checkmate,
+	Stalemate,
+	InsufficientMaterial,
+	ThreefoldRepetition, // draw has to be claimed
+	FivefoldRepetition, // forced
+	FiftyMoveRule, // draw has to be claimed
+	SeventyFiveMoveRule, // forced
+	Ongoing, // hasn't ended yet
+
+	Resignation,
+	Timeout,
+	AgreedDraw,
+	KingCapture // variant ending
+}
+

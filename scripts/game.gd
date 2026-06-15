@@ -53,6 +53,8 @@ func piece_moved(node):
 		hint_layer.clear()
 		for piece in get_tree().get_nodes_in_group("pieces"): piece.queue_free()
 		set_pieces(board_wrapper.GetBoard())
+		
+	print(board_wrapper.GetOutcome())
 
 func show_hint_squares(node):
 	hint_layer.clear()

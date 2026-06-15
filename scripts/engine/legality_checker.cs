@@ -4,6 +4,7 @@ using Chess;
 
 using static Chess.Piece;
 using static Chess.Square;
+using static Chess.GameEnd;
 
 namespace Chess;
 
@@ -165,18 +166,28 @@ public static class LegalityChecker
         {
             if (IsLegal(boardClass, startingSquare, targetSquare))
             {
-                if ()
-                Move move = new Move(startingSquare, targetSquare, );
-                moves.Add(targetSquare);
+                if (GetPieceType(board[startingSquare]) == Pawn
+                    && ((GetPieceColor(board[startingSquare]) == White && GetRankIndex(startingSquare) == 1)
+                    || (GetPieceColor(board[startingSquare]) == Black && GetRankIndex(startingSquare) == 6)))
+                {
+                    moves.Add(new Move(startingSquare, targetSquare, Queen));
+                    moves.Add(new Move(startingSquare, targetSquare, Rook));
+                    moves.Add(new Move(startingSquare, targetSquare, Knight));
+                    moves.Add(new Move(startingSquare, targetSquare, Bishop));
+                }
+                else 
+                {
+                    moves.Add(new Move(startingSquare, targetSquare, 0b000000));
+                    }
             }
         }
 
         return moves;
     }
 
-    public static List<int> GenerateAllLegalMoves(Board boardClass, int pieceColor)
+    public static List<Move> GenerateAllLegalMoves(Board boardClass, int pieceColor)
     {
-        var moves = new List<int>();
+        var moves = new List<Move>();
         int[] board = boardClass.GetBoard();
 
         for (int i = 0; i < 64; i++)
@@ -186,8 +197,6 @@ public static class LegalityChecker
                 moves.AddRange(GenerateLegalMoves(boardClass, i));
             }
         }
-
-
 
         return moves;
     }
@@ -241,6 +250,11 @@ public static class LegalityChecker
         boardClass.UndoMove();
 
         return true;
+    }
+
+    public static bool IsInCheck(Board boardClass, int pieceColor)
+    {
+        return IsAttacked(boardClass, GetKingSquare(boardClass, pieceColor), pieceColor);
     }
 
     public static int[] GetSurroundingIndicies(int index)
@@ -339,19 +353,17 @@ public static class LegalityChecker
         return kingSquare;
     }
 
-    // states
-
-    public static bool IsInCheck(Board boardClass, int pieceColor)
+    public static GameEnd DetermineOutcome(Board boardClass, int pieceColor)
     {
-        return IsAttacked(boardClass, GetKingSquare(boardClass, pieceColor), pieceColor);
-    }
-
-    public static Outcome? DetermineOutcome(Board boardClass, int pieceColor)
-    {
-        int numLegalMoves = 0;
+        int numLegalMoves = GenerateAllLegalMoves(boardClass, pieceColor).Count;
         bool inCheck = IsInCheck(boardClass, pieceColor);
 
+        if (numLegalMoves == 0)
+        {
+            if (inCheck) return Checkmate;
+            else return Stalemate;
+        }
 
-        return null;
+        return Ongoing;
     }
 }

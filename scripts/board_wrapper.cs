@@ -21,10 +21,9 @@ public partial class board_wrapper : Node
 		// move
 		
 		Move move = new Move(startingSquare, targetSquare, promotionPieceType);
-		if (!IsLegal(board, startingSquare, targetSquare, promotionPieceType)) return false;
+		if (!IsLegal(board, startingSquare, targetSquare)) return false;
 
 		board.MakeMove(move);
-		GD.Print(GetBoard());
 		return true;
 	}
 
@@ -47,6 +46,11 @@ public partial class board_wrapper : Node
 	public Godot.Collections.Array<int> GetPseudoLegalMoves(int startingSquare)
 	{
 		return ArrayToGD(GeneratePseudoLegalMoves(board, startingSquare));
+	}
+
+	public string GetOutcome()
+	{
+		return DetermineOutcome(board, Black).ToString();
 	}
 
 	// conversions between c# and godot
