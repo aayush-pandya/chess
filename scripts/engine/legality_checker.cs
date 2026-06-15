@@ -23,8 +23,7 @@ public static class LegalityChecker
         {
             return moves;
         }
-
-        if (pieceType == Pawn)
+        else if (pieceType == Pawn)
         {
             int[] neighbors = GetSurroundingIndicies(startingSquare);
             int doublePawnIndex;
@@ -199,17 +198,8 @@ public static class LegalityChecker
 
         // check that the king won't be in check after the move
         boardClass.MakeMove(move);
-        int kingSquare = -1;
-        for (int i = 0; i < 64; i++)
-        {
-            if (GetPieceType(board[i]) == King && GetPieceColor(board[i]) == pieceColor)
-            {
-                kingSquare = i;
-                break;
-            }
-        }
 
-        if (IsAttacked(boardClass, kingSquare, pieceColor)) {
+        if (IsInCheck(boardClass, pieceColor)) {
             boardClass.UndoMove();
             return false;
         }
@@ -297,5 +287,39 @@ public static class LegalityChecker
         }
 
         return moves;
+    }
+
+    public static int GetKingSquare(Board boardClass, int pieceColor)
+    {
+        int[] board = boardClass.GetBoard();
+
+        int kingSquare = -1;
+        for (int i = 0; i < 64; i++)
+        {
+            if (GetPieceType(board[i]) == King && GetPieceColor(board[i]) == pieceColor)
+            {
+                kingSquare = i;
+                break;
+            }
+        }
+        return kingSquare;
+    }
+
+    // states
+
+    public static bool IsInCheck(Board boardClass, int pieceColor)
+    {
+        return IsAttacked(boardClass, GetKingSquare(boardClass, pieceColor), pieceColor);
+    }
+
+    public static Outcome? DetermineOutcome(Board boardClass, int pieceColor)
+    {
+        if (IsInCheck(boardClass, pieceColor))
+        {
+            
+        }
+
+
+        return null;
     }
 }

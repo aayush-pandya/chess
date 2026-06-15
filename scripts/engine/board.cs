@@ -1,6 +1,5 @@
 using System;
 using Chess;
-using System.Collections.Generic;
 
 using static Chess.Piece;
 using static Chess.Square;
@@ -81,7 +80,7 @@ public partial class Board
 
         int pieceType;
         if (GetPieceType(move.promotionPieceType) == emptySquare) pieceType = board[move.startingSquare];
-        else pieceType = move.promotionPieceType;
+        else pieceType = GetPieceType(move.promotionPieceType) | GetPieceColor(move.startingSquare);
 
         board[move.targetSquare] = pieceType;
         board[move.startingSquare] = emptySquare;

@@ -74,3 +74,10 @@ public static class Square
 		return 0;
 	}
 }
+
+public enum Outcome
+{
+	WhiteWin = 1,
+	BlackWin = -1,
+	Draw = 0,
+}

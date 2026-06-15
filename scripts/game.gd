@@ -31,22 +31,24 @@ func piece_moved(node):
 	var current_square = snapped(node.current_square, Vector2(tile_size, tile_size))
 	if starting_square == current_square: return # no move
 	
-	#if node.frame == 0:
-		#if ((current_square.y / 140.0 == 1) and node.animation == str(8)) or ((current_square.y / 140.0 == 8) and node.animation == str(16)):
+	var promotion_piece = 0b000000  # none
+	
+	if node.frame == 0:
+		if ((current_square.y / 140.0 == 1) and node.animation == str(8)) or ((current_square.y / 140.0 == 8) and node.animation == str(16)):
+			promotion_piece = 0b000101
 			#var popup_position = Vector2(current_square.x, current_square.y + 140)
 			#promotion_popup.popup(Rect2(popup_position.x, popup_position.y, promotion_popup.rect_size.x, promotion_popup.rect_size.y))
 			#return # need a separate function for promotion
-	#
-	#print(current_square)
 	
 	var legal = board_wrapper.MakeMove(
 		board_wrapper.GDConvertIndex(starting_square.x, starting_square.y, tile_size), 
 		board_wrapper.GDConvertIndex(current_square.x, current_square.y, tile_size), 
-		0b000000
+		promotion_piece
 	)
 
 	# snap piece back
-	if !legal: node.current_square = Vector2(starting_square.x - (tile_size / 2), starting_square.y - (tile_size / 2))
+	if !legal: 
+		node.current_square = Vector2(starting_square.x - (tile_size / 2), starting_square.y - (tile_size / 2))
 	else: 
 		hint_layer.clear()
 		for piece in get_tree().get_nodes_in_group("pieces"): piece.queue_free()
@@ -57,6 +59,8 @@ func show_hint_squares(node):
 	var square = snapped(node.previous_square, Vector2(tile_size, tile_size))
 	square = board_wrapper.GDConvertIndex(square.x, square.y, tile_size)
 	var legal_moves = board_wrapper.GetPseudoLegalMoves(square)
+	
+	if legal_moves == null: return
 	
 	for move in legal_moves:
 		var y = int(move / 8)
