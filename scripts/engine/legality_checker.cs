@@ -366,4 +366,9 @@ public static class LegalityChecker
 
         return Ongoing;
     }
+
+    public static bool IsGameOver(Board boardClass)
+    {
+        return DetermineOutcome(boardClass, White) != Ongoing || DetermineOutcome(boardClass, Black) != Ongoing;
+    }
 }

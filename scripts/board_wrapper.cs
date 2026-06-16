@@ -12,11 +12,13 @@ using static Chess.Piece;
 public partial class board_wrapper : Node
 {
 	Board board = new Board();
-	ChessBot bot = new ChessBot();
+	ChessBot bot;
 
 	public override void _Ready()
 	{
+		bot = new ChessBot(board);
 		GD.Print("board wrapper connected");
+		GD.Print("bot connected");
 	}
 
 	public bool MakeMove(int startingSquare, int targetSquare, int promotionPieceType) 
@@ -32,7 +34,7 @@ public partial class board_wrapper : Node
 	public void MakeBotMove()
 	{
 		GD.Print("making move...");
-		Move botMove = bot.SelectMove(board);
+		Move botMove = bot.SelectMove();
 		board.MakeMove(botMove);
 		GD.Print("move made");
 	}

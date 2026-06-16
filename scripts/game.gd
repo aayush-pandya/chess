@@ -51,10 +51,11 @@ func piece_moved(node):
 	# snap piece back
 	if !legal: 
 		node.current_square = Vector2(starting_square.x - (tile_size / 2), starting_square.y - (tile_size / 2))
-	else: 
-		hint_layer.clear()
-		update_board()
-		
+		return
+	
+	hint_layer.clear()
+	update_board()
+
 	var white_outcome: String = board_wrapper.GetOutcome(true).to_lower() # white
 	var black_outcome: String = board_wrapper.GetOutcome(false).to_lower() # black
 	

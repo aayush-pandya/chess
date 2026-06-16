@@ -98,4 +98,15 @@ public partial class Board
 		clockHistory.RemoveAt(clockHistory.Count - 1);
         nextTurn ^= 24; // toggles the turn
 	}
+
+    public int GetNumPiece(int pieceType, int pieceColor)
+    {
+        int numPieces = 0;
+        foreach (int sq in board)
+        {
+            if (GetPieceType(sq) == pieceType && GetPieceColor(sq) == pieceColor) numPieces++;
+        }
+
+        return numPieces;
+    }
 }
