@@ -23,7 +23,7 @@ public class ChessBot
 	{
 		List<Move> legalMoves = GenerateAllLegalMoves(boardClass, pieceColor);
 
-        Move bestMove = legalMoves[0];
+        Move bestMove = legalMoves[Random.Shared.Next(0, legalMoves.Count)];
         int bestEval = pieceColor == White ? -999999 : 999999;
 
         int alpha = -999999;

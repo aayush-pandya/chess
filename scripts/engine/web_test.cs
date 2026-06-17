@@ -7,14 +7,34 @@ using Chess.Bot;
 
 namespace Chess;
 
-
-public class web_test
+public class WebTest
 {
     public static void Main(string[] args)
     {
+        //dotnet clean && dotnet run --property:OutputType=Exe
+
+        int[] startingPos = new int[64]
+        {
+            20, 18, 19, 21, 22, 19, 18, 20,
+            17, 17, 17, 17, 17, 17, 17, 17,
+            0,  0,  0,  0,  0,  0,  0,  0, 
+            0,  0,  0,  0,  0,  0,  0,  0, 
+            0,  0,  0,  0,  0,  0,  0,  0, 
+            0,  0,  0,  0,  0,  0,  0,  0, 
+            9,  9,  9,  9,  9,  9,  9,  9, 
+            12, 10, 11, 13, 14, 11, 10, 12,
+        };
+
         Board board = new Board();
         ChessBot bot = new ChessBot(board);
         Console.WriteLine("connected");
+
+        int i = 0;
+        foreach (int pos in startingPos)
+        {
+            board.AddPiece(i, pos);
+            i++;
+        }
 
         while (true)
         {
@@ -24,6 +44,10 @@ public class web_test
             int startingSquare = SQNameToIndex(userMove.Substring(0, 2));
             int targetSquare = SQNameToIndex(userMove.Substring(2, 2));
             int promotionPieceType = 0;
+
+            Console.WriteLine("your move was:");
+            Console.WriteLine(startingSquare);
+            Console.WriteLine(targetSquare);
 
             if (userMove.Length > 4)
             {
@@ -51,6 +75,10 @@ public class web_test
                 board.MakeMove(botMove);
                 Console.WriteLine(SQIndexToName(botMove.startingSquare));
                 Console.WriteLine(SQIndexToName(botMove.targetSquare));
+            }
+            else
+            {
+                Console.WriteLine("illegal move try again");
             }
         }
     }
