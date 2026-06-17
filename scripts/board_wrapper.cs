@@ -20,17 +20,6 @@ public partial class board_wrapper : Node
 		GD.Print("board wrapper connected");
 		GD.Print("bot connected");
 	}
-	static void Main(string[] args)
-    {
-        while (true)
-        {
-			Console.WriteLine("enter a starting square ");
-			int userMove = Convert.ToInt32(Console.ReadLine());
-
-
-
-        }
-    }
 
 
 	public bool MakeMove(int startingSquare, int targetSquare, int promotionPieceType) 
