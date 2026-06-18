@@ -106,15 +106,15 @@ public class ChessBot
             }
         }
 
-        // GameEnd whiteOutcome = DetermineOutcome(boardClass, White);
-        // GameEnd blackOutcome = DetermineOutcome(boardClass, Black);
+        GameEnd whiteOutcome = DetermineOutcome(boardClass, White);
+        if (whiteOutcome == Checkmate) return -999999;
+        if (whiteOutcome == Stalemate) return 0;
 
-        // if (whiteOutcome == Checkmate) return -999999;
-        // else if (blackOutcome == Checkmate) return 999999;
-        // else if (whiteOutcome == Stalemate || blackOutcome == Stalemate) return 0;
+        GameEnd blackOutcome = DetermineOutcome(boardClass, Black);
+        if (blackOutcome == Checkmate) return 999999;
+        if (blackOutcome == Stalemate) return 0;
 
-        double eval = whiteTotal - blackTotal;
-        return eval;
+        return whiteTotal - blackTotal;
     }
 
     public double Minimax(int depth, double alpha, double beta)
@@ -219,7 +219,7 @@ public static class SquareTables
 
     public static readonly int[] bbStartingTable =
     {
-        -20,-10,-10,-10,-10,-10,-10,-20
+        -20,-10,-10,-10,-10,-10,-10,-20,
         -10,  5,  0,  0,  0,  0,  5,-10,
         -10, 10, 10, 10, 10, 10, 10,-10,
         -10,  0, 10, 10, 10, 10,  0,-10,
@@ -255,7 +255,7 @@ public static class SquareTables
 
     public static readonly int[] wqStartingTable =
     {
-        -20,-10,-10, -5, -5,-10,-10,-20
+        -20,-10,-10, -5, -5,-10,-10,-20,
         -10,  0,  5,  0,  0,  5,  0,-10,
         -10,  5,  5,  5,  5,  5,  5,-10,
         0,  0,  5,  5,  5,  5,  0,  0,
