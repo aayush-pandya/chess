@@ -34,6 +34,11 @@ public partial class Board
         return board; // not a copy
     }
 
+    public int GetPiece(int index)
+    {
+        return board[index];
+    }
+
     public void AddPiece(int targetSquare, int pieceType)
     {
         board[targetSquare] = pieceType;

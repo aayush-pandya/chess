@@ -38,6 +38,9 @@ public partial class board_wrapper : Node
 		Move botMove = bot.SelectMove();
 		board.MakeMove(botMove);
 		GD.Print("move made");
+
+		GD.Print("Eval: ");
+		GD.Print(bot.EvaluateBoard());
 	}
 
 	public void SetBoard(Godot.Collections.Array gdBoard)

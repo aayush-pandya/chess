@@ -89,6 +89,8 @@ func piece_moved(node):
 			file.store_line("DRAW")
 			file.close()
 		game_end = true
+	
+	print("\n\n")
 
 func show_hint_squares(node):
 	hint_layer.clear()
