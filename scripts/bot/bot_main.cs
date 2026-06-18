@@ -117,6 +117,19 @@ public class ChessBot
         return whiteTotal - blackTotal;
     }
 
+    public List<Move> OrderMoves(int pieceColor)
+    {
+        var unorderedMoves = GenerateAllLegalMoves(boardClass, pieceColor);
+        var moves = new List<Move>();
+
+        foreach (Move move in unorderedMoves)
+        {
+            //if ()
+        }
+
+        return moves;
+    }
+
     public double Minimax(int depth, double alpha, double beta)
     {
         if (depth == 0 || IsGameOver(boardClass))
