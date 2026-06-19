@@ -113,22 +113,55 @@ public class ChessBot
                 case Knight:
                     return ((wnStartingTable[index] / 100.0 * (24 - gameProgression)) + 
                         (nEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case Bishop: total += wbStartingTable[index] / 100.0; break;
-                case Rook: total += wrStartingTable[index] / 100.0; break;
-                case Queen: total += wqStartingTable[index] / 100.0; break;
-                case King: total += wkStartingTable[index] / 100.0; break;
+                case Bishop:
+                    return ((wbStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (bEndgameTable[index] / 100.0 * gameProgression)) / 24;
+                case Rook:
+                    return ((wrStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (rEndgameTable[index] / 100.0 * gameProgression)) / 24;
+                case Queen:
+                    return ((wqStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (qEndgameTable[index] / 100.0 * gameProgression)) / 24;
+                case King:
+                    return ((wkStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (wkEndgameTable[index] / 100.0 * gameProgression)) / 24;
+            }
+        }
+        else
+        {
+            switch (GetPieceType(piece))
+            {
+                case Pawn: 
+                    return ((bpStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (bpEndgameTable[index] / 100.0 * gameProgression)) / 24;
+                case Knight:
+                    return ((bnStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (nEndgameTable[index] / 100.0 * gameProgression)) / 24;
+                case Bishop:
+                    return ((bbStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (bEndgameTable[index] / 100.0 * gameProgression)) / 24;
+                case Rook:
+                    return ((brStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (rEndgameTable[index] / 100.0 * gameProgression)) / 24;
+                case Queen:
+                    return ((bqStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (qEndgameTable[index] / 100.0 * gameProgression)) / 24;
+                case King:
+                    return ((bkStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (bkEndgameTable[index] / 100.0 * gameProgression)) / 24;
             }
         }
 
         return total;
     }
 
-
     public double EvaluateBoard()
     {
         
         double whiteTotal = 0;
         double blackTotal = 0;
+
+        int gameProgression = CalculateGameProgression();
 
         for (int i = 0; i < 64; i++)
         {
@@ -138,31 +171,11 @@ public class ChessBot
 
             if (GetPieceColor(piece) == White)
             {
-                whiteTotal += GetValue(GetPieceType(piece));
-
-                switch (GetPieceType(piece))
-                {
-                    case Pawn: whiteTotal += wpStartingTable[i] / 100.0; break;
-                    case Knight: whiteTotal += wnStartingTable[i] / 100.0; break;
-                    case Bishop: whiteTotal += wbStartingTable[i] / 100.0; break;
-                    case Rook: whiteTotal += wrStartingTable[i] / 100.0; break;
-                    case Queen: whiteTotal += wqStartingTable[i] / 100.0; break;
-                    case King: whiteTotal += wkStartingTable[i] / 100.0; break;
-                }
+                whiteTotal = GetValue(GetPieceType(piece)) + CalculatePieceTable(i, gameProgression);
             }
             else
             {
-                blackTotal += GetValue(GetPieceType(piece));
-
-                switch (GetPieceType(piece))
-                {
-                    case Pawn: blackTotal += bpStartingTable[i] / 100.0; break;
-                    case Knight: blackTotal += bnStartingTable[i] / 100.0; break;
-                    case Bishop: blackTotal += bbStartingTable[i] / 100.0; break;
-                    case Rook: blackTotal += brStartingTable[i] / 100.0; break;
-                    case Queen: blackTotal += bqStartingTable[i] / 100.0; break;
-                    case King: blackTotal += bkStartingTable[i] / 100.0; break;
-                }
+                blackTotal = GetValue(GetPieceType(piece)) + CalculatePieceTable(i, gameProgression);
             }
         }
 
