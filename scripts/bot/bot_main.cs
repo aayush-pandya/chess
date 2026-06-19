@@ -13,7 +13,6 @@ public class ChessBot
 {
 	public int pieceColor;
     public Board boardClass;
-    public int endgameState = 24;
 
     public int captureDifferenceMultiplier;
 
@@ -79,107 +78,79 @@ public class ChessBot
 		return bestMove;
 	}
 
-    public int CalculateGameProgression()
-    {
-        int total = 0;
-
-        for (int i = 0; i < 64; i++)
-        {
-            int piece = boardClass.GetPiece(i);
-
-            switch (GetPieceType(piece))
-            {
-                case Knight: case Bishop: total += 1; break;
-                case Rook: total += 2; break;
-                case Queen: total += 4; break;
-            }
-        }
-
-        return total;
-    }
-
-    public double CalculatePieceTable(int index, int gameProgression)
-    {
-        int piece = boardClass.GetPiece(index);
-        double total = 0;
-
-        if (GetPieceColor(piece) == White)
-        {
-            switch (GetPieceType(piece))
-            {
-                case Pawn: 
-                    return ((wpStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (wpEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case Knight:
-                    return ((wnStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (nEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case Bishop:
-                    return ((wbStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (bEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case Rook:
-                    return ((wrStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (rEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case Queen:
-                    return ((wqStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (qEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case King:
-                    return ((wkStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (wkEndgameTable[index] / 100.0 * gameProgression)) / 24;
-            }
-        }
-        else
-        {
-            switch (GetPieceType(piece))
-            {
-                case Pawn: 
-                    return ((bpStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (bpEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case Knight:
-                    return ((bnStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (nEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case Bishop:
-                    return ((bbStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (bEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case Rook:
-                    return ((brStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (rEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case Queen:
-                    return ((bqStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (qEndgameTable[index] / 100.0 * gameProgression)) / 24;
-                case King:
-                    return ((bkStartingTable[index] / 100.0 * (24 - gameProgression)) + 
-                        (bkEndgameTable[index] / 100.0 * gameProgression)) / 24;
-            }
-        }
-
-        return total;
-    }
-
     public double EvaluateBoard()
     {
-        
-        double whiteTotal = 0;
-        double blackTotal = 0;
+        double whiteOpening = 0;
+        double whiteEndgame = 0;
+        double blackOpening = 0;
+        double blackEndgame = 0;
 
-        int gameProgression = CalculateGameProgression();
+        int gameProgression = 0;
 
         for (int i = 0; i < 64; i++)
         {
             int piece = boardClass.GetPiece(i);
-
             if (GetPieceType(piece) == emptySquare) continue;
 
-            if (GetPieceColor(piece) == White)
+            int pieceType = GetPieceType(piece);
+            int pieceColor = GetPieceColor(piece);
+            double pieceValue = GetValue(pieceType);
+
+            switch (pieceType)
             {
-                whiteTotal = GetValue(GetPieceType(piece)) + CalculatePieceTable(i, gameProgression);
+                case Knight: case Bishop: gameProgression += 1; break;
+                case Rook: gameProgression += 2; break;
+                case Queen: gameProgression += 4; break;
+            }
+
+            if (pieceColor == White)
+            {
+                switch (pieceType)
+                {
+                    case Pawn: 
+                        whiteOpening += wpStartingTable[i] / 100.0; whiteEndgame += wpEndgameTable[i] / 100.0; break;
+                    case Knight: 
+                        whiteOpening += wnStartingTable[i] / 100.0; whiteEndgame += nEndgameTable[i] / 100.0; break;
+                    case Bishop: 
+                        whiteOpening += wbStartingTable[i] / 100.0; whiteEndgame += bEndgameTable[i] / 100.0; break;
+                    case Rook: 
+                        whiteOpening += wrStartingTable[i] / 100.0; whiteEndgame += rEndgameTable[i] / 100.0; break;
+                    case Queen: 
+                        whiteOpening += wqStartingTable[i] / 100.0; whiteEndgame += qEndgameTable[i] / 100.0; break;
+                    case King: 
+                        whiteOpening += wkStartingTable[i] / 100.0; whiteEndgame += wkEndgameTable[i] / 100.0; break;
+                }
+
+                whiteOpening += pieceValue;
+                whiteEndgame += pieceValue;
             }
             else
             {
-                blackTotal = GetValue(GetPieceType(piece)) + CalculatePieceTable(i, gameProgression);
+                switch (pieceType)
+                {
+                    case Pawn: 
+                        blackOpening += bpStartingTable[i] / 100.0; blackEndgame += bpEndgameTable[i] / 100.0; break;
+                    case Knight: 
+                        blackOpening += bnStartingTable[i] / 100.0; blackEndgame += nEndgameTable[i] / 100.0; break;
+                    case Bishop: 
+                        blackOpening += bbStartingTable[i] / 100.0; blackEndgame += bEndgameTable[i] / 100.0; break;
+                    case Rook: 
+                        blackOpening += brStartingTable[i] / 100.0; blackEndgame += rEndgameTable[i] / 100.0; break;
+                    case Queen: 
+                        blackOpening += bqStartingTable[i] / 100.0; blackEndgame += qEndgameTable[i] / 100.0; break;
+                    case King: 
+                        blackOpening += bkStartingTable[i] / 100.0; blackEndgame += bkEndgameTable[i] / 100.0; break;
+                }
+
+                blackOpening += pieceValue;
+                blackEndgame += pieceValue;
             }
         }
 
-        return whiteTotal - blackTotal;
+        if (gameProgression > 24) gameProgression = 24;
+
+        return (((whiteOpening - blackOpening) * gameProgression) 
+            + ((whiteEndgame - blackEndgame) * (24 - gameProgression))) / 24.0;
     }
 
     public List<Move> OrderMoves(List<Move> moves)
