@@ -7,8 +7,6 @@ extends Node2D
 @onready var promotion_popup: PopupPanel = $PromotionPopup
 
 @export var game_type = "normal"
-const save_path = "res://scripts/record.txt"
-var game_end = false
 
 var piece = preload("res://scenes/piece.tscn")
 
@@ -68,28 +66,6 @@ func piece_moved(node):
 		var end_time = Time.get_ticks_usec()
 		print(end_time - start_time, " microseconds")
 		update_board()
-	elif black_outcome.to_lower() == "checkmate" and !game_end:
-		var file = FileAccess.open(save_path, FileAccess.READ_WRITE)
-		if file:
-			file.seek_end()
-			file.store_line("LOSS")
-			file.close()
-		game_end = true
-	elif white_outcome.to_lower() == "checkmate" and !game_end:
-		var file = FileAccess.open(save_path, FileAccess.READ_WRITE)
-		if file:
-			file.seek_end()
-			file.store_line("WIN")
-			file.close()
-		game_end = true
-	elif (black_outcome.to_lower() == "stalemate" or white_outcome.to_lower() == "stalemate") and !game_end:
-		var file = FileAccess.open(save_path, FileAccess.READ_WRITE)
-		if file:
-			file.seek_end()
-			file.store_line("DRAW")
-			file.close()
-		game_end = true
-	
 	print("\n\n")
 
 func show_hint_squares(node):

@@ -80,7 +80,7 @@ public partial class Board
 
         int pieceType;
         if (GetPieceType(move.promotionPieceType) == emptySquare) pieceType = board[move.startingSquare];
-        else pieceType = GetPieceType(move.promotionPieceType) | GetPieceColor(move.startingSquare);
+        else pieceType = GetPieceType(move.promotionPieceType) | GetPieceColor(board[move.startingSquare]);
 
         board[move.targetSquare] = pieceType;
         board[move.startingSquare] = emptySquare;
@@ -92,7 +92,7 @@ public partial class Board
 
 	public void UndoMove()
 	{
-		board = boardHistory[^1];
+        Array.Copy(boardHistory[^1], board, 64);
 		clocks = clockHistory[^1];
 		boardHistory.RemoveAt(boardHistory.Count - 1);
 		clockHistory.RemoveAt(clockHistory.Count - 1);
