@@ -13,6 +13,7 @@ public class ChessBot
 {
 	public int pieceColor;
     public Board boardClass;
+    public int endgameState = 24;
 
     public int captureDifferenceMultiplier;
 
@@ -78,8 +79,54 @@ public class ChessBot
 		return bestMove;
 	}
 
+    public int CalculateGameProgression()
+    {
+        int total = 0;
+
+        for (int i = 0; i < 64; i++)
+        {
+            int piece = boardClass.GetPiece(i);
+
+            switch (GetPieceType(piece))
+            {
+                case Knight: case Bishop: total += 1; break;
+                case Rook: total += 2; break;
+                case Queen: total += 4; break;
+            }
+        }
+
+        return total;
+    }
+
+    public double CalculatePieceTable(int index, int gameProgression)
+    {
+        int piece = boardClass.GetPiece(index);
+        double total = 0;
+
+        if (GetPieceColor(piece) == White)
+        {
+            switch (GetPieceType(piece))
+            {
+                case Pawn: 
+                    return ((wpStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (wpEndgameTable[index] / 100.0 * gameProgression)) / 24;
+                case Knight:
+                    return ((wnStartingTable[index] / 100.0 * (24 - gameProgression)) + 
+                        (nEndgameTable[index] / 100.0 * gameProgression)) / 24;
+                case Bishop: total += wbStartingTable[index] / 100.0; break;
+                case Rook: total += wrStartingTable[index] / 100.0; break;
+                case Queen: total += wqStartingTable[index] / 100.0; break;
+                case King: total += wkStartingTable[index] / 100.0; break;
+            }
+        }
+
+        return total;
+    }
+
+
     public double EvaluateBoard()
     {
+        
         double whiteTotal = 0;
         double blackTotal = 0;
 
