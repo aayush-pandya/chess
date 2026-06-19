@@ -178,7 +178,7 @@ public class ChessBot
 
             if (outcome == Checkmate)
             {
-                return (999999 + depth) * (pieceColor == White ? -1 : 1);
+                return (999999 + depth) * (pieceColor == White ? 1 : -1);
             }
 
             return 0; // stalemated
