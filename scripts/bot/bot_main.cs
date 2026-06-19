@@ -51,7 +51,7 @@ public class ChessBot
         foreach (Move move in legalMoves)
         {
             boardClass.MakeMove(move);
-            double eval = Minimax(3, alpha, beta);
+            double eval = Minimax(4, alpha, beta);
             boardClass.UndoMove();
             
             if (pieceColor == White)
@@ -80,26 +80,19 @@ public class ChessBot
 
     public double EvaluateBoard()
     {
-        double whiteTotal = 
-            (GetValue(Pawn) * boardClass.GetNumPiece(Pawn, White)) + 
-            (GetValue(Knight) * boardClass.GetNumPiece(Knight, White)) + 
-            (GetValue(Bishop) * boardClass.GetNumPiece(Bishop, White)) + 
-            (GetValue(Rook) * boardClass.GetNumPiece(Rook, White)) + 
-            (GetValue(Queen) * boardClass.GetNumPiece(Queen, White));
-        
-        double blackTotal = 
-            (GetValue(Pawn) * boardClass.GetNumPiece(Pawn, Black)) + 
-            (GetValue(Knight) * boardClass.GetNumPiece(Knight, Black)) + 
-            (GetValue(Bishop) * boardClass.GetNumPiece(Bishop, Black)) + 
-            (GetValue(Rook) * boardClass.GetNumPiece(Rook, Black)) + 
-            (GetValue(Queen) * boardClass.GetNumPiece(Queen, Black));
+        double whiteTotal = 0;
+        double blackTotal = 0;
 
         for (int i = 0; i < 64; i++)
         {
             int piece = boardClass.GetPiece(i);
 
+            if (GetPieceType(piece) == emptySquare) continue;
+
             if (GetPieceColor(piece) == White)
             {
+                whiteTotal += GetValue(GetPieceType(piece));
+
                 switch (GetPieceType(piece))
                 {
                     case Pawn: whiteTotal += wpStartingTable[i] / 100.0; break;
@@ -112,6 +105,8 @@ public class ChessBot
             }
             else
             {
+                blackTotal += GetValue(GetPieceType(piece));
+
                 switch (GetPieceType(piece))
                 {
                     case Pawn: blackTotal += bpStartingTable[i] / 100.0; break;

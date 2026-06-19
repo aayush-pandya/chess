@@ -61,10 +61,11 @@ func piece_moved(node):
 	print("black: " + black_outcome)
 	
 	if white_outcome == "ongoing" and black_outcome == "ongoing":
+		print("thinking... ")
 		var start_time = Time.get_ticks_usec()
 		board_wrapper.MakeBotMove()
 		var end_time = Time.get_ticks_usec()
-		print(end_time - start_time, " microseconds")
+		print((end_time - start_time)/1000000, " seconds")
 		update_board()
 	print("\n\n")
 

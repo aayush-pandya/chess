@@ -17,3 +17,12 @@ public struct Move
 		promotionPieceType = promotionPieceType_;
 	}
 }
+
+public struct PastMove
+{
+	public Move move;
+	public int capturedPiece;
+	public int enpassantSquare;
+	public int castlingRights;
+}
+
