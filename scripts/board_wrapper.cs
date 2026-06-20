@@ -61,7 +61,15 @@ public partial class board_wrapper : Node
 
 	public Godot.Collections.Array<int> GetPseudoLegalMoves(int startingSquare)
 	{
-		return ArrayToGD(GeneratePseudoLegalMoves(board, startingSquare));
+		var moves = GeneratePseudoLegalMoves(board, startingSquare);
+		var gdMoves = new List<int>();
+
+		foreach (Move move in moves)
+		{
+			gdMoves.Add(move.targetSquare);
+		}
+
+		return ArrayToGD(gdMoves);
 	}
 
 	public string GetOutcome(bool color)

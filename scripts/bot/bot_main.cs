@@ -14,7 +14,7 @@ public class ChessBot
 	public int pieceColor;
     public Board boardClass;
 
-    public int captureDifferenceMultiplier;
+    public double captureDifferenceMultiplier;
 
 	public ChessBot(Board boardClass_, int pieceColor_ = Black)
 	{
@@ -22,7 +22,7 @@ public class ChessBot
         boardClass = boardClass_;
 
         // tuning values
-        captureDifferenceMultiplier = 1;
+        captureDifferenceMultiplier = 1.1;
 	}
 
     public double GetValue(int pieceType)
@@ -31,7 +31,7 @@ public class ChessBot
         {
             case Pawn: return 1;
             case Knight: return 3;
-            case Bishop: return 3.1;
+            case Bishop: return 3.15;
             case Rook: return 5;
             case Queen: return 9;
             default: return 0;
@@ -197,7 +197,7 @@ public class ChessBot
 
     public double Minimax(int depth, double alpha, double beta)
     {
-        if (depth == 0) return EvaluateBoard();
+        if (depth == 0) {return EvaluateBoard();}
 
         int nextTurn = Board.nextTurn;
 

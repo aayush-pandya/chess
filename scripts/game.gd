@@ -65,7 +65,7 @@ func piece_moved(node):
 		var start_time = Time.get_ticks_usec()
 		board_wrapper.MakeBotMove()
 		var end_time = Time.get_ticks_usec()
-		print((end_time - start_time)/1000000, " seconds")
+		print((end_time - start_time)/1000000.0, " seconds")
 		update_board()
 	print("\n\n")
 

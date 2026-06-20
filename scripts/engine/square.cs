@@ -26,6 +26,7 @@ public static class Square
 		"a1", "b1", "c1", "d1", "e1", "f1", "g1", "h1",
 	];
 
+	// x, y
     public static readonly int[][] knightDirections = [
 		[-1, 2], [1, 2],
 		[-2, 1], [2, 1],

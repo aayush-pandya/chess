@@ -10,14 +10,35 @@ namespace Chess;
 
 public static class LegalityChecker
 {
-    public static List<int> GeneratePseudoLegalMoves(Board boardClass, int startingSquare, bool ignoreCastling=false)
+    public static List<Move> GeneratePseudoLegalMoves(Board boardClass, int startingSquare, bool ignoreCastling=false)
     {
         int[] board = boardClass.GetBoard();
-        var moves = new List<int>();
+        var moves = new List<Move>();
+        // int numMovesAdded = 0;
 
         int pieceType = GetPieceType(board[startingSquare]);
         int pieceColor = GetPieceColor(board[startingSquare]);
         bool hasPieceMoved = (board[startingSquare] & 64) == hasMoved;
+
+        void AddMove(int targetSquare)
+        {
+            if (targetSquare == -1) return; // out of bounds
+            if (GetPieceColor(board[targetSquare]) == pieceColor) return; // eating your own piece
+
+            if (GetPieceType(board[startingSquare]) == Pawn
+                    && ((GetPieceColor(board[startingSquare]) == White && GetRankIndex(targetSquare) == 0)
+                    || (GetPieceColor(board[startingSquare]) == Black && GetRankIndex(targetSquare) == 7)))
+            {
+                moves.Add(new Move(startingSquare, targetSquare, Queen));
+                moves.Add(new Move(startingSquare, targetSquare, Rook));
+                moves.Add(new Move(startingSquare, targetSquare, Knight));
+                moves.Add(new Move(startingSquare, targetSquare, Bishop));
+            }
+            else
+            {
+                moves.Add(new Move(startingSquare, targetSquare, 0));
+            }
+        }
 
         // can't move an empty square
         if (pieceType == emptySquare)
@@ -33,76 +54,96 @@ public static class LegalityChecker
             {
                 if (GetPieceType(board[neighbors[1]]) == emptySquare) 
                 {
-                    moves.Add(neighbors[1]);
+                    AddMove(neighbors[1]);
                     doublePawnIndex = startingSquare - 16;
-                    if ((GetRankIndex(startingSquare) == 6) && (GetPieceType(board[doublePawnIndex]) == emptySquare)) moves.Add(doublePawnIndex);
+                    if ((GetRankIndex(startingSquare) == 6) && (GetPieceType(board[doublePawnIndex]) == emptySquare)) AddMove(doublePawnIndex);
                 }
 
                 if (neighbors[0] != -1)
                 {
-                    if (GetPieceType(board[neighbors[0]]) != emptySquare) moves.Add(neighbors[0]);
-                    if (((board[neighbors[0]] & 32) == isEnpassantSquare) 
+                    if (GetPieceType(board[neighbors[0]]) != emptySquare) AddMove(neighbors[0]);
+                    else if (((board[neighbors[0]] & 32) == isEnpassantSquare) 
                         && (GetPieceType(board[neighbors[3]]) == Pawn) 
-                        && (GetPieceColor(board[neighbors[3]]) == Black)) moves.Add(neighbors[0]);
+                        && (GetPieceColor(board[neighbors[3]]) == Black)) AddMove(neighbors[0]);
                 }
                 if (neighbors[2] != -1)
                 {
-                    if (GetPieceType(board[neighbors[2]]) != emptySquare) moves.Add(neighbors[2]);
-                    if (((board[neighbors[2]] & 32) == isEnpassantSquare) 
+                    if (GetPieceType(board[neighbors[2]]) != emptySquare) AddMove(neighbors[2]);
+                    else if (((board[neighbors[2]] & 32) == isEnpassantSquare) 
                         && (GetPieceType(board[neighbors[5]]) == Pawn) 
-                        && (GetPieceColor(board[neighbors[5]]) == Black)) moves.Add(neighbors[2]);
+                        && (GetPieceColor(board[neighbors[5]]) == Black)) AddMove(neighbors[2]);
                 }
             }
             else
             {
                 if (GetPieceType(board[neighbors[7]]) == emptySquare) 
                 {
-                    moves.Add(neighbors[7]);
+                    AddMove(neighbors[7]);
                     doublePawnIndex = startingSquare + 16;
-                    if ((GetRankIndex(startingSquare) == 1) && (GetPieceType(board[doublePawnIndex]) == emptySquare)) moves.Add(doublePawnIndex);
+                    if ((GetRankIndex(startingSquare) == 1) && (GetPieceType(board[doublePawnIndex]) == emptySquare)) AddMove(doublePawnIndex);
                 }
 
                 if (neighbors[6] != -1)
                 {
-                    if (GetPieceType(board[neighbors[6]]) != emptySquare) moves.Add(neighbors[6]);
+                    if (GetPieceType(board[neighbors[6]]) != emptySquare) AddMove(neighbors[6]);
                     if (((board[neighbors[6]] & 32) == isEnpassantSquare) 
                         && (GetPieceType(board[neighbors[3]]) == Pawn)
-                        && (GetPieceColor(board[neighbors[3]]) == White)) moves.Add(neighbors[6]);
+                        && (GetPieceColor(board[neighbors[3]]) == White)) AddMove(neighbors[6]);
                 }
 
                 if (neighbors[8] != -1)
                 {
-                    if (GetPieceType(board[neighbors[8]]) != emptySquare) moves.Add(neighbors[8]);
+                    if (GetPieceType(board[neighbors[8]]) != emptySquare) AddMove(neighbors[8]);
                     if (((board[neighbors[8]] & 32) == isEnpassantSquare) 
                         && (GetPieceType(board[neighbors[5]]) == Pawn) 
-                        && (GetPieceColor(board[neighbors[5]]) == White)) moves.Add(neighbors[8]);
+                        && (GetPieceColor(board[neighbors[5]]) == White)) AddMove(neighbors[8]);
                 }
             }
         }
         else if (pieceType == Knight)
         {
             int[] LMoves = GetKnightMoves(startingSquare);
-            moves.AddRange(LMoves);
+
+            foreach (int move in LMoves)
+            {
+                AddMove(move);
+            }
         }
         else if (pieceType == Bishop)
         {
             var bishopMoves = GetSlidingMoves(board, startingSquare, bishopDirections);
-            moves.AddRange(bishopMoves);
+
+            foreach (int move in bishopMoves)
+            {
+                AddMove(move);
+            }
         }
         else if (pieceType == Rook)
         {
             var rookMoves = GetSlidingMoves(board, startingSquare, rookDirections);
-            moves.AddRange(rookMoves);
+            
+            foreach (int move in rookMoves)
+            {
+                AddMove(move);
+            }
         }
         else if (pieceType == Queen)
         {
             var queenMoves = GetSlidingMoves(board, startingSquare, queenDirections);
-            moves.AddRange(queenMoves);
+            
+            foreach (int move in queenMoves)
+            {
+                AddMove(move);
+            }
         }
         else if (pieceType == King)
         {
             int[] neighbors = GetSurroundingIndicies(startingSquare);
-            moves.AddRange(neighbors);
+            
+            foreach (int move in neighbors)
+            {
+                AddMove(move);
+            }
 
             if (!ignoreCastling && !hasPieceMoved)
             {
@@ -113,7 +154,7 @@ public static class LegalityChecker
                 {
                     if (!IsAttacked(boardClass, startingSquare, pieceColor) && !IsAttacked(boardClass, 61, pieceColor) && !IsAttacked(boardClass, 62, pieceColor))
                     {
-                        moves.Add(62);
+                        AddMove(62);
                     }
                 }
 
@@ -123,7 +164,7 @@ public static class LegalityChecker
                 {
                     if (!IsAttacked(boardClass, startingSquare, pieceColor) && !IsAttacked(boardClass, 5, pieceColor) && !IsAttacked(boardClass, 6, pieceColor))
                     {
-                        moves.Add(6);
+                        AddMove(6);
                     }
                 }
 
@@ -134,7 +175,7 @@ public static class LegalityChecker
                 {
                     if (!IsAttacked(boardClass, startingSquare, pieceColor) && !IsAttacked(boardClass, 58, pieceColor) && !IsAttacked(boardClass, 59, pieceColor))
                     {
-                        moves.Add(58);
+                        AddMove(58);
                     }
                 }
 
@@ -144,15 +185,12 @@ public static class LegalityChecker
                 {
                     if (!IsAttacked(boardClass, startingSquare, pieceColor) && !IsAttacked(boardClass, 2, pieceColor) && !IsAttacked(boardClass, 3, pieceColor))
                     {
-                        moves.Add(2);
+                        AddMove(2);
                     }
                 }
             }
 
         }
-
-        moves.RemoveAll(index => index == -1); // out of bounds indicies from king and pawn
-        moves.RemoveAll(square => pieceColor == (board[square] & 24)); // eating your own piece
 
         return moves;
     }
@@ -160,25 +198,12 @@ public static class LegalityChecker
     public static List<Move> GenerateLegalMoves(Board boardClass, int startingSquare)
     {
         var moves = new List<Move>();
-        int[] board = boardClass.GetBoard();
         
-        foreach (int targetSquare in GeneratePseudoLegalMoves(boardClass, startingSquare))
+        foreach (Move move in GeneratePseudoLegalMoves(boardClass, startingSquare))
         {
-            if (IsLegal(boardClass, startingSquare, targetSquare))
+            if (IsLegal(boardClass, startingSquare, move.targetSquare))
             {
-                if (GetPieceType(board[startingSquare]) == Pawn
-                    && ((GetPieceColor(board[startingSquare]) == White && GetRankIndex(startingSquare) == 1)
-                    || (GetPieceColor(board[startingSquare]) == Black && GetRankIndex(startingSquare) == 6)))
-                {
-                    moves.Add(new Move(startingSquare, targetSquare, Queen));
-                    moves.Add(new Move(startingSquare, targetSquare, Rook));
-                    moves.Add(new Move(startingSquare, targetSquare, Knight));
-                    moves.Add(new Move(startingSquare, targetSquare, Bishop));
-                }
-                else 
-                {
-                    moves.Add(new Move(startingSquare, targetSquare, 0b000000));
-                    }
+                moves.Add(move);
             }
         }
 
@@ -205,11 +230,67 @@ public static class LegalityChecker
     {
         int[] board = boardClass.GetBoard();
 
-        for (int square = 0; square < 64; square++)
+        // pawn
+        var neighbors = GetSurroundingIndicies(squareAttacked);
+
+        foreach (int neighbor in neighbors)
         {
-            if (GetPieceColor(board[square]) == pieceColor) continue;
-            if (GeneratePseudoLegalMoves(boardClass, square, ignoreCastling: true).Contains(squareAttacked)) return true;
+            if (neighbor == -1) continue;
+            if (GetPieceType(board[neighbor]) == King && GetPieceColor(board[neighbor]) != pieceColor) return true;
         }
+
+
+        if (pieceColor == White)
+        {
+            if (neighbors[0] != -1)
+            {
+                if (GetPieceType(board[neighbors[0]]) == Pawn && GetPieceColor(board[neighbors[0]]) != pieceColor) return true;
+            }
+
+            if (neighbors[2] != -1)
+            {
+                if (GetPieceType(board[neighbors[2]]) == Pawn && GetPieceColor(board[neighbors[2]]) != pieceColor) return true;
+            }
+        }
+        else
+        {
+            if (neighbors[6] != -1)
+            {
+                if (GetPieceType(board[neighbors[6]]) == Pawn && GetPieceColor(board[neighbors[6]]) != pieceColor) return true;
+            }
+
+            if (neighbors[8] != -1)
+            {
+                if (GetPieceType(board[neighbors[8]]) == Pawn && GetPieceColor(board[neighbors[8]]) != pieceColor) return true;
+            }
+        }
+
+        // knight
+        foreach (int square in GetKnightMoves(squareAttacked))
+        {
+            if (square == -1) continue;
+            if (GetPieceType(board[square]) == Knight && GetPieceColor(board[square]) != pieceColor) return true;
+        }
+
+        // bishop and queen
+        foreach (int square in GetSlidingMoves(board, squareAttacked, bishopDirections))
+        {
+            if (square == -1) continue;
+            if (((GetPieceType(board[square]) == Bishop) || (GetPieceType(board[square]) == Queen)) && GetPieceColor(board[square]) != pieceColor) return true;
+        }
+
+        // rook and queen
+        foreach (int square in GetSlidingMoves(board, squareAttacked, rookDirections))
+        {
+            if (square == -1) continue;
+            if (((GetPieceType(board[square]) == Rook) || (GetPieceType(board[square]) == Queen)) && GetPieceColor(board[square]) != pieceColor) return true;
+        }
+
+        // for (int square = 0; square < 64; square++)
+        // {
+        //     if (GetPieceColor(board[square]) == pieceColor) continue;
+        //     if (GeneratePseudoLegalMoves(boardClass, square, ignoreCastling: true).Contains(squareAttacked)) return true;
+        // }
 
         return false;
     }
@@ -236,7 +317,12 @@ public static class LegalityChecker
         }
 
         // check if move is in list of legal moves
-        if (!pseudoLegalMoves.Contains(targetSquare)) return false;
+        bool moveFound = false;
+        foreach (Move move in pseudoLegalMoves)
+        {
+            if (move.targetSquare == targetSquare) moveFound = true;
+        }
+        if (!moveFound) return false;
 
         // check that the king won't be in check after the move
         Move tempMove = new Move(startingSquare, targetSquare, 0b000000);
@@ -278,14 +364,6 @@ public static class LegalityChecker
 
     public static int[] GetKnightMoves(int index)
     {
-        // x, y
-        int[][] offsets = [
-            [-1, 2], [1, 2],
-            [-2, 1], [2, 1],
-            [-1, -2], [1, -2],
-            [-2, -1], [2, -1]
-        ];
-
         int[] moves = new int[8];
         Array.Fill(moves, -1);
 
@@ -294,7 +372,7 @@ public static class LegalityChecker
 
         for (int i = 0; i < 8; i++)
         {
-            int[] offset = offsets[i];
+            int[] offset = knightDirections[i];
 
             int newFile = offset[0] + oldFile;
             int newRank = offset[1] + oldRank;
@@ -306,10 +384,12 @@ public static class LegalityChecker
         return moves;
     }
 
-    public static List<int> GetSlidingMoves(int[] intBoard, int index, int[][] directions)
+    public static int[] GetSlidingMoves(int[] intBoard, int index, int[][] directions)
     {
         // for bishop, rook, and queen
-        var moves = new List<int>();
+        var moves = new int[27];
+        Array.Fill(moves, -1);
+        int numAdded = 0;
 
         int oldRank = GetRankIndex(index);
         int oldFile = GetFileIndex(index);
@@ -326,9 +406,18 @@ public static class LegalityChecker
                 {
                     var tSpot = intBoard[newPos];
                     var sSpot = intBoard[index];
-                    if ((tSpot & 7) == emptySquare) moves.Add(newPos);
-                    else if ((tSpot & 24) != (sSpot & 24)) { moves.Add(newPos); break; }
-                    else break;
+                    if ((tSpot & 7) == emptySquare)
+                    {
+                        moves[numAdded] = newPos;
+                        numAdded++;
+                    }
+                    else //if ((tSpot & 24) != (sSpot & 24)) 
+                    {
+                        moves[numAdded] = newPos;
+                        numAdded++;
+                        break;
+                    }
+                    //else break;
                 }
                 else break;
             }
