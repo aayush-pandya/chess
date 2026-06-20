@@ -274,13 +274,13 @@ public class ChessBot
 
         List<Move> legalMoves = GenerateAllLegalMoves(boardClass, nextTurn);
 
-        Console.WriteLine("num legal moves:");
-        Console.WriteLine(legalMoves.Count);
+        Console.WriteLine("\n\nnum legal moves: " + legalMoves.Count + " depth: " + depth);
+        //Console.WriteLine("starting square: " )
 
         if (legalMoves.Count == 0)
         {
             GameEnd outcome = DetermineOutcome(boardClass, nextTurn);
-            Console.WriteLine("\n\n0 legal moves for");
+            Console.WriteLine("0 legal moves for");
             Console.WriteLine(nextTurn == White ? "White" : "Black");
 
             if (outcome == Checkmate)
