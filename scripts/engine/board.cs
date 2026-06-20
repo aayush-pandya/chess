@@ -12,8 +12,8 @@ public partial class Board
     {
         // save a copy of everything
 		int[] newBoard = (int[])board.Clone();
-		boardHistory.Add(newBoard);
-		clockHistory.Add(clocks);
+		boardHistory.Push(newBoard);
+		clockHistory.Push(clocks);
 
         // update clocks
         ushort fullmoveClock = (ushort)(clocks & 0xFFFF);
@@ -86,16 +86,17 @@ public partial class Board
         board[move.startingSquare] = emptySquare;
         SetFlag(move.targetSquare, hasMoved);
         RemoveFlag(move.startingSquare, hasMoved);
+        moveHistory.Push(move);
 
         nextTurn ^= 24; // xor
     }
 
 	public void UndoMove()
 	{
-        Array.Copy(boardHistory[^1], board, 64);
-		clocks = clockHistory[^1];
-		boardHistory.RemoveAt(boardHistory.Count - 1);
-		clockHistory.RemoveAt(clockHistory.Count - 1);
+        Array.Copy(boardHistory.Peek(), board, 64);
+		clocks = clockHistory.Pop();
+		boardHistory.Pop();
+        moveHistory.Pop();
         nextTurn ^= 24; // toggles the turn
 	}
 

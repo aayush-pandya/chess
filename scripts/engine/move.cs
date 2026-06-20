@@ -18,11 +18,11 @@ public struct Move
 	}
 }
 
-public struct PastMove
-{
-	public Move move;
-	public int capturedPiece;
-	public int enpassantSquare;
-	public int castlingRights;
-}
+// public struct PastMove
+// {
+// 	public Move move;
+// 	public int capturedPiece;
+// 	public int enpassantSquare;
+// 	public int castlingRights;
+// }
 

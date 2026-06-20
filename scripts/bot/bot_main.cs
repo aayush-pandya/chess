@@ -13,16 +13,24 @@ public class ChessBot
 {
 	public int pieceColor;
     public Board boardClass;
+    public long cutoffs;
+    public long numPositionsEvaluated;
 
     public double captureDifferenceMultiplier;
+    public int recaptureBonus;
+    public int checkBonus;
 
 	public ChessBot(Board boardClass_, int pieceColor_ = Black)
 	{
 		pieceColor = pieceColor_;
         boardClass = boardClass_;
 
+        numPositionsEvaluated = 0;
+
         // tuning values
-        captureDifferenceMultiplier = 1.1;
+        captureDifferenceMultiplier = 1.25;
+        recaptureBonus = 30;
+        checkBonus = 75;
 	}
 
     public double GetValue(int pieceType)
@@ -38,11 +46,20 @@ public class ChessBot
         }
     }
 
+    public long GetNumPositionsLastEvaluated()
+    {
+        return numPositionsEvaluated;
+    }
+
+    ////////////////////////////////////////////////
+
 	public Move SelectMove()
 	{
+        numPositionsEvaluated = 0;
 		List<Move> legalMoves = GenerateAllLegalMoves(boardClass, pieceColor);
+        legalMoves = OrderMoves(legalMoves);
 
-        Move bestMove = legalMoves[Random.Shared.Next(0, legalMoves.Count)];
+        Move bestMove = legalMoves[0];
         double bestEval = pieceColor == White ? -999999 : 999999;
 
         double alpha = -999999;
@@ -51,7 +68,7 @@ public class ChessBot
         foreach (Move move in legalMoves)
         {
             boardClass.MakeMove(move);
-            double eval = Minimax(4, alpha, beta);
+            double eval = Minimax(5, alpha, beta);
             boardClass.UndoMove();
             
             if (pieceColor == White)
@@ -63,8 +80,7 @@ public class ChessBot
                 }
                 alpha = Math.Max(alpha, bestEval);
             }
-            
-            if (pieceColor == Black)
+            else
             {
                 if (eval < bestEval)
                 {
@@ -73,6 +89,11 @@ public class ChessBot
                 }
                 beta = Math.Min(beta, bestEval);
             }
+
+            if (beta <= alpha) {
+                cutoffs++;
+                break;
+            }
         }
         
 		return bestMove;
@@ -80,6 +101,8 @@ public class ChessBot
 
     public double EvaluateBoard()
     {
+        numPositionsEvaluated++;
+
         double whiteOpening = 0;
         double whiteEndgame = 0;
         double blackOpening = 0;
@@ -160,20 +183,63 @@ public class ChessBot
         for (int i = 0; i < moveScores.Length; i++)
         {
             double moveScore = 0;
-            int pieceType = GetPieceType(boardClass.GetPiece(moves[i].startingSquare));
-            int captureType = GetPieceType(boardClass.GetPiece(moves[i].targetSquare));
+            int piece = boardClass.GetPiece(moves[i].startingSquare);
+            int pieceType = GetPieceType(piece);
+            int pieceColor = GetPieceColor(piece);
+            int captureType = GetPieceType(piece);
 
-            if (captureType != emptySquare || (boardClass.GetPiece(moves[i].targetSquare) & 32) == isEnpassantSquare)
+            // captures
+            if (captureType != emptySquare || (piece & 32) == isEnpassantSquare)
             {
-                moveScore = (captureType - pieceType) * captureDifferenceMultiplier;
+                moveScore = (10 * GetValue(captureType) - GetValue(pieceType)) * captureDifferenceMultiplier;
             }
+
+            // recpatures
+            if (moves[i].targetSquare == Board.moveHistory.Peek().targetSquare)
+            {
+                moveScore += recaptureBonus;
+            }
+
+            // // checks
+            // boardClass.MakeMove(moves[i]);
+            // if (IsInCheck(boardClass, pieceColor ^ 24))
+            // {
+            //     moveScore += checkBonus;
+            // }
+            // boardClass.UndoMove();
             
+            // promotions
             if (pieceType == Pawn)
             {
                 if (moves[i].promotionPieceType != 0)
                 {
                     moveScore += GetValue(moves[i].promotionPieceType);
                 }
+            }
+
+            // moving to a spot with a pawn on it
+            var neighbors = GetSurroundingIndicies(moves[i].targetSquare);
+            if (pieceColor == White)
+            {
+                if ((neighbors[0] != -1) 
+                    && GetPieceType(boardClass.GetPiece(neighbors[0])) == Pawn 
+                    && GetPieceColor(boardClass.GetPiece(neighbors[0])) != pieceColor)
+                    moveScore -= GetValue(pieceType);
+                else if ((neighbors[2] != -1) 
+                    && GetPieceType(boardClass.GetPiece(neighbors[2])) == Pawn 
+                    && GetPieceColor(boardClass.GetPiece(neighbors[2])) != pieceColor)
+                    moveScore -= GetValue(pieceType);
+            }
+            else
+            {
+                if ((neighbors[6] != -1) 
+                    && GetPieceType(boardClass.GetPiece(neighbors[6])) == Pawn 
+                    && GetPieceColor(boardClass.GetPiece(neighbors[6])) != pieceColor)
+                    moveScore -= GetValue(pieceType);
+                else if ((neighbors[8] != -1) 
+                    && GetPieceType(boardClass.GetPiece(neighbors[8])) == Pawn 
+                    && GetPieceColor(boardClass.GetPiece(neighbors[8])) != pieceColor)
+                    moveScore -= GetValue(pieceType);
             }
 
             moveScores[i] = moveScore;
@@ -209,7 +275,10 @@ public class ChessBot
 
             if (outcome == Checkmate)
             {
-                return (999999 + depth) * (pieceColor == White ? 1 : -1);
+                if (nextTurn == White)
+                    return -999999 - depth;
+                
+                return 999999 + depth;
             }
 
             return 0; // stalemated
@@ -227,7 +296,11 @@ public class ChessBot
                 boardClass.UndoMove();
                 maxEval = Math.Max(maxEval, eval);
                 alpha = Math.Max(alpha, eval);
-                if (beta <= alpha) break;
+                if (beta <= alpha) 
+                {
+                    cutoffs++;
+                    break;
+                }
             }
             return maxEval;
         }
@@ -241,7 +314,11 @@ public class ChessBot
                 boardClass.UndoMove();
                 minEval = Math.Min(minEval, eval);
                 beta = Math.Min(beta, eval);
-                if (beta <= alpha) break;
+                if (beta <= alpha) 
+                {
+                    cutoffs++;
+                    break;
+                }
             }
             return minEval;
         }

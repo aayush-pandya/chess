@@ -32,15 +32,15 @@ public partial class board_wrapper : Node
 		return true;
 	}
 
-	public void MakeBotMove()
+	public long MakeBotMove()
 	{
 		GD.Print("making move...");
 		Move botMove = bot.SelectMove();
 		board.MakeMove(botMove);
-		GD.Print("move made");
 
 		GD.Print("Eval: ");
 		GD.Print(bot.EvaluateBoard());
+		return bot.GetNumPositionsLastEvaluated();
 	}
 
 	public void SetBoard(Godot.Collections.Array gdBoard)

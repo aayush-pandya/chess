@@ -11,8 +11,9 @@ public partial class Board
 {
 	public static int[] board;
 
-	public static List<int[]> boardHistory = new List<int[]>();
-	public static List<ushort> clockHistory = new List<ushort>();
+    public static Stack<int[]> boardHistory = new Stack<int[]>();
+	public static Stack<ushort> clockHistory = new Stack<ushort>();
+    public static Stack<Move> moveHistory = new Stack<Move>();
 
 	// first 8 bits for halfmove clock
 	// second 8 bits for fullmove clock

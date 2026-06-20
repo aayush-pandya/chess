@@ -411,13 +411,13 @@ public static class LegalityChecker
                         moves[numAdded] = newPos;
                         numAdded++;
                     }
-                    else //if ((tSpot & 24) != (sSpot & 24)) 
+                    else if ((tSpot & 24) != (sSpot & 24)) 
                     {
                         moves[numAdded] = newPos;
                         numAdded++;
                         break;
                     }
-                    //else break;
+                    else break;
                 }
                 else break;
             }
