@@ -25,12 +25,17 @@ public class WebTest
             12, 10, 11, 13, 14, 11, 10, 12,
         };
 
+        int[] checkmate_test = new int[64]
+        {
+            0, 22, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 17, 19, 17, 9, 20, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0
+        };
+
         Board board = new Board();
         ChessBot bot = new ChessBot(board);
         Console.WriteLine("connected");
 
         int i = 0;
-        foreach (int pos in startingPos)
+        foreach (int pos in checkmate_test)
         {
             board.AddPiece(i, pos);
             i++;

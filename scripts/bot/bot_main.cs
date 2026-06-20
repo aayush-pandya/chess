@@ -6,6 +6,7 @@ using static Chess.LegalityChecker;
 using static Chess.Piece;
 using static Chess.GameEnd;
 using static Chess.Bot.SquareTables;
+using static Chess.Square;
 
 namespace Chess.Bot;
 
@@ -192,7 +193,7 @@ public class ChessBot
             // captures
             if (captureType != emptySquare || (piece & 32) == isEnpassantSquare)
             {
-                moveScore = (10 * GetValue(captureType) - GetValue(pieceType)) * captureDifferenceMultiplier;
+                moveScore = ((10 * GetValue(captureType)) - GetValue(pieceType)) * captureDifferenceMultiplier;
             }
 
             // recpatures

@@ -22,9 +22,33 @@ var start = [
 	0b01100, 0b01010, 0b01011, 0b01101, 0b01110, 0b01011, 0b01010, 0b01100,
 ]
 
+var checkmate_test = " k      p    pbpPr      K      P    n      p                  q "
+
 func _ready() -> void:
-	set_pieces(start)
-	board_wrapper.SetBoard(start)
+	var pos = get_lfen(checkmate_test)
+	print(pos)
+	set_pieces(pos)
+	board_wrapper.SetBoard(pos)
+
+func get_lfen(string_):
+	var s = []
+	
+	for char_ in checkmate_test:
+		if char_ == "P": s.append(9)
+		elif char_ == "N": s.append(10)
+		elif char_ == "B": s.append(11)
+		elif char_ == "R": s.append(12)
+		elif char_ == "Q": s.append(13)
+		elif char_ == "K": s.append(14)
+		elif char_ == "p": s.append(17)
+		elif char_ == "n": s.append(18)
+		elif char_ == "b": s.append(19)
+		elif char_ == "r": s.append(20)
+		elif char_ == "q": s.append(21)
+		elif char_ == "k": s.append(22)
+		else: s.append(0)
+		
+	return s
 
 func piece_moved(node):
 	var starting_square = snapped(node.previous_square, Vector2(tile_size, tile_size))
