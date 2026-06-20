@@ -22,7 +22,7 @@ public partial class board_wrapper : Node
 	}
 
 
-	public bool MakeMove(int startingSquare, int targetSquare, int promotionPieceType) 
+	public bool MakeMove(int startingSquare, int targetSquare, int promotionPieceType)
 	{
 		// move
 		Move move = new Move(startingSquare, targetSquare, promotionPieceType);

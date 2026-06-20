@@ -11,37 +11,37 @@ namespace Chess.Bot;
 
 public class ChessBot
 {
-	public int pieceColor;
+    public int pieceColor;
     public Board boardClass;
     public long cutoffs;
     public long numPositionsEvaluated;
 
-    public double captureDifferenceMultiplier;
+    public int captureDifferenceMultiplier;
     public int recaptureBonus;
     public int checkBonus;
 
-	public ChessBot(Board boardClass_, int pieceColor_ = Black)
-	{
-		pieceColor = pieceColor_;
+    public ChessBot(Board boardClass_, int pieceColor_ = Black)
+    {
+        pieceColor = pieceColor_;
         boardClass = boardClass_;
 
         numPositionsEvaluated = 0;
 
         // tuning values
-        captureDifferenceMultiplier = 1.25;
+        captureDifferenceMultiplier = 2;
         recaptureBonus = 30;
         checkBonus = 75;
-	}
+    }
 
-    public double GetValue(int pieceType)
+    public int GetValue(int pieceType)
     {
         switch (pieceType)
         {
-            case Pawn: return 1;
-            case Knight: return 3;
-            case Bishop: return 3.15;
-            case Rook: return 5;
-            case Queen: return 9;
+            case Pawn: return 100;
+            case Knight: return 300;
+            case Bishop: return 315;
+            case Rook: return 500;
+            case Queen: return 900;
             default: return 0;
         }
     }
@@ -53,24 +53,24 @@ public class ChessBot
 
     ////////////////////////////////////////////////
 
-	public Move SelectMove()
-	{
+    public Move SelectMove()
+    {
         numPositionsEvaluated = 0;
-		List<Move> legalMoves = GenerateAllLegalMoves(boardClass, pieceColor);
+        List<Move> legalMoves = GenerateAllLegalMoves(boardClass, pieceColor);
         legalMoves = OrderMoves(legalMoves);
 
         Move bestMove = legalMoves[0];
-        double bestEval = pieceColor == White ? -999999 : 999999;
+        int bestEval = pieceColor == White ? -999999 : 999999;
 
-        double alpha = -999999;
-        double beta = 999999;
+        int alpha = -999999;
+        int beta = 999999;
 
         foreach (Move move in legalMoves)
         {
             boardClass.MakeMove(move);
-            double eval = Minimax(5, alpha, beta);
+            int eval = Minimax(4, alpha, beta);
             boardClass.UndoMove();
-            
+
             if (pieceColor == White)
             {
                 if (eval > bestEval)
@@ -90,23 +90,24 @@ public class ChessBot
                 beta = Math.Min(beta, bestEval);
             }
 
-            if (beta <= alpha) {
+            if (beta <= alpha)
+            {
                 cutoffs++;
                 break;
             }
         }
-        
-		return bestMove;
-	}
 
-    public double EvaluateBoard()
+        return bestMove;
+    }
+
+    public int EvaluateBoard()
     {
         numPositionsEvaluated++;
 
-        double whiteOpening = 0;
-        double whiteEndgame = 0;
-        double blackOpening = 0;
-        double blackEndgame = 0;
+        int whiteOpening = 0;
+        int whiteEndgame = 0;
+        int blackOpening = 0;
+        int blackEndgame = 0;
 
         int gameProgression = 0;
 
@@ -117,7 +118,7 @@ public class ChessBot
 
             int pieceType = GetPieceType(piece);
             int pieceColor = GetPieceColor(piece);
-            double pieceValue = GetValue(pieceType);
+            int pieceValue = GetValue(pieceType);
 
             switch (pieceType)
             {
@@ -130,18 +131,18 @@ public class ChessBot
             {
                 switch (pieceType)
                 {
-                    case Pawn: 
-                        whiteOpening += wpStartingTable[i] / 100.0; whiteEndgame += wpEndgameTable[i] / 100.0; break;
-                    case Knight: 
-                        whiteOpening += wnStartingTable[i] / 100.0; whiteEndgame += nEndgameTable[i] / 100.0; break;
-                    case Bishop: 
-                        whiteOpening += wbStartingTable[i] / 100.0; whiteEndgame += bEndgameTable[i] / 100.0; break;
-                    case Rook: 
-                        whiteOpening += wrStartingTable[i] / 100.0; whiteEndgame += rEndgameTable[i] / 100.0; break;
-                    case Queen: 
-                        whiteOpening += wqStartingTable[i] / 100.0; whiteEndgame += qEndgameTable[i] / 100.0; break;
-                    case King: 
-                        whiteOpening += wkStartingTable[i] / 100.0; whiteEndgame += wkEndgameTable[i] / 100.0; break;
+                    case Pawn:
+                        whiteOpening += wpStartingTable[i]; whiteEndgame += wpEndgameTable[i]; break;
+                    case Knight:
+                        whiteOpening += wnStartingTable[i]; whiteEndgame += nEndgameTable[i]; break;
+                    case Bishop:
+                        whiteOpening += wbStartingTable[i]; whiteEndgame += bEndgameTable[i]; break;
+                    case Rook:
+                        whiteOpening += wrStartingTable[i]; whiteEndgame += rEndgameTable[i]; break;
+                    case Queen:
+                        whiteOpening += wqStartingTable[i]; whiteEndgame += qEndgameTable[i]; break;
+                    case King:
+                        whiteOpening += wkStartingTable[i]; whiteEndgame += wkEndgameTable[i]; break;
                 }
 
                 whiteOpening += pieceValue;
@@ -151,18 +152,18 @@ public class ChessBot
             {
                 switch (pieceType)
                 {
-                    case Pawn: 
-                        blackOpening += bpStartingTable[i] / 100.0; blackEndgame += bpEndgameTable[i] / 100.0; break;
-                    case Knight: 
-                        blackOpening += bnStartingTable[i] / 100.0; blackEndgame += nEndgameTable[i] / 100.0; break;
-                    case Bishop: 
-                        blackOpening += bbStartingTable[i] / 100.0; blackEndgame += bEndgameTable[i] / 100.0; break;
-                    case Rook: 
-                        blackOpening += brStartingTable[i] / 100.0; blackEndgame += rEndgameTable[i] / 100.0; break;
-                    case Queen: 
-                        blackOpening += bqStartingTable[i] / 100.0; blackEndgame += qEndgameTable[i] / 100.0; break;
-                    case King: 
-                        blackOpening += bkStartingTable[i] / 100.0; blackEndgame += bkEndgameTable[i] / 100.0; break;
+                    case Pawn:
+                        blackOpening += bpStartingTable[i]; blackEndgame += bpEndgameTable[i]; break;
+                    case Knight:
+                        blackOpening += bnStartingTable[i]; blackEndgame += nEndgameTable[i]; break;
+                    case Bishop:
+                        blackOpening += bbStartingTable[i]; blackEndgame += bEndgameTable[i]; break;
+                    case Rook:
+                        blackOpening += brStartingTable[i]; blackEndgame += rEndgameTable[i]; break;
+                    case Queen:
+                        blackOpening += bqStartingTable[i]; blackEndgame += qEndgameTable[i]; break;
+                    case King:
+                        blackOpening += bkStartingTable[i]; blackEndgame += bkEndgameTable[i]; break;
                 }
 
                 blackOpening += pieceValue;
@@ -172,21 +173,21 @@ public class ChessBot
 
         if (gameProgression > 24) gameProgression = 24;
 
-        return (((whiteOpening - blackOpening) * gameProgression) 
-            + ((whiteEndgame - blackEndgame) * (24 - gameProgression))) / 24.0;
+        return (int)((((whiteOpening - blackOpening) * gameProgression)
+            + ((whiteEndgame - blackEndgame) * (24 - gameProgression))) / 24.0);
     }
 
     public List<Move> OrderMoves(List<Move> moves)
     {
-        var moveScores = new double[moves.Count];
+        var moveScores = new int[moves.Count];
 
         for (int i = 0; i < moveScores.Length; i++)
         {
-            double moveScore = 0;
+            int moveScore = 0;
             int piece = boardClass.GetPiece(moves[i].startingSquare);
             int pieceType = GetPieceType(piece);
             int pieceColor = GetPieceColor(piece);
-            int captureType = GetPieceType(piece);
+            int captureType = GetPieceType(boardClass.GetPiece(moves[i].targetSquare));
 
             // captures
             if (captureType != emptySquare || (piece & 32) == isEnpassantSquare)
@@ -207,7 +208,7 @@ public class ChessBot
             //     moveScore += checkBonus;
             // }
             // boardClass.UndoMove();
-            
+
             // promotions
             if (pieceType == Pawn)
             {
@@ -221,23 +222,23 @@ public class ChessBot
             var neighbors = GetSurroundingIndicies(moves[i].targetSquare);
             if (pieceColor == White)
             {
-                if ((neighbors[0] != -1) 
-                    && GetPieceType(boardClass.GetPiece(neighbors[0])) == Pawn 
+                if ((neighbors[0] != -1)
+                    && GetPieceType(boardClass.GetPiece(neighbors[0])) == Pawn
                     && GetPieceColor(boardClass.GetPiece(neighbors[0])) != pieceColor)
                     moveScore -= GetValue(pieceType);
-                else if ((neighbors[2] != -1) 
-                    && GetPieceType(boardClass.GetPiece(neighbors[2])) == Pawn 
+                else if ((neighbors[2] != -1)
+                    && GetPieceType(boardClass.GetPiece(neighbors[2])) == Pawn
                     && GetPieceColor(boardClass.GetPiece(neighbors[2])) != pieceColor)
                     moveScore -= GetValue(pieceType);
             }
             else
             {
-                if ((neighbors[6] != -1) 
-                    && GetPieceType(boardClass.GetPiece(neighbors[6])) == Pawn 
+                if ((neighbors[6] != -1)
+                    && GetPieceType(boardClass.GetPiece(neighbors[6])) == Pawn
                     && GetPieceColor(boardClass.GetPiece(neighbors[6])) != pieceColor)
                     moveScore -= GetValue(pieceType);
-                else if ((neighbors[8] != -1) 
-                    && GetPieceType(boardClass.GetPiece(neighbors[8])) == Pawn 
+                else if ((neighbors[8] != -1)
+                    && GetPieceType(boardClass.GetPiece(neighbors[8])) == Pawn
                     && GetPieceColor(boardClass.GetPiece(neighbors[8])) != pieceColor)
                     moveScore -= GetValue(pieceType);
             }
@@ -261,9 +262,9 @@ public class ChessBot
         return moves;
     }
 
-    public double Minimax(int depth, double alpha, double beta)
+    public int Minimax(int depth, int alpha, int beta)
     {
-        if (depth == 0) {return EvaluateBoard();}
+        if (depth == 0) { return EvaluateBoard(); }
 
         int nextTurn = Board.nextTurn;
 
@@ -277,7 +278,7 @@ public class ChessBot
             {
                 if (nextTurn == White)
                     return -999999 - depth;
-                
+
                 return 999999 + depth;
             }
 
@@ -288,15 +289,15 @@ public class ChessBot
 
         if (Board.nextTurn == White)
         {
-            double maxEval = -999999;
+            int maxEval = -999999;
             foreach (Move move in legalMoves)
             {
                 boardClass.MakeMove(move);
-                double eval = Minimax(depth - 1, alpha, beta);
+                int eval = Minimax(depth - 1, alpha, beta);
                 boardClass.UndoMove();
                 maxEval = Math.Max(maxEval, eval);
                 alpha = Math.Max(alpha, eval);
-                if (beta <= alpha) 
+                if (beta <= alpha)
                 {
                     cutoffs++;
                     break;
@@ -306,15 +307,15 @@ public class ChessBot
         }
         else
         {
-            double minEval = 999999;
+            int minEval = 999999;
             foreach (Move move in legalMoves)
             {
                 boardClass.MakeMove(move);
-                double eval = Minimax(depth - 1, alpha, beta);
+                int eval = Minimax(depth - 1, alpha, beta);
                 boardClass.UndoMove();
                 minEval = Math.Min(minEval, eval);
                 beta = Math.Min(beta, eval);
-                if (beta <= alpha) 
+                if (beta <= alpha)
                 {
                     cutoffs++;
                     break;

@@ -27,13 +27,13 @@ public static class Square
 	];
 
 	// x, y
-    public static readonly int[][] knightDirections = [
+	public static readonly int[][] knightDirections = [
 		[-1, 2], [1, 2],
 		[-2, 1], [2, 1],
 		[-1, -2], [1, -2],
 		[-2, -1], [2, -1]
 	];
-	
+
 	public static readonly int[][] bishopDirections = [
 		[-1, 1], // up and left
 		[1, 1], // up and right
@@ -48,7 +48,7 @@ public static class Square
 		[-1, 0], // left
 	];
 
-    public static readonly int[][] queenDirections = [
+	public static readonly int[][] queenDirections = [
 		[-1, 1], // up and left
 		[1, 1], // up and right
 		[1, -1], // down and right
@@ -63,17 +63,17 @@ public static class Square
 	{
 		return Array.IndexOf(SQUARE_NAMES, name);
 	}
-	
+
 	public static string SQIndexToName(int index)
 	{
 		return SQUARE_NAMES[index];
 	}
 
-    public static int GetSquare(int file_index, int rank_index)
+	public static int GetSquare(int file_index, int rank_index)
 	{
 		return file_index + (rank_index * 8);
 	}
-	
+
 	public static int GetFileIndex(int index)
 	{
 		return index % 8;
@@ -87,7 +87,7 @@ public static class Square
 	public static int GetManhattanDistance(int start, int end)
 	{
 		// number of orthogonal steps (king without diagonal)
-		return Math.Abs(GetFileIndex(start) - GetFileIndex(end)) 
+		return Math.Abs(GetFileIndex(start) - GetFileIndex(end))
 			+ Math.Abs(GetRankIndex(start) - GetRankIndex(end));
 	}
 
@@ -95,7 +95,7 @@ public static class Square
 	{
 		// number of king steps
 		return Math.Max(
-			Math.Abs(GetFileIndex(start) - GetFileIndex(end)), 
+			Math.Abs(GetFileIndex(start) - GetFileIndex(end)),
 			Math.Abs(GetRankIndex(start) - GetRankIndex(end))
 		);
 	}

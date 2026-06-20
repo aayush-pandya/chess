@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 
 window/size/viewport_width=1120
 window/size/viewport_height=1120
+window/size/resizable=false
 
 [dotnet]
 

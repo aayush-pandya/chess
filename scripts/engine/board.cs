@@ -11,9 +11,9 @@ public partial class Board
     public void MakeMove(Move move)
     {
         // save a copy of everything
-		int[] newBoard = (int[])board.Clone();
-		boardHistory.Push(newBoard);
-		clockHistory.Push(clocks);
+        int[] newBoard = (int[])board.Clone();
+        boardHistory.Push(newBoard);
+        clockHistory.Push(clocks);
 
         // update clocks
         ushort fullmoveClock = (ushort)(clocks & 0xFFFF);
@@ -21,7 +21,7 @@ public partial class Board
 
         halfmoveClock++;
         if ((board[move.startingSquare] & 7) == Pawn || (board[move.targetSquare] & 7) != emptySquare) halfmoveClock = 0;
-		if (nextTurn == Black) fullmoveClock++;
+        if (nextTurn == Black) fullmoveClock++;
 
         clocks = (ushort)((halfmoveClock << 16) | fullmoveClock);
 
@@ -34,10 +34,10 @@ public partial class Board
         }
 
         ClearBoardFlags(isEnpassantSquare);
-		if ((Math.Abs(move.startingSquare - move.targetSquare) == 16) && GetPieceType(board[move.startingSquare]) == Pawn)
-		{
-			SetFlag((move.startingSquare + move.targetSquare) / 2, isEnpassantSquare);
-		}
+        if ((Math.Abs(move.startingSquare - move.targetSquare) == 16) && GetPieceType(board[move.startingSquare]) == Pawn)
+        {
+            SetFlag((move.startingSquare + move.targetSquare) / 2, isEnpassantSquare);
+        }
 
         // castling (assumes its legal)
         if ((GetPieceType(board[move.startingSquare]) == King) && (Math.Abs(move.startingSquare - move.targetSquare) == 2))
@@ -91,14 +91,14 @@ public partial class Board
         nextTurn ^= 24; // xor
     }
 
-	public void UndoMove()
-	{
+    public void UndoMove()
+    {
         Array.Copy(boardHistory.Peek(), board, 64);
-		clocks = clockHistory.Pop();
-		boardHistory.Pop();
+        clocks = clockHistory.Pop();
+        boardHistory.Pop();
         moveHistory.Pop();
         nextTurn ^= 24; // toggles the turn
-	}
+    }
 
     public int GetNumPiece(int pieceType, int pieceColor)
     {

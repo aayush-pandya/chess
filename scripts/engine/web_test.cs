@@ -17,11 +17,11 @@ public class WebTest
         {
             20, 18, 19, 21, 22, 19, 18, 20,
             17, 17, 17, 17, 17, 17, 17, 17,
-            0,  0,  0,  0,  0,  0,  0,  0, 
-            0,  0,  0,  0,  0,  0,  0,  0, 
-            0,  0,  0,  0,  0,  0,  0,  0, 
-            0,  0,  0,  0,  0,  0,  0,  0, 
-            9,  9,  9,  9,  9,  9,  9,  9, 
+            0,  0,  0,  0,  0,  0,  0,  0,
+            0,  0,  0,  0,  0,  0,  0,  0,
+            0,  0,  0,  0,  0,  0,  0,  0,
+            0,  0,  0,  0,  0,  0,  0,  0,
+            9,  9,  9,  9,  9,  9,  9,  9,
             12, 10, 11, 13, 14, 11, 10, 12,
         };
 
@@ -38,8 +38,8 @@ public class WebTest
 
         while (true)
         {
-			Console.WriteLine("enter a move ");
-			string userMove = Console.ReadLine().ToLower();
+            Console.WriteLine("enter a move ");
+            string userMove = Console.ReadLine().ToLower();
 
             int startingSquare = SQNameToIndex(userMove.Substring(0, 2));
             int targetSquare = SQNameToIndex(userMove.Substring(2, 2));

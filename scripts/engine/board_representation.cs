@@ -9,15 +9,15 @@ namespace Chess;
 
 public partial class Board
 {
-	public static int[] board;
+    public static int[] board;
 
     public static Stack<int[]> boardHistory = new Stack<int[]>();
-	public static Stack<ushort> clockHistory = new Stack<ushort>();
+    public static Stack<ushort> clockHistory = new Stack<ushort>();
     public static Stack<Move> moveHistory = new Stack<Move>();
 
-	// first 8 bits for halfmove clock
-	// second 8 bits for fullmove clock
-	public static ushort clocks = 0x1;
+    // first 8 bits for halfmove clock
+    // second 8 bits for fullmove clock
+    public static ushort clocks = 0x1;
     public static byte nextTurn = 8; // white, 16 is black
 
     public Board()
