@@ -7,8 +7,7 @@ using static Chess.Square;
 
 namespace Chess;
 
-public partial class Board
-{
+public partial class Board {
     public static int[] board;
 
     public static Stack<int[]> boardHistory = new Stack<int[]>();
@@ -20,50 +19,40 @@ public partial class Board
     public static ushort clocks = 0x1;
     public static byte nextTurn = 8; // white, 16 is black
 
-    public Board()
-    {
+    public Board() {
         board = new int[64];
     }
 
-    public void ClearBoard()
-    {
+    public void ClearBoard() {
         board = new int[64];
     }
 
-    public int[] GetBoard()
-    {
+    public int[] GetBoard() {
         return board; // not a copy
     }
 
-    public int GetPiece(int index)
-    {
+    public int GetPiece(int index) {
         return board[index];
     }
 
-    public void AddPiece(int targetSquare, int pieceType)
-    {
+    public void AddPiece(int targetSquare, int pieceType) {
         board[targetSquare] = pieceType;
     }
 
-    public void RemovePiece(int targetSquare)
-    {
+    public void RemovePiece(int targetSquare) {
         board[targetSquare] = emptySquare;
     }
 
-    public void SetFlag(int targetSquare, int flag)
-    {
+    public void SetFlag(int targetSquare, int flag) {
         board[targetSquare] |= flag;
     }
 
-    public void RemoveFlag(int targetSquare, int flag)
-    {
+    public void RemoveFlag(int targetSquare, int flag) {
         board[targetSquare] &= ~flag;
     }
 
-    public void ClearBoardFlags(int flag)
-    {
-        for (int i = 0; i < board.Length; i++)
-        {
+    public void ClearBoardFlags(int flag) {
+        for (int i = 0; i < board.Length; i++) {
             board[i] &= ~flag;
         }
     }

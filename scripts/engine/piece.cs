@@ -1,7 +1,6 @@
 namespace Chess;
 
-public static class Piece
-{
+public static class Piece {
     public const int emptySquare = 0;
     public const int Pawn = 1;
     public const int Knight = 2;
@@ -16,13 +15,11 @@ public static class Piece
     public const int isEnpassantSquare = 32;
     public const int hasMoved = 64;
 
-    public static int GetPieceType(int piece)
-    {
+    public static int GetPieceType(int piece) {
         return piece & 7;
     }
 
-    public static int GetPieceColor(int piece)
-    {
+    public static int GetPieceColor(int piece) {
         return piece & 24;
     }
 }

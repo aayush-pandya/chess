@@ -10,8 +10,7 @@ using static Chess.Square;
 
 namespace Chess.Bot;
 
-public class ChessBot
-{
+public class ChessBot {
     public int pieceColor;
     public Board boardClass;
     public long numPositionsEvaluated;
@@ -25,8 +24,7 @@ public class ChessBot
 
     public int maxDepth;
 
-    public ChessBot(Board boardClass_, int pieceColor_ = Black)
-    {
+    public ChessBot(Board boardClass_, int pieceColor_ = Black) {
         pieceColor = pieceColor_;
         boardClass = boardClass_;
 
@@ -38,10 +36,8 @@ public class ChessBot
         checkBonus = 75;
     }
 
-    public int GetValue(int pieceType)
-    {
-        switch (pieceType)
-        {
+    public int GetValue(int pieceType) {
+        switch (pieceType) {
             case Pawn: return 100;
             case Knight: return 300;
             case Bishop: return 315;
@@ -51,15 +47,13 @@ public class ChessBot
         }
     }
 
-    public long GetNumPositionsLastEvaluated()
-    {
+    public long GetNumPositionsLastEvaluated() {
         return numPositionsEvaluated;
     }
 
     ////////////////////////////////////////////////
 
-    public Move SelectMove()
-    {
+    public Move SelectMove() {
         numPositionsEvaluated = 0;
         List<Move> legalMoves = GenerateAllLegalMoves(boardClass, pieceColor);
         legalMoves = OrderMoves(legalMoves);
@@ -70,33 +64,27 @@ public class ChessBot
         int alpha = negInf;
         int beta = posInf;
 
-        foreach (Move move in legalMoves)
-        {
+        foreach (Move move in legalMoves) {
             boardClass.MakeMove(move);
             int eval = Minimax(4, alpha, beta);
             boardClass.UndoMove();
 
-            if (pieceColor == White)
-            {
-                if (eval > bestEval)
-                {
+            if (pieceColor == White) {
+                if (eval > bestEval) {
                     bestMove = move;
                     bestEval = eval;
                 }
                 alpha = Math.Max(alpha, bestEval);
             }
-            else
-            {
-                if (eval < bestEval)
-                {
+            else {
+                if (eval < bestEval) {
                     bestMove = move;
                     bestEval = eval;
                 }
                 beta = Math.Min(beta, bestEval);
             }
 
-            if (beta <= alpha)
-            {
+            if (beta <= alpha) {
                 break;
             }
         }
@@ -104,8 +92,7 @@ public class ChessBot
         return bestMove;
     }
 
-    public int EvaluateBoard()
-    {
+    public int EvaluateBoard() {
         numPositionsEvaluated++;
 
         int whiteOpening = 0;
@@ -115,8 +102,7 @@ public class ChessBot
 
         int gameProgression = 0;
 
-        for (int i = 0; i < 64; i++)
-        {
+        for (int i = 0; i < 64; i++) {
             int piece = boardClass.GetPiece(i);
             if (GetPieceType(piece) == emptySquare) continue;
 
@@ -124,17 +110,14 @@ public class ChessBot
             int pieceColor = GetPieceColor(piece);
             int pieceValue = GetValue(pieceType);
 
-            switch (pieceType)
-            {
+            switch (pieceType) {
                 case Knight: case Bishop: gameProgression += 1; break;
                 case Rook: gameProgression += 2; break;
                 case Queen: gameProgression += 4; break;
             }
 
-            if (pieceColor == White)
-            {
-                switch (pieceType)
-                {
+            if (pieceColor == White) {
+                switch (pieceType) {
                     case Pawn:
                         whiteOpening += wpStartingTable[i]; whiteEndgame += wpEndgameTable[i]; break;
                     case Knight:
@@ -152,10 +135,8 @@ public class ChessBot
                 whiteOpening += pieceValue;
                 whiteEndgame += pieceValue;
             }
-            else
-            {
-                switch (pieceType)
-                {
+            else {
+                switch (pieceType) {
                     case Pawn:
                         blackOpening += bpStartingTable[i]; blackEndgame += bpEndgameTable[i]; break;
                     case Knight:
@@ -181,12 +162,10 @@ public class ChessBot
             + ((whiteEndgame - blackEndgame) * (24 - gameProgression))) / 24.0);
     }
 
-    public List<Move> OrderMoves(List<Move> moves)
-    {
+    public List<Move> OrderMoves(List<Move> moves) {
         var moveScores = new int[moves.Count];
 
-        for (int i = 0; i < moveScores.Length; i++)
-        {
+        for (int i = 0; i < moveScores.Length; i++) {
             int moveScore = 0;
             int piece = boardClass.GetPiece(moves[i].startingSquare);
             int pieceType = GetPieceType(piece);
@@ -194,14 +173,12 @@ public class ChessBot
             int captureType = GetPieceType(boardClass.GetPiece(moves[i].targetSquare));
 
             // captures
-            if (captureType != emptySquare || (piece & 32) == isEnpassantSquare)
-            {
+            if (captureType != emptySquare || (piece & 32) == isEnpassantSquare) {
                 moveScore = ((10 * GetValue(captureType)) - GetValue(pieceType)) * captureDifferenceMultiplier;
             }
 
             // recpatures
-            if (moves[i].targetSquare == Board.moveHistory.Peek().targetSquare)
-            {
+            if (moves[i].targetSquare == Board.moveHistory.Peek().targetSquare) {
                 moveScore += recaptureBonus;
             }
 
@@ -214,18 +191,15 @@ public class ChessBot
             // boardClass.UndoMove();
 
             // promotions
-            if (pieceType == Pawn)
-            {
-                if (moves[i].promotionPieceType != 0)
-                {
+            if (pieceType == Pawn) {
+                if (moves[i].promotionPieceType != 0) {
                     moveScore += GetValue(moves[i].promotionPieceType);
                 }
             }
 
             // moving to a spot with a pawn on it
             var neighbors = GetSurroundingIndicies(moves[i].targetSquare);
-            if (pieceColor == White)
-            {
+            if (pieceColor == White) {
                 if ((neighbors[0] != -1)
                     && GetPieceType(boardClass.GetPiece(neighbors[0])) == Pawn
                     && GetPieceColor(boardClass.GetPiece(neighbors[0])) != pieceColor)
@@ -235,8 +209,7 @@ public class ChessBot
                     && GetPieceColor(boardClass.GetPiece(neighbors[2])) != pieceColor)
                     moveScore -= GetValue(pieceType);
             }
-            else
-            {
+            else {
                 if ((neighbors[6] != -1)
                     && GetPieceType(boardClass.GetPiece(neighbors[6])) == Pawn
                     && GetPieceColor(boardClass.GetPiece(neighbors[6])) != pieceColor)
@@ -251,12 +224,9 @@ public class ChessBot
         }
 
         // order moves 
-        for (int i = 0; i < moves.Count - 1; i++)
-        {
-            for (int j = i + 1; j > 0; j--)
-            {
-                if (moveScores[j - 1] < moveScores[j])
-                {
+        for (int i = 0; i < moves.Count - 1; i++) {
+            for (int j = i + 1; j > 0; j--) {
+                if (moveScores[j - 1] < moveScores[j]) {
                     (moves[j], moves[j - 1]) = (moves[j - 1], moves[j]);
                     (moveScores[j], moveScores[j - 1]) = (moveScores[j - 1], moveScores[j]);
                 }
@@ -266,8 +236,7 @@ public class ChessBot
         return moves;
     }
 
-    public int Minimax(int depth, int alpha, int beta)
-    {
+    public int Minimax(int depth, int alpha, int beta) {
         if (depth == 0) { return EvaluateBoard(); }
 
         int nextTurn = Board.nextTurn;
@@ -277,14 +246,12 @@ public class ChessBot
         Console.WriteLine("\n\nnum legal moves: " + legalMoves.Count + " depth: " + depth);
         //Console.WriteLine("starting square: " )
 
-        if (legalMoves.Count == 0)
-        {
+        if (legalMoves.Count == 0) {
             GameEnd outcome = DetermineOutcome(boardClass, nextTurn);
             Console.WriteLine("0 legal moves for");
             Console.WriteLine(nextTurn == White ? "White" : "Black");
 
-            if (outcome == Checkmate)
-            {
+            if (outcome == Checkmate) {
                 Console.WriteLine("it is checkmate");
                 if (nextTurn == White)
                     return -500000 + depth;
@@ -297,46 +264,44 @@ public class ChessBot
 
         legalMoves = OrderMoves(legalMoves);
 
-        if (nextTurn == White)
-        {
+        if (nextTurn == White) {
             int maxEval = negInf;
-            foreach (Move move in legalMoves)
-            {
+            foreach (Move move in legalMoves) {
                 boardClass.MakeMove(move);
                 int eval = Minimax(depth - 1, alpha, beta);
                 boardClass.UndoMove();
 
                 maxEval = Math.Max(maxEval, eval);
                 alpha = Math.Max(alpha, eval);
-                if (beta <= alpha)
-                {
+                if (beta <= alpha) {
                     break;
                 }
             }
             return maxEval;
         }
-        else
-        {
+        else {
             int minEval = posInf;
-            foreach (Move move in legalMoves)
-            {
+            foreach (Move move in legalMoves) {
                 boardClass.MakeMove(move);
                 int eval = Minimax(depth - 1, alpha, beta);
                 boardClass.UndoMove();
                 minEval = Math.Min(minEval, eval);
                 beta = Math.Min(beta, eval);
-                if (beta <= alpha)
-                {
+                if (beta <= alpha) {
                     break;
                 }
             }
             return minEval;
         }
     }
+
+    public int QuiescenceSearch(int alpha, int beta) {
+        
+        return 0;
+    }
 }
 
-public static class SquareTables
-{
+public static class SquareTables {
     public static readonly int[] wpStartingTable =
     {
           0,   0,   0,   0,   0,   0,   0,   0,

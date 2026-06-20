@@ -22,7 +22,7 @@ var start = [
 	0b01100, 0b01010, 0b01011, 0b01101, 0b01110, 0b01011, 0b01010, 0b01100,
 ]
 
-var checkmate_test = " k      p    pbpPr      K      P    n      p                  q "
+var checkmate_test = "k  B   r                           N    PPP     PPP      K      "
 
 func _ready() -> void:
 	var pos = get_lfen(checkmate_test)

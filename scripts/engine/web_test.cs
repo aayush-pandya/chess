@@ -7,10 +7,8 @@ using Chess.Bot;
 
 namespace Chess;
 
-public class WebTest
-{
-    public static void Main(string[] args)
-    {
+public class WebTest {
+    public static void Main(string[] args) {
         //dotnet clean && dotnet run --property:OutputType=Exe
 
         int[] startingPos = new int[64]
@@ -34,14 +32,12 @@ public class WebTest
         Console.WriteLine("connected");
 
         int i = 0;
-        foreach (int pos in checkmate_test)
-        {
+        foreach (int pos in checkmate_test) {
             board.AddPiece(i, pos);
             i++;
         }
 
-        while (true)
-        {
+        while (true) {
             Console.WriteLine("enter a move ");
             string userMove = Console.ReadLine().ToLower();
 
@@ -53,13 +49,11 @@ public class WebTest
             Console.WriteLine(startingSquare);
             Console.WriteLine(targetSquare);
 
-            if (userMove.Length > 4)
-            {
+            if (userMove.Length > 4) {
                 Console.WriteLine("enter a piece type to promote: ");
                 string p = Console.ReadLine();
 
-                switch (p)
-                {
+                switch (p) {
                     case "r": promotionPieceType = Rook; break;
                     case "b": promotionPieceType = Bishop; break;
                     case "q": promotionPieceType = Queen; break;
@@ -70,8 +64,7 @@ public class WebTest
 
             bool isLegal = IsLegal(board, startingSquare, targetSquare);
 
-            if (isLegal)
-            {
+            if (isLegal) {
                 Move move = new Move(startingSquare, targetSquare, promotionPieceType);
                 board.MakeMove(move);
 
@@ -80,8 +73,7 @@ public class WebTest
                 Console.WriteLine(SQIndexToName(botMove.startingSquare));
                 Console.WriteLine(SQIndexToName(botMove.targetSquare));
             }
-            else
-            {
+            else {
                 Console.WriteLine("illegal move try again");
             }
         }

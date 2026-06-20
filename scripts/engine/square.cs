@@ -2,8 +2,7 @@ using System;
 
 namespace Chess;
 
-public static class Square
-{
+public static class Square {
 	public static readonly int[] SQUARES = {
 		 0,  1,  2,  3,  4,  5,  6,  7,
 		 8,  9, 10, 11, 12, 13, 14, 15,
@@ -59,40 +58,33 @@ public static class Square
 		[-1, 0], // left
 	];
 
-	public static int SQNameToIndex(string name)
-	{
+	public static int SQNameToIndex(string name) {
 		return Array.IndexOf(SQUARE_NAMES, name);
 	}
 
-	public static string SQIndexToName(int index)
-	{
+	public static string SQIndexToName(int index) {
 		return SQUARE_NAMES[index];
 	}
 
-	public static int GetSquare(int file_index, int rank_index)
-	{
+	public static int GetSquare(int file_index, int rank_index) {
 		return file_index + (rank_index * 8);
 	}
 
-	public static int GetFileIndex(int index)
-	{
+	public static int GetFileIndex(int index) {
 		return index % 8;
 	}
 
-	public static int GetRankIndex(int index)
-	{
+	public static int GetRankIndex(int index) {
 		return (int)Math.Floor(index / 8.0);
 	}
 
-	public static int GetManhattanDistance(int start, int end)
-	{
+	public static int GetManhattanDistance(int start, int end) {
 		// number of orthogonal steps (king without diagonal)
 		return Math.Abs(GetFileIndex(start) - GetFileIndex(end))
 			+ Math.Abs(GetRankIndex(start) - GetRankIndex(end));
 	}
 
-	public static int GetKingDistance(int start, int end)
-	{
+	public static int GetKingDistance(int start, int end) {
 		// number of king steps
 		return Math.Max(
 			Math.Abs(GetFileIndex(start) - GetFileIndex(end)),
@@ -100,23 +92,20 @@ public static class Square
 		);
 	}
 
-	public static int GetKnightDistance(int start, int end)
-	{
+	public static int GetKnightDistance(int start, int end) {
 		// good luck
 		// https://math.stackexchange.com/questions/3270282/chess-board-knight-distance
 		return 0;
 	}
 }
 
-public enum Outcome
-{
+public enum Outcome {
 	WhiteWin = 1,
 	BlackWin = -1,
 	Draw = 0,
 }
 
-public enum GameEnd
-{
+public enum GameEnd {
 	Checkmate,
 	Stalemate,
 	InsufficientMaterial,
