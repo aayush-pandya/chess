@@ -14,12 +14,16 @@ public class ChessBot
 {
     public int pieceColor;
     public Board boardClass;
-    public long cutoffs;
     public long numPositionsEvaluated;
 
     public int captureDifferenceMultiplier;
     public int recaptureBonus;
     public int checkBonus;
+
+    public static int posInf = 999999;
+    public static int negInf = -999999;
+
+    public int maxDepth;
 
     public ChessBot(Board boardClass_, int pieceColor_ = Black)
     {
@@ -61,10 +65,10 @@ public class ChessBot
         legalMoves = OrderMoves(legalMoves);
 
         Move bestMove = legalMoves[0];
-        int bestEval = pieceColor == White ? -999999 : 999999;
+        int bestEval = pieceColor == White ? negInf : posInf;
 
-        int alpha = -999999;
-        int beta = 999999;
+        int alpha = negInf;
+        int beta = posInf;
 
         foreach (Move move in legalMoves)
         {
@@ -93,7 +97,6 @@ public class ChessBot
 
             if (beta <= alpha)
             {
-                cutoffs++;
                 break;
             }
         }
@@ -271,16 +274,22 @@ public class ChessBot
 
         List<Move> legalMoves = GenerateAllLegalMoves(boardClass, nextTurn);
 
+        Console.WriteLine("num legal moves:");
+        Console.WriteLine(legalMoves.Count);
+
         if (legalMoves.Count == 0)
         {
             GameEnd outcome = DetermineOutcome(boardClass, nextTurn);
+            Console.WriteLine("\n\n0 legal moves for");
+            Console.WriteLine(nextTurn == White ? "White" : "Black");
 
             if (outcome == Checkmate)
             {
+                Console.WriteLine("it is checkmate");
                 if (nextTurn == White)
-                    return -999999 - depth;
+                    return -500000 + depth;
 
-                return 999999 + depth;
+                return 500000 - depth;
             }
 
             return 0; // stalemated
@@ -288,19 +297,19 @@ public class ChessBot
 
         legalMoves = OrderMoves(legalMoves);
 
-        if (Board.nextTurn == White)
+        if (nextTurn == White)
         {
-            int maxEval = -999999;
+            int maxEval = negInf;
             foreach (Move move in legalMoves)
             {
                 boardClass.MakeMove(move);
                 int eval = Minimax(depth - 1, alpha, beta);
                 boardClass.UndoMove();
+
                 maxEval = Math.Max(maxEval, eval);
                 alpha = Math.Max(alpha, eval);
                 if (beta <= alpha)
                 {
-                    cutoffs++;
                     break;
                 }
             }
@@ -308,7 +317,7 @@ public class ChessBot
         }
         else
         {
-            int minEval = 999999;
+            int minEval = posInf;
             foreach (Move move in legalMoves)
             {
                 boardClass.MakeMove(move);
@@ -318,7 +327,6 @@ public class ChessBot
                 beta = Math.Min(beta, eval);
                 if (beta <= alpha)
                 {
-                    cutoffs++;
                     break;
                 }
             }

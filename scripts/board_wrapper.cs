@@ -21,7 +21,6 @@ public partial class board_wrapper : Node
 		GD.Print("bot connected");
 	}
 
-
 	public bool MakeMove(int startingSquare, int targetSquare, int promotionPieceType)
 	{
 		// move
@@ -39,7 +38,7 @@ public partial class board_wrapper : Node
 		board.MakeMove(botMove);
 
 		GD.Print("Eval: ");
-		GD.Print(bot.EvaluateBoard());
+		GD.Print(bot.Minimax(4, -999999, 999999));
 		return bot.GetNumPositionsLastEvaluated();
 	}
 

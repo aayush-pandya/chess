@@ -81,13 +81,13 @@ func piece_moved(node):
 	var white_outcome: String = board_wrapper.GetOutcome(true).to_lower() # white
 	var black_outcome: String = board_wrapper.GetOutcome(false).to_lower() # black
 	
-	if white_outcome == "ongoing" and black_outcome == "ongoing":
-		var start_time = Time.get_ticks_usec()
-		var num_eval = board_wrapper.MakeBotMove()
-		var end_time = Time.get_ticks_usec()
-		print((end_time - start_time)/1000000.0, " seconds")
-		print("num positions evaluated: ", num_eval)
-		update_board()
+	#if white_outcome == "ongoing" and black_outcome == "ongoing":
+	var start_time = Time.get_ticks_usec()
+	var num_eval = board_wrapper.MakeBotMove()
+	var end_time = Time.get_ticks_usec()
+	print((end_time - start_time)/1000000.0, " seconds")
+	print("num positions evaluated: ", num_eval)
+	update_board()
 	print("\n\n")
 
 func show_hint_squares(node):
