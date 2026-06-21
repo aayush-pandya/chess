@@ -129,7 +129,7 @@ public class Evaluation {
         int kingDistance = GetManhattanDistance(selfPos, oppPos); // test to see if chebyshev is better
         int oppDistToCenter = Math.Max(3 - oppFile, oppFile - 4) + Math.Max(3 - oppRank, oppRank - 4);
 
-        return (oppDistToCenter * 10) - (kingDistance * 10);
+        return (oppDistToCenter * 100) + ((14 - kingDistance) * 75);
     }
 }
 

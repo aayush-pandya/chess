@@ -25,10 +25,11 @@ var start = [
 var checkmate_test1 = "k  B   r                           N    PPP     PPP      K      "
 var checkmate_test2 = "           K                                  k              q  "
 var checkmate_test3 = "                          qk   K                                "
-var checkmate_test4 = "              q              k K                                "
+var checkmate_test4 = "bbk                            K                                "
+var checkmate_test5 = "           K        P                                 k        q"
 
 func _ready() -> void:
-	var pos = get_lfen(checkmate_test2)
+	var pos = get_lfen(checkmate_test4)
 	print(pos)
 	set_pieces(pos)
 	board_wrapper.SetBoard(pos)

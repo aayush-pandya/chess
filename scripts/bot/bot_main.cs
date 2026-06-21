@@ -50,9 +50,11 @@ public class ChessBot {
         int alpha = Search.negInf;
         int beta = Search.posInf;
 
+        int depth = 4;
+
         foreach (Move move in legalMoves) {
             boardClass.MakeMove(move);
-            int eval = -moveSearcher.Minimax(4, -beta, -alpha);
+            int eval = -moveSearcher.Minimax(depth, -beta, -alpha);
             boardClass.UndoMove();
 
             if (eval > bestEval) {

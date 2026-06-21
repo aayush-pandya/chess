@@ -103,7 +103,7 @@ public class Search {
 
     // technically its negamax
     public int Minimax(int depth, int alpha, int beta) {
-        if (depth == 0) return QuiescenceSearch(alpha, beta);
+        if (depth == 0) return QuiescenceSearch(alpha, beta, maxDepth: 4);
 
         int nextTurn = Board.nextTurn;
         List<Move> legalMoves = GenerateAllLegalMoves(boardClass, nextTurn);
@@ -129,7 +129,8 @@ public class Search {
         return maxEval;
     }
 
-    public int QuiescenceSearch(int alpha, int beta) {
+    public int QuiescenceSearch(int alpha, int beta, int maxDepth=100) {
+
         int currentEvaluation = moveEvaluater.EvaluateBoard();
 
         // too good of a position, opponent would not go here
@@ -137,10 +138,14 @@ public class Search {
         // can force a better position, so update best possible position to force
         alpha = Math.Max(alpha, currentEvaluation);
 
+        if (maxDepth <= 0) {
+            return alpha;
+        }
+
         var legalCaptures = OrderMoves(GenerateAllLegalMoves(boardClass, Board.nextTurn, onlyCaptures: true));
         foreach (Move move in legalCaptures) {
             boardClass.MakeMove(move);
-            currentEvaluation = -QuiescenceSearch(-beta, -alpha);
+            currentEvaluation = -QuiescenceSearch(-beta, -alpha, maxDepth-1);
             boardClass.UndoMove();
 
             // exact same as a few lines above
