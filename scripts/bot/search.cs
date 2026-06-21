@@ -110,7 +110,7 @@ public class Search {
 
         if (legalMoves.Count == 0) {
             GameEnd outcome = DetermineOutcome(boardClass, nextTurn);
-            if (outcome == Checkmate) return -500000 + depth;
+            if (outcome == Checkmate) return -500000 - depth;
             else return 0; // stalemated
         }
 
@@ -130,7 +130,7 @@ public class Search {
     }
 
     public int QuiescenceSearch(int alpha, int beta) {
-        int currentEvaluation = moveEvaluater.EvaluateBoard(boardClass);
+        int currentEvaluation = moveEvaluater.EvaluateBoard();
 
         // too good of a position, opponent would not go here
         if (currentEvaluation >= beta) return beta;

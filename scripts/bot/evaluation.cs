@@ -4,6 +4,7 @@ using Chess;
 using static Chess.Bot.SquareTables;
 using static Chess.Square;
 using static Chess.Piece;
+using static Chess.LegalityChecker;
 
 namespace Chess.Bot;
 
@@ -36,13 +37,16 @@ public class Evaluation {
         }
     }
 
-    public int EvaluateBoard(Board boardClass) {
+    public int EvaluateBoard() {
         numPositionsEvaluated++;
 
         int whiteOpening = 0;
         int whiteEndgame = 0;
         int blackOpening = 0;
         int blackEndgame = 0;
+
+        int whiteKingPos = -1;
+        int blackKingPos = -1;
 
         int gameProgression = 0;
 
@@ -73,7 +77,9 @@ public class Evaluation {
                     case Queen:
                         whiteOpening += wqStartingTable[i]; whiteEndgame += qEndgameTable[i]; break;
                     case King:
-                        whiteOpening += wkStartingTable[i]; whiteEndgame += wkEndgameTable[i]; break;
+                        whiteOpening += wkStartingTable[i]; whiteEndgame += wkEndgameTable[i]; 
+                        whiteKingPos = i;
+                        break;
                 }
 
                 whiteOpening += pieceValue;
@@ -92,7 +98,9 @@ public class Evaluation {
                     case Queen:
                         blackOpening += bqStartingTable[i]; blackEndgame += qEndgameTable[i]; break;
                     case King:
-                        blackOpening += bkStartingTable[i]; blackEndgame += bkEndgameTable[i]; break;
+                        blackOpening += bkStartingTable[i]; blackEndgame += bkEndgameTable[i];
+                        blackKingPos = i;
+                        break;
                 }
 
                 blackOpening += pieceValue;
@@ -100,10 +108,28 @@ public class Evaluation {
             }
         }
 
+        int endgameDifference = whiteEndgame - blackEndgame;
+        if (endgameDifference >= 250) whiteEndgame += GetKingPosScore(whiteKingPos, blackKingPos);
+        if (endgameDifference <= -250) blackEndgame += GetKingPosScore(blackKingPos, whiteKingPos);
+
         if (gameProgression > 24) gameProgression = 24;
 
-        return (int)((((whiteOpening - blackOpening) * gameProgression)
-            + ((whiteEndgame - blackEndgame) * (24 - gameProgression))) / 24.0);
+        int totalEval = (int)((
+                ((whiteOpening - blackOpening) * gameProgression)
+                + ((whiteEndgame - blackEndgame) * (24 - gameProgression))
+                ) / 24.0);
+
+        return Board.nextTurn == White ? totalEval : -totalEval;
+    }
+
+    public int GetKingPosScore(int selfPos, int oppPos) {
+        int oppFile = GetFileIndex(oppPos); // x
+        int oppRank = GetRankIndex(oppPos); // y
+
+        int kingDistance = GetManhattanDistance(selfPos, oppPos); // test to see if chebyshev is better
+        int oppDistToCenter = Math.Max(3 - oppFile, oppFile - 4) + Math.Max(3 - oppRank, oppRank - 4);
+
+        return (oppDistToCenter * 10) - (kingDistance * 10);
     }
 }
 

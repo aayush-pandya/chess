@@ -17,6 +17,8 @@ public class ChessBot {
     public int recaptureBonus;
     public int checkBonus;
 
+    public int lastEval; // just for displaying
+
     public int maxDepth;
 
     public ChessBot(Board boardClass_, int pieceColor_ = Black) {
@@ -26,6 +28,8 @@ public class ChessBot {
         moveEvaluater = new Evaluation(boardClass);
         moveSearcher = new Search(boardClass, moveEvaluater);
 
+        lastEval = 0;
+
         // tuning values
         captureDifferenceMultiplier = 2;
         recaptureBonus = 30;
@@ -34,42 +38,35 @@ public class ChessBot {
 
     ////////////////////////////////////////////////
 
+    // also uses negamax
     public Move SelectMove() {
         moveEvaluater.ResetNumPositionsEvaluated();
         List<Move> legalMoves = GenerateAllLegalMoves(boardClass, pieceColor);
         legalMoves = moveSearcher.OrderMoves(legalMoves);
 
         Move bestMove = legalMoves[0];
-        int bestEval = pieceColor == White ? Search.negInf : Search.posInf;
 
+        int bestEval = Search.negInf; // bad for both
         int alpha = Search.negInf;
         int beta = Search.posInf;
 
         foreach (Move move in legalMoves) {
             boardClass.MakeMove(move);
-            int eval = moveSearcher.Minimax(4, alpha, beta);
+            int eval = -moveSearcher.Minimax(4, -beta, -alpha);
             boardClass.UndoMove();
 
-            if (pieceColor == White) {
-                if (eval > bestEval) {
-                    bestMove = move;
-                    bestEval = eval;
-                }
-                alpha = Math.Max(alpha, bestEval);
+            if (eval > bestEval) {
+                bestMove = move;
+                bestEval = eval;
             }
-            else {
-                if (eval < bestEval) {
-                    bestMove = move;
-                    bestEval = eval;
-                }
-                beta = Math.Min(beta, bestEval);
-            }
+            alpha = Math.Max(alpha, bestEval);
 
             if (beta <= alpha) {
                 break;
-            }
+            }        
         }
-
+        
+        lastEval = pieceColor == White ? bestEval : -bestEval; // for displaying the eval later
         return bestMove;
     }
 }
