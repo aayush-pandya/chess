@@ -22,10 +22,12 @@ var start = [
 	0b01100, 0b01010, 0b01011, 0b01101, 0b01110, 0b01011, 0b01010, 0b01100,
 ]
 
-var checkmate_test = "k  B   r                           N    PPP     PPP      K      "
+var checkmate_test1 = "k  B   r                           N    PPP     PPP      K      "
+var checkmate_test2 = "           K                                  k              q  "
+var checkmate_test3 = "                        qr k   K                                "
 
 func _ready() -> void:
-	var pos = get_lfen(checkmate_test)
+	var pos = get_lfen(checkmate_test3)
 	print(pos)
 	set_pieces(pos)
 	board_wrapper.SetBoard(pos)
@@ -33,7 +35,7 @@ func _ready() -> void:
 func get_lfen(string_):
 	var s = []
 	
-	for char_ in checkmate_test:
+	for char_ in string_:
 		if char_ == "P": s.append(9)
 		elif char_ == "N": s.append(10)
 		elif char_ == "B": s.append(11)

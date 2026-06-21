@@ -33,7 +33,7 @@ public partial class board_wrapper : Node {
 		Move botMove = bot.SelectMove();
 		board.MakeMove(botMove);
 
-		return bot.GetNumPositionsLastEvaluated();
+		return bot.moveEvaluater.GetNumPositionsLastEvaluated();
 	}
 
 	public void SetBoard(Godot.Collections.Array gdBoard) {
