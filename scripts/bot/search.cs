@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using Chess;
 
 using static Chess.LegalityChecker;
 using static Chess.GameEnd;
-using static Chess.Square;
 using static Chess.Piece;
-
-using static Chess.Bot.Evaluation;
 
 namespace Chess.Bot;
 
@@ -15,18 +13,79 @@ public class Search {
     Board boardClass;
     Evaluation moveEvaluater;
 
-    public int captureDifferenceMultiplier;
-    public int recaptureBonus;
-    public int checkBonus;
+    public Stopwatch stopwatch = new Stopwatch();
+    public bool timeEnded = false;
+    public int timeLimit = 5000;
+
+    // tuning
+    public int captureDifferenceMultiplier = 2;
+    public int recaptureBonus = 30;
+    public int checkBonus = 75;
+    public int deltaMargin = 200; // fro delta pruning in quiescence search
 
     public static int posInf = 999999;
     public static int negInf = -999999;
 
-    public Search(Board boardClass_, Evaluation moveEvaluater_) {
+    public int lastEval = 0; // just for displaying
+
+    public Search(Board boardClass_, Evaluation moveEvaluater_, int timeLimit_) {
         boardClass = boardClass_;
         moveEvaluater = moveEvaluater_;
+        timeLimit = timeLimit_;
     }
-    
+
+    public Move SelectMove(int pieceColor, int depth) {
+        moveEvaluater.ResetNumPositionsEvaluated();
+        List<Move> legalMoves = GenerateAllLegalMoves(boardClass, pieceColor);
+        legalMoves = OrderMoves(legalMoves);
+
+        Move bestMove = legalMoves[0];
+
+        int bestEval = negInf; // bad for both
+        int alpha = negInf;
+        int beta = posInf;
+
+        foreach (Move move in legalMoves) {
+            boardClass.MakeMove(move);
+            int eval = -Minimax(depth, -beta, -alpha);
+            boardClass.UndoMove();
+
+            if (eval > bestEval) {
+                bestMove = move;
+                bestEval = eval;
+            }
+            alpha = Math.Max(alpha, bestEval);
+
+            if (beta <= alpha) {
+                break;
+            }        
+        }
+        
+        lastEval = (pieceColor == White) ? bestEval : -bestEval; // for displaying the eval later
+        return bestMove;
+    }
+
+    public Move SelectMoveIteratively(int pieceColor) {
+        moveEvaluater.ResetNumPositionsEvaluated();
+        stopwatch.Restart();
+        timeEnded = false;
+
+        List<Move> legalMoves = GenerateAllLegalMoves(boardClass, pieceColor);
+        legalMoves = OrderMoves(legalMoves);
+        Move bestMove = legalMoves[0];
+
+        int maxDepth = 20;
+
+        for (int depth = 1; depth <= maxDepth; depth++) {
+            Move selectedMove = SelectMove(pieceColor, depth);
+            if (timeEnded) break;
+            bestMove = selectedMove;
+        }
+
+        stopwatch.Stop();
+        return bestMove;
+    }
+
     public List<Move> OrderMoves(List<Move> moves) {
         var moveScores = new int[moves.Count];
 
@@ -101,9 +160,16 @@ public class Search {
         return moves;
     }
 
-    // technically its negamax
     public int Minimax(int depth, int alpha, int beta) {
-        if (depth == 0) return QuiescenceSearch(alpha, beta, maxDepth: 0);
+        // iterative deepening check
+        if (stopwatch.ElapsedMilliseconds > timeLimit) {
+            timeEnded = true;
+        }
+
+        if (timeEnded) return 0;
+
+        // technically its negamax
+        if (depth == 0) return QuiescenceSearch(alpha, beta, maxDepth: 100);
 
         int nextTurn = Board.nextTurn;
         List<Move> legalMoves = GenerateAllLegalMoves(boardClass, nextTurn);
@@ -138,15 +204,26 @@ public class Search {
         // can force a better position, so update best possible position to force
         alpha = Math.Max(alpha, currentEvaluation);
 
+        if (currentEvaluation + deltaMargin + 900 < alpha) { // replace 900 with highest peice value
+            return alpha;
+        }
+
+        // taking too long, so it returns
         if (maxDepth <= 0) {
             return alpha;
         }
 
-        var legalCaptures = OrderMoves(GenerateAllLegalMoves(boardClass, Board.nextTurn, onlyCaptures: true));
+        var legalCaptures = OrderMoves(GenerateAllPseudoLegalMoves(boardClass, Board.nextTurn, onlyCaptures: true));
         foreach (Move move in legalCaptures) {
             boardClass.MakeMove(move);
-            currentEvaluation = -QuiescenceSearch(-beta, -alpha, maxDepth-1);
-            boardClass.UndoMove();
+            if (IsInCheck(boardClass, Board.nextTurn ^ 24)) {
+                boardClass.UndoMove();
+                continue;
+            }
+            else {
+                currentEvaluation = -QuiescenceSearch(-beta, -alpha, maxDepth-1);
+                boardClass.UndoMove();
+            }
 
             // exact same as a few lines above
             if (currentEvaluation >= beta) return beta;

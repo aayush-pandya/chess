@@ -33,7 +33,7 @@ public partial class board_wrapper : Node {
 		Move botMove = bot.SelectMove();
 		board.MakeMove(botMove);
 
-		GD.Print("Eval: " + bot.lastEval);
+		GD.Print("Eval: " + bot.moveSearcher.lastEval);
 
 		return bot.moveEvaluater.GetNumPositionsLastEvaluated();
 	}

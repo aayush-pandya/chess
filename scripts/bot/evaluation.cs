@@ -4,7 +4,6 @@ using Chess;
 using static Chess.Bot.SquareTables;
 using static Chess.Square;
 using static Chess.Piece;
-using static Chess.LegalityChecker;
 
 namespace Chess.Bot;
 
