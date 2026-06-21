@@ -30,6 +30,7 @@ var checkmate_test5 = "           K        P                                 k  
 
 func _ready() -> void:
 	var pos = get_lfen(checkmate_test4)
+	pos = start
 	print(pos)
 	set_pieces(pos)
 	board_wrapper.SetBoard(pos)

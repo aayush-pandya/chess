@@ -103,7 +103,7 @@ public class Search {
 
     // technically its negamax
     public int Minimax(int depth, int alpha, int beta) {
-        if (depth == 0) return QuiescenceSearch(alpha, beta, maxDepth: 4);
+        if (depth == 0) return QuiescenceSearch(alpha, beta, maxDepth: 0);
 
         int nextTurn = Board.nextTurn;
         List<Move> legalMoves = GenerateAllLegalMoves(boardClass, nextTurn);

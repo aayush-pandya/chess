@@ -82,8 +82,8 @@ public class Evaluation {
                         break;
                 }
 
-                whiteOpening += pieceValue;
-                whiteEndgame += pieceValue;
+                whiteOpening += (2 * pieceValue);
+                whiteEndgame += (2 * pieceValue);
             }
             else {
                 switch (pieceType) {
@@ -103,8 +103,8 @@ public class Evaluation {
                         break;
                 }
 
-                blackOpening += pieceValue;
-                blackEndgame += pieceValue;
+                blackOpening += (2 * pieceValue);
+                blackEndgame += (2 * pieceValue);
             }
         }
 
