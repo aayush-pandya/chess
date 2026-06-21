@@ -237,22 +237,21 @@ public class ChessBot {
     }
 
     public int Minimax(int depth, int alpha, int beta) {
-        if (depth == 0) { return EvaluateBoard(); }
-
         int nextTurn = Board.nextTurn;
+        if (depth == 0) return QuiescenceSearch(alpha, beta);
 
         List<Move> legalMoves = GenerateAllLegalMoves(boardClass, nextTurn);
 
-        Console.WriteLine("\n\nnum legal moves: " + legalMoves.Count + " depth: " + depth);
+        //Console.WriteLine("\n\nnum legal moves: " + legalMoves.Count + " depth: " + depth);
         //Console.WriteLine("starting square: " )
 
         if (legalMoves.Count == 0) {
             GameEnd outcome = DetermineOutcome(boardClass, nextTurn);
-            Console.WriteLine("0 legal moves for");
-            Console.WriteLine(nextTurn == White ? "White" : "Black");
+            //Console.WriteLine("0 legal moves for");
+            //Console.WriteLine(nextTurn == White ? "White" : "Black");
 
             if (outcome == Checkmate) {
-                Console.WriteLine("it is checkmate");
+                //Console.WriteLine("it is checkmate");
                 if (nextTurn == White)
                     return -500000 + depth;
 
@@ -296,8 +295,25 @@ public class ChessBot {
     }
 
     public int QuiescenceSearch(int alpha, int beta) {
-        
-        return 0;
+        int currentEvaluation = EvaluateBoard();
+
+        // too good of a position, opponent would not go here
+        if (currentEvaluation >= beta) return beta;
+        // can force a better position, so update best possible position to force
+        alpha = Math.Max(alpha, currentEvaluation);
+
+        var legalCaptures = OrderMoves(GenerateAllLegalMoves(boardClass, Board.nextTurn, onlyCaptures: true));
+        foreach (Move move in legalCaptures) {
+            boardClass.MakeMove(move);
+            currentEvaluation = -QuiescenceSearch(-beta, -alpha);
+            boardClass.UndoMove();
+
+            // exact same as a few lines above
+            if (currentEvaluation >= beta) return beta;
+            alpha = Math.Max(alpha, currentEvaluation);
+        }
+
+        return alpha; // best possible eval to force
     }
 }
 

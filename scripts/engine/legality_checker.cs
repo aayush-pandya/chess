@@ -162,12 +162,16 @@ public static class LegalityChecker {
         return moves;
     }
 
-    public static Move[] GenerateLegalMoves(Board boardClass, int startingSquare) {
+    public static Move[] GenerateLegalMoves(Board boardClass, int startingSquare, bool onlyCaptures=false) {
         var moves = new Move[27];
         var numMovesAdded = 0;
 
         foreach (Move move in GeneratePseudoLegalMoves(boardClass, startingSquare)) {
             if (IsLegal(boardClass, startingSquare, move.targetSquare, isPseudoLegal: true)) {
+                if (onlyCaptures && GetPieceType(boardClass.GetPiece(move.targetSquare)) == emptySquare) {
+                    continue;
+                }
+
                 moves[numMovesAdded] = move;
                 numMovesAdded++;
             }
@@ -178,13 +182,13 @@ public static class LegalityChecker {
         return moves;
     }
 
-    public static List<Move> GenerateAllLegalMoves(Board boardClass, int pieceColor) {
+    public static List<Move> GenerateAllLegalMoves(Board boardClass, int pieceColor, bool onlyCaptures=false) {
         var moves = new List<Move>();
         int[] board = boardClass.GetBoard();
 
         for (int i = 0; i < 64; i++) {
             if (GetPieceColor(board[i]) == pieceColor) {
-                moves.AddRange(GenerateLegalMoves(boardClass, i));
+                moves.AddRange(GenerateLegalMoves(boardClass, i, onlyCaptures: onlyCaptures));
             }
         }
 
