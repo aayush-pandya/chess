@@ -27,12 +27,16 @@ public class WebTest {
         {
 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 9, 9, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0        };
 
+        string color = Console.ReadLine();
+        int ccolor=Black;
+        if (color == "White")ccolor =White;
+
         Board board = new Board();
-        ChessBot bot = new ChessBot(board);
+        ChessBot bot = new ChessBot(board, pieceColor_: ccolor);
         Console.WriteLine("connected");
 
         int i = 0;
-        foreach (int pos in checkmate_test) {
+        foreach (int pos in startingPos) {
             board.AddPiece(i, pos);
             i++;
         }
