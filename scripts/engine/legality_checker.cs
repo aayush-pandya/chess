@@ -19,15 +19,15 @@ public static class LegalityChecker {
 		bool hasPieceMoved = (board[startingSquare] & 64) == hasMoved;
 
 		void AddMove(int targetSquare) {
-			//if (targetSquare == -1) return; // out of bounds
 			if (targetSquare < 0 || targetSquare > 63) return;
 			if (GetPieceColor(board[targetSquare]) == pieceColor) return; // eating your own piece
 			if (onlyCaptures && GetPieceType(board[targetSquare]) == emptySquare) return; // only captures check
 
-			if (GetPieceType(board[startingSquare]) == Pawn
-					&& ((GetPieceColor(board[startingSquare]) == White && GetRankIndex(targetSquare) == 0)
-					|| (GetPieceColor(board[startingSquare]) == Black && GetRankIndex(targetSquare) == 7))
-					&& !onlyCaptures) {
+			if (!onlyCaptures 
+				&& GetPieceType(board[startingSquare]) == Pawn
+				&& ((GetPieceColor(board[startingSquare]) == White && GetRankIndex(targetSquare) == 0)
+				|| (GetPieceColor(board[startingSquare]) == Black && GetRankIndex(targetSquare) == 7))
+				) {
 				moves[numMovesAdded] = new Move(startingSquare, targetSquare, Queen);
 				moves[numMovesAdded + 1] = new Move(startingSquare, targetSquare, Rook);
 				moves[numMovesAdded + 2] = new Move(startingSquare, targetSquare, Knight);
@@ -263,19 +263,11 @@ public static class LegalityChecker {
 			if (((GetPieceType(board[square]) == Rook) || (GetPieceType(board[square]) == Queen)) && GetPieceColor(board[square]) != pieceColor) return true;
 		}
 
-		// for (int square = 0; square < 64; square++)
-		// {
-		//     if (GetPieceColor(board[square]) == pieceColor) continue;
-		//     if (GeneratePseudoLegalMoves(boardClass, square, ignoreCastling: true).Contains(squareAttacked)) return true;
-		// }
-
 		return false;
 	}
 
 	public static bool IsLegal(Board boardClass, int startingSquare, int targetSquare, bool isPseudoLegal = false) {
 		int[] board = boardClass.GetBoard();
-
-		//if (startingSquare == 0 && targetSquare == 0) return false;
 
 		if (!isPseudoLegal) {
 			var pseudoLegalMoves = GeneratePseudoLegalMoves(boardClass, startingSquare);

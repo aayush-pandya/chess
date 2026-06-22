@@ -21,7 +21,7 @@ public class Search {
     public int captureDifferenceMultiplier = 2;
     public int recaptureBonus = 30;
     public int checkBonus = 75;
-    public int deltaMargin = 200; // fro delta pruning in quiescence search
+    public int deltaMargin = 200; // for delta pruning in quiescence search
 
     public static int posInf = 999999;
     public static int negInf = -999999;
@@ -35,7 +35,6 @@ public class Search {
     }
 
     public Move SelectMove(int pieceColor, int depth) {
-        moveEvaluater.ResetNumPositionsEvaluated();
         List<Move> legalMoves = GenerateAllLegalMoves(boardClass, pieceColor);
         legalMoves = OrderMoves(legalMoves);
 
