@@ -26,7 +26,9 @@ public class Search {
     public static int posInf = 999999;
     public static int negInf = -999999;
 
-    public int lastEval = 0; // just for displaying
+    // just for displa ying
+    public int lastEval = 0;
+    public int depthReached = 1;
 
     public Search(Board boardClass_, Evaluation moveEvaluater_, int timeLimit_) {
         boardClass = boardClass_;
@@ -77,7 +79,10 @@ public class Search {
 
         for (int depth = 1; depth <= maxDepth; depth++) {
             Move selectedMove = SelectMove(pieceColor, depth);
-            if (timeEnded) break;
+            if (timeEnded) {
+                depthReached = depth - 1;
+                break;
+            }
             bestMove = selectedMove;
         }
 
@@ -101,7 +106,7 @@ public class Search {
             }
 
             // recpatures
-            if (moves[i].targetSquare == Board.moveHistory.Peek().targetSquare) {
+            if (Board.moveHistory.Count > 0 && moves[i].targetSquare == Board.moveHistory.Peek().targetSquare) {
                 moveScore += recaptureBonus;
             }
 

@@ -6,12 +6,15 @@ extends Node2D
 @onready var piece_holder: Node2D = $PieceHolder
 @onready var promotion_popup: PopupPanel = $PromotionPopup
 
+@export_enum("white", "black") var playing_color: String
 @export var game_type = "normal"
 
 var piece = preload("res://scenes/piece.tscn")
-
 var tile_size = 140
-var start = [
+
+var first_move = true
+
+var start_black = [
 	0b10100, 0b10010, 0b10011, 0b10101, 0b10110, 0b10011, 0b10010, 0b10100,
 	0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001,
 	0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000,
@@ -29,10 +32,12 @@ var checkmate_test4 = "bbk                            K                         
 var checkmate_test5 = "           K        P                                 k        q"
 
 func _ready() -> void:
-	var pos = get_lfen(checkmate_test4)
-	pos = start
-	print(pos)
+	var pos = start_black
+	if playing_color == "black":
+		first_move = false
+	
 	set_pieces(pos)
+	board_wrapper.SetBotColor(playing_color)
 	board_wrapper.SetBoard(pos)
 
 func get_lfen(string_):
@@ -82,18 +87,8 @@ func piece_moved(node):
 	
 	hint_layer.clear()
 	update_board()
-
-	var white_outcome: String = board_wrapper.GetOutcome(true).to_lower() # white
-	var black_outcome: String = board_wrapper.GetOutcome(false).to_lower() # black
-	
-	#if white_outcome == "ongoing" and black_outcome == "ongoing":
-	var start_time = Time.get_ticks_usec()
-	var num_eval = board_wrapper.MakeBotMove()
-	var end_time = Time.get_ticks_usec()
-	print((end_time - start_time)/1000000.0, " seconds")
-	print("num positions evaluated: ", num_eval)
-	update_board()
-	print("\n\n")
+	await get_tree().create_timer(0.25).timeout
+	make_bot_move()
 
 func show_hint_squares(node):
 	hint_layer.clear()
@@ -109,9 +104,29 @@ func show_hint_squares(node):
 		
 		hint_layer.set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
 
+func make_bot_move():
+	print("making move... ")
+	var white_outcome: String = board_wrapper.GetOutcome(true).to_lower() # white
+	var black_outcome: String = board_wrapper.GetOutcome(false).to_lower() # black
+	
+	var start_time = Time.get_ticks_usec()
+	var num_eval = board_wrapper.MakeBotMove()
+	var end_time = Time.get_ticks_usec()
+	print((end_time - start_time)/1000000.0, " seconds")
+	print("num positions evaluated: ", num_eval)
+	print("max depth reached: ", board_wrapper.GetDepth())
+	#_animate_move()
+	update_board()
+	print("\n\n")
+
 func update_board():
 	for piece in get_tree().get_nodes_in_group("pieces"): piece.queue_free()
 	set_pieces(board_wrapper.GetBoard())
+
+func _process(delta: float) -> void:
+	if first_move:
+		make_bot_move()
+		first_move = false
 
 func set_pieces(position):
 	var row = 7
@@ -148,3 +163,17 @@ func set_pieces(position):
 		instance.connect("clicked_on", show_hint_squares)
 		instance.connect("moved", piece_moved)
 	
+#func _animate_move(start_pos, end_pos_):
+	#var piece_ = 0
+	#var end_pos = hint_layer.map_to_local(hint_layer.local_to_map(end_pos_))
+	#piece_.z_index = 2
+#
+	#var tween = create_tween()
+	## exponential ease out
+	#tween.set_trans(Tween.TRANS_EXPO)
+	#tween.set_ease(Tween.EASE_OUT)
+	#tween.tween_property(piece, "global_position", end_pos, 0.25)
+	#
+	#await tween.finished
+	#piece.z_index = 0
+	#update_board()

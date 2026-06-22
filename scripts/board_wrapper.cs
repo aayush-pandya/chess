@@ -29,13 +29,25 @@ public partial class board_wrapper : Node {
 	}
 
 	public long MakeBotMove() {
-		GD.Print("making move...");
 		Move botMove = bot.SelectMove();
 		board.MakeMove(botMove);
 
 		GD.Print("Eval: " + bot.moveSearcher.lastEval);
 
 		return bot.moveEvaluater.GetNumPositionsLastEvaluated();
+	}
+
+	public int GetDepth() {
+		return bot.moveSearcher.depthReached;
+	}
+
+	public void SetBotColor(string color) {
+		if (color.ToLower() == "white") {
+			bot.SetColor(White);
+		}
+		else {
+			bot.SetColor(Black);
+		}
 	}
 
 	public void SetBoard(Godot.Collections.Array gdBoard) {

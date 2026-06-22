@@ -20,6 +20,10 @@ public class ChessBot {
         moveSearcher = new Search(boardClass, moveEvaluater, 5000);
     }
 
+    public void SetColor(int color) {
+        pieceColor = color;
+    }
+
     public Move SelectMove() {
         return moveSearcher.SelectMoveIteratively(pieceColor);
     }

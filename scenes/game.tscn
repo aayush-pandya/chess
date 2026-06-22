@@ -115,6 +115,7 @@ sources/0 = SubResource("TileSetAtlasSource_v2yb1")
 
 [node name="Game" type="Node2D" unique_id=1222237744]
 script = ExtResource("1_ir15t")
+playing_color = "white"
 metadata/_edit_lock_ = true
 
 [node name="BoardWrapper" type="Node2D" parent="." unique_id=445276386]
