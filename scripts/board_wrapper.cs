@@ -91,4 +91,8 @@ public partial class board_wrapper : Node {
 		return GetSquare(posX / tileSize, posY / tileSize) - 8 - 1;
 	}
 
+	public double GetCSMemory() {
+		return GC.GetTotalMemory(false) / 1024.0;
+	}
+
 }

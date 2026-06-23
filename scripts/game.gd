@@ -92,6 +92,7 @@ func piece_moved(node):
 
 func show_hint_squares(node):
 	hint_layer.clear()
+	if node.previous_square == null: return
 	var square = snapped(node.previous_square, Vector2(tile_size, tile_size))
 	square = board_wrapper.GDConvertIndex(square.x, square.y, tile_size)
 	var legal_moves = board_wrapper.GetPseudoLegalMoves(square)
@@ -117,6 +118,9 @@ func make_bot_move():
 	print("max depth reached: ", board_wrapper.GetDepth())
 	#_animate_move()
 	update_board()
+	
+	print("memory used from c# in megabytes")
+	print(board_wrapper.GetCSMemory() / 1024.0, " mb")
 	print("\n\n")
 
 func update_board():
