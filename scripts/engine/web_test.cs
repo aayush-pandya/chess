@@ -27,12 +27,13 @@ public class WebTest {
         {
 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 9, 9, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0        };
 
-        string color = Console.ReadLine();
-        int ccolor=Black;
-        if (color == "White")ccolor =White;
+        // fix colors later
+        // string color = Console.ReadLine();
+        // int ccolor = Black;
+        // if (color == "White") ccolor =White;
 
         Board board = new Board();
-        ChessBot bot = new ChessBot(board, pieceColor_: ccolor);
+        ChessBot bot = new ChessBot(board, pieceColor_: Black);
         Console.WriteLine("connected");
 
         int i = 0;
