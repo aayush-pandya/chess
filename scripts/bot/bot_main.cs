@@ -17,7 +17,7 @@ public class ChessBot {
         boardClass = boardClass_;
 
         moveEvaluater = new Evaluation(boardClass);
-        moveSearcher = new Search(boardClass, moveEvaluater, 5000);
+        moveSearcher = new Search(boardClass, moveEvaluater, 3000);
     }
 
     public void SetColor(int color) {
