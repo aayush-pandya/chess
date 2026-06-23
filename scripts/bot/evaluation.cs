@@ -80,9 +80,8 @@ public class Evaluation {
                         whiteKingPos = i;
                         break;
                 }
-
-                whiteOpening += (2 * pieceValue);
-                whiteEndgame += (2 * pieceValue);
+                whiteOpening += 2 * pieceValue;
+                whiteEndgame += 2 * pieceValue;
             }
             else {
                 switch (pieceType) {
@@ -101,15 +100,14 @@ public class Evaluation {
                         blackKingPos = i;
                         break;
                 }
-
-                blackOpening += (2 * pieceValue);
-                blackEndgame += (2 * pieceValue);
+                blackOpening += 2 * pieceValue;
+                blackEndgame += 2 * pieceValue;
             }
         }
 
         int endgameDifference = whiteEndgame - blackEndgame;
-        if (endgameDifference >= 250) whiteEndgame += GetKingPosScore(whiteKingPos, blackKingPos);
-        if (endgameDifference <= -250) blackEndgame += GetKingPosScore(blackKingPos, whiteKingPos);
+        if (endgameDifference >= 300) whiteEndgame += GetKingPosScore(whiteKingPos, blackKingPos);
+        if (endgameDifference <= -300) blackEndgame += GetKingPosScore(blackKingPos, whiteKingPos);
 
         if (gameProgression > 24) gameProgression = 24;
 
@@ -128,7 +126,7 @@ public class Evaluation {
         int kingDistance = GetManhattanDistance(selfPos, oppPos); // test to see if chebyshev is better
         int oppDistToCenter = Math.Max(3 - oppFile, oppFile - 4) + Math.Max(3 - oppRank, oppRank - 4);
 
-        return (oppDistToCenter * 100) + ((14 - kingDistance) * 75);
+        return (oppDistToCenter * 100) + ((14 - kingDistance) * 70);
     }
 }
 
