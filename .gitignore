@@ -15,4 +15,8 @@ export_credentials.cfg
 data_*/
 mono_crash.*.json
 
+# other
 .DS_Store
+/match-manager/equal_positions.txt
+/match-manager/output.txt
+/match-manager/lichess_db_standard_rated_2014-07.pgn.zst
