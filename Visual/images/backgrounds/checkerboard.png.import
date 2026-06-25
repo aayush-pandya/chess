@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b32lt5qt1uqql"
-path="res://.godot/imported/bn.png-1b6eccc64d90c8103c2d7aeee1fc62f5.ctex"
+uid="uid://dexnkfqflcu7h"
+path="res://.godot/imported/checkerboard.png-8c7a69fb4530c5147819e25d397eb713.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/black_pieces/bn.png"
-dest_files=["res://.godot/imported/bn.png-1b6eccc64d90c8103c2d7aeee1fc62f5.ctex"]
+source_file="res://Visual/images/backgrounds/checkerboard.png"
+dest_files=["res://.godot/imported/checkerboard.png-8c7a69fb4530c5147819e25d397eb713.ctex"]
 
 [params]
 

@@ -17,6 +17,5 @@ mono_crash.*.json
 
 # other
 .DS_Store
-/match-manager/equal_positions.txt
-/match-manager/output.txt
-/match-manager/lichess_db_standard_rated_2014-07.pgn.zst
+/MatchManager/output.txt
+/MatchManager/lichess_db_standard_rated_2014-07.pgn.zst

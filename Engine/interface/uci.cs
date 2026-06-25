@@ -76,7 +76,7 @@ public class UCIRunner {
     public static void ParseGo(string input) {
         string[] commands = input.Split(" ");
         if (commands[1] == "movetime") {
-            bot.SelectMove(int.Parse(commands[2]) - 10);
+            bot.SelectMove(int.Parse(commands[2]));
             Move botMove = bot.SelectMove();
             board.MakeMove(botMove);
             Console.WriteLine("bestmove " + MoveToUCI(botMove));

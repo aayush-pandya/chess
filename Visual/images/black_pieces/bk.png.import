@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmejqnxbhv7no"
-path="res://.godot/imported/wb.png-aec7aaa9fdffc54542579ef086c1b797.ctex"
+uid="uid://bo2kq5blqq0ri"
+path="res://.godot/imported/bk.png-30d7f6b1720e01c876637dc05db7f379.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/white_pieces/wb.png"
-dest_files=["res://.godot/imported/wb.png-aec7aaa9fdffc54542579ef086c1b797.ctex"]
+source_file="res://Visual/images/black_pieces/bk.png"
+dest_files=["res://.godot/imported/bk.png-30d7f6b1720e01c876637dc05db7f379.ctex"]
 
 [params]
 
