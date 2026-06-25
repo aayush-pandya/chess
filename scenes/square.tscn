@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnl07tumudt35"]
 
-[ext_resource type="Script" uid="uid://bfqqum36qu4yb" path="res://scripts/square.gd" id="1_rb13l"]
+[ext_resource type="Script" uid="uid://bfqqum36qu4yb" path="res://scripts/display/square.gd" id="1_rb13l"]
 
 [node name="Square" type="Marker2D" unique_id=1613880529 groups=["squares"]]
 script = ExtResource("1_rb13l")

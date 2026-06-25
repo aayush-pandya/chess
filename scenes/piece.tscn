@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bbek7t76f076h" path="res://images/white_pieces/wr.png" id="10_440vu"]
 [ext_resource type="Texture2D" uid="uid://cpin70cokfpwx" path="res://images/white_pieces/wq.png" id="11_8xvew"]
 [ext_resource type="Texture2D" uid="uid://cn7acjfrmln50" path="res://images/white_pieces/wk.png" id="12_21rkd"]
-[ext_resource type="Script" uid="uid://bysvku53fyryw" path="res://scripts/piece.gd" id="13_7gvqu"]
+[ext_resource type="Script" uid="uid://bysvku53fyryw" path="res://scripts/display/piece.gd" id="13_7gvqu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qmp8p"]
 animations = [{
