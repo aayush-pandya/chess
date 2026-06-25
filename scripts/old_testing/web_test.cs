@@ -8,6 +8,7 @@ using Chess.Bot;
 namespace Chess;
 
 public class WebTest {
+    /*
     public static void Main(string[] args) {
         //dotnet clean && dotnet run --property:OutputType=Exe
 
@@ -82,4 +83,5 @@ public class WebTest {
             }
         }
     }
+    */
 }

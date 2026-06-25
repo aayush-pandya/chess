@@ -26,7 +26,7 @@ public class Search {
     public static int posInf = 999999;
     public static int negInf = -999999;
 
-    // just for displa ying
+    // just for displaying
     public int lastEval = 0;
     public int depthReached = 1;
 
@@ -34,6 +34,10 @@ public class Search {
         boardClass = boardClass_;
         moveEvaluater = moveEvaluater_;
         timeLimit = timeLimit_;
+    }
+
+    public void SetTime(int searchTime) {
+        timeLimit = searchTime;
     }
 
     public Move SelectMove(int pieceColor, int depth) {
