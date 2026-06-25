@@ -8,14 +8,16 @@ using static Chess.Base.Piece;
 
 namespace Chess;
 
-public class UCIRunner {
+public class UCIInterpreter {
     public Board board;
     public ChessBot bot;
 
-    public void Main(string[] args) {
+    public UCIInterpreter() {
         board = new Board();
         bot = new ChessBot(board);
+    }
 
+    public void Run() {
         string receivedUCI = "";
 
         while (receivedUCI != "quit") {

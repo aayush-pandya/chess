@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dg6pf3v25xji1" path="res://scripts/game.gd" id="1_ir15t"]
 [ext_resource type="Texture2D" uid="uid://q77fk177egn6" path="res://images/boards/green.png" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://d2cap7sqtgeky" path="res://scripts/board_wrapper.cs" id="2_rysoc"]
 [ext_resource type="Texture2D" uid="uid://cm0wgqgdt5ay7" path="res://images/white_pieces/wp.png" id="2_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://cy4dxhpmcuhw3" path="res://images/white_pieces/wn.png" id="3_gee14"]
 [ext_resource type="Texture2D" uid="uid://c08hu8qsqgpfh" path="res://images/black_pieces/br.png" id="3_trtic"]
@@ -118,6 +119,7 @@ playing_color = "black"
 metadata/_edit_lock_ = true
 
 [node name="BoardWrapper" type="Node2D" parent="." unique_id=445276386]
+script = ExtResource("2_rysoc")
 metadata/_edit_lock_ = true
 
 [node name="BoardImages" type="AnimatedSprite2D" parent="." unique_id=959545003]
