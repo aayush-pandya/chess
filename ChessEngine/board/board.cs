@@ -1,10 +1,9 @@
-using System;
 using Chess;
 
-using static Chess.Piece;
-using static Chess.Square;
+using static Chess.Base.Piece;
+using static Chess.Base.Square;
 
-namespace Chess;
+namespace Chess.Base;
 
 public partial class Board {
     public void MakeMove(Move move) {
@@ -100,24 +99,23 @@ public partial class Board {
         return numPieces;
     }
 
-
     public void ReadFEN(string fen) {
         ClearBoard();
         ResetData();
-		string[] sections = fen.Split(" ");
+        string[] sections = fen.Split(" ");
 
-		// for determining draws
-		int halfmoveClock = int.Parse(sections[4]); // number of moves (one for each side) since a pawn move or capture
-		int fullmoveClock = int.Parse(sections[5]); // number of moves total (both sides move)
+        // for determining draws
+        int halfmoveClock = int.Parse(sections[4]); // number of moves (one for each side) since a pawn move or capture
+        int fullmoveClock = int.Parse(sections[5]); // number of moves total (both sides move)
         clocks = (ushort)((halfmoveClock << 16) | fullmoveClock);
 
-		// if a piece has just moved up two for en passant (either a hyphen or the piece pos)
-		string enpassantAvailability = sections[3];
+        // if a piece has just moved up two for en passant (either a hyphen or the piece pos)
+        string enpassantAvailability = sections[3];
         int? enpassantSquare = null;
-		if (enpassantAvailability != "-") enpassantSquare = SQNameToIndex(enpassantAvailability);
+        if (enpassantAvailability != "-") enpassantSquare = SQNameToIndex(enpassantAvailability);
 
-		// if each side can castle (and to which side) (can be a hyphen)
-		string castlingAvailability = sections[2];
+        // if each side can castle (and to which side) (can be a hyphen)
+        string castlingAvailability = sections[2];
         if (castlingAvailability.Contains("K")) {
             Board.castlingAvailability |= 0b1000;
         }
@@ -130,61 +128,65 @@ public partial class Board {
         if (castlingAvailability.Contains("q")) {
             Board.castlingAvailability |= 0b0001;
         }
-		
-		// which side's turn it is to move
-		string activeColor = sections[1];
-		if (activeColor == "w") nextTurn = White;
-		else if (activeColor == "b") nextTurn = Black;
-		else throw new FormatException("Unknown character detected in activeColor while reading FEN Data: " + activeColor);
 
-		// where each piece is on the board
-		string pieceData = sections[0]; 
-		string[] ranks = pieceData.Split("/");
-		for (int rankIndex = 0; rankIndex < ranks.Length; rankIndex++)
-		{
-			string rank = ranks[rankIndex];
-			int fileIndex = 0;
-			foreach (char piece in rank)
-			{
-				int color = char.IsUpper(piece) ? White : Black;
-				int pieceType = emptySquare;
-				int skipVal = 1;
-				bool pieceMoved = true;
+        // which side's turn it is to move
+        string activeColor = sections[1];
+        if (activeColor == "w") nextTurn = White;
+        else if (activeColor == "b") nextTurn = Black;
+        else throw new FormatException("Unknown character detected in activeColor while reading FEN Data: " + activeColor);
 
-				switch (char.ToUpper(piece))
-				{
-					case 'P':
-						pieceType = Pawn;
-						break;
-					case 'N': pieceType = Knight; break;
-					case 'B': pieceType = Bishop; break;
-					case 'R': 
-						pieceType = Rook;
-						break;
-					case 'Q': pieceType = Queen; break;
-					case 'K':
-						pieceType = King;
+        // where each piece is on the board
+        string pieceData = sections[0];
+        string[] ranks = pieceData.Split("/");
+        for (int rankIndex = 0; rankIndex < ranks.Length; rankIndex++) {
+            string rank = ranks[rankIndex];
+            int fileIndex = 0;
+            foreach (char piece in rank) {
+                int color = char.IsUpper(piece) ? White : Black;
+                int pieceType = emptySquare;
+                int skipVal = 1;
+                bool pieceMoved = true;
+
+                switch (char.ToUpper(piece)) {
+                    case 'P':
+                        pieceType = Pawn;
+                        break;
+                    case 'N': pieceType = Knight; break;
+                    case 'B': pieceType = Bishop; break;
+                    case 'R':
+                        pieceType = Rook;
+                        break;
+                    case 'Q': pieceType = Queen; break;
+                    case 'K':
+                        pieceType = King;
                         if ((color == White && (Board.castlingAvailability & 0b1100) > 0)
                             || (color == Black && (Board.castlingAvailability & 0b0011) > 0)) pieceMoved = false;
                         else pieceMoved = true;
-						break;
-					case '1': case '2': case '3': case '4': case '5': case '6': case '7': case '8': 
+                        break;
+                    case '1':
+                    case '2':
+                    case '3':
+                    case '4':
+                    case '5':
+                    case '6':
+                    case '7':
+                    case '8':
                         skipVal = piece - '0';
                         color = 0;
                         break;
-					default:
-						throw new FormatException($"Unknown character detected in pieceData while reading FEN Data: {piece}");
-				}
+                    default:
+                        throw new FormatException($"Unknown character detected in pieceData while reading FEN Data: {piece}");
+                }
 
                 int flags = pieceMoved ? hasMoved : ~0;
 
-				AddPiece(GetSquare(fileIndex, rankIndex), pieceType | color | flags);
-				fileIndex += skipVal;
-			}
-		}
+                AddPiece(GetSquare(fileIndex, rankIndex), pieceType | color | flags);
+                fileIndex += skipVal;
+            }
+        }
 
         if (enpassantSquare != null) {
             SetFlag(enpassantSquare ?? 0, isEnpassantSquare);
         }
-	}
+    }
 }

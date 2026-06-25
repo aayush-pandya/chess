@@ -1,11 +1,11 @@
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using Chess;
 
-using static Chess.LegalityChecker;
-using static Chess.GameEnd;
-using static Chess.Piece;
+using Chess.Base;
+
+using static Chess.Engine.LegalityChecker;
+using static Chess.Base.GameEnd;
+using static Chess.Base.Piece;
 
 namespace Chess.Bot;
 
@@ -63,9 +63,9 @@ public class Search {
 
             if (beta <= alpha) {
                 break;
-            }        
+            }
         }
-        
+
         lastEval = (pieceColor == White) ? bestEval : -bestEval; // for displaying the eval later
         return bestMove;
     }
@@ -203,7 +203,7 @@ public class Search {
         return maxEval;
     }
 
-    public int QuiescenceSearch(int alpha, int beta, int maxDepth=100) {
+    public int QuiescenceSearch(int alpha, int beta, int maxDepth = 100) {
 
         int currentEvaluation = moveEvaluater.EvaluateBoard();
 
@@ -229,7 +229,7 @@ public class Search {
                 continue;
             }
             else {
-                currentEvaluation = -QuiescenceSearch(-beta, -alpha, maxDepth-1);
+                currentEvaluation = -QuiescenceSearch(-beta, -alpha, maxDepth - 1);
                 boardClass.UndoMove();
             }
 

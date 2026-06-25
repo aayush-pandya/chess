@@ -1,4 +1,4 @@
-namespace Chess;
+namespace Chess.Base;
 
 public static class Piece {
     public const int emptySquare = 0;

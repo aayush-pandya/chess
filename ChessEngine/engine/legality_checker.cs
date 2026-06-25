@@ -1,15 +1,15 @@
 using System;
-using System.Collections.Generic;
-using Chess;
 
-using static Chess.Piece;
-using static Chess.Square;
-using static Chess.GameEnd;
+using Chess.Base;
 
-namespace Chess;
+using static Chess.Base.Piece;
+using static Chess.Base.Square;
+using static Chess.Base.GameEnd;
+
+namespace Chess.Engine;
 
 public static class LegalityChecker {
-	public static Move[] GeneratePseudoLegalMoves(Board boardClass, int startingSquare, bool ignoreCastling=false, bool onlyCaptures=false) {
+	public static Move[] GeneratePseudoLegalMoves(Board boardClass, int startingSquare, bool ignoreCastling = false, bool onlyCaptures = false) {
 		int[] board = boardClass.GetBoard();
 		var moves = new Move[27];
 		int numMovesAdded = 0;
@@ -23,7 +23,7 @@ public static class LegalityChecker {
 			if (GetPieceColor(board[targetSquare]) == pieceColor) return; // eating your own piece
 			if (onlyCaptures && GetPieceType(board[targetSquare]) == emptySquare) return; // only captures check
 
-			if (!onlyCaptures 
+			if (!onlyCaptures
 				&& GetPieceType(board[startingSquare]) == Pawn
 				&& ((GetPieceColor(board[startingSquare]) == White && GetRankIndex(targetSquare) == 0)
 				|| (GetPieceColor(board[startingSquare]) == Black && GetRankIndex(targetSquare) == 7))
@@ -168,7 +168,7 @@ public static class LegalityChecker {
 		return moves;
 	}
 
-	public static List<Move> GenerateAllPseudoLegalMoves(Board boardClass, int pieceColor, bool ignoreCastling=false, bool onlyCaptures=false) {
+	public static List<Move> GenerateAllPseudoLegalMoves(Board boardClass, int pieceColor, bool ignoreCastling = false, bool onlyCaptures = false) {
 		var moves = new List<Move>();
 		int[] board = boardClass.GetBoard();
 
@@ -181,7 +181,7 @@ public static class LegalityChecker {
 		return moves;
 	}
 
-	public static Move[] GenerateLegalMoves(Board boardClass, int startingSquare, bool onlyCaptures=false) {
+	public static Move[] GenerateLegalMoves(Board boardClass, int startingSquare, bool onlyCaptures = false) {
 		var moves = new Move[27];
 		var numMovesAdded = 0;
 
@@ -201,7 +201,7 @@ public static class LegalityChecker {
 		return moves;
 	}
 
-	public static List<Move> GenerateAllLegalMoves(Board boardClass, int pieceColor, bool onlyCaptures=false) {
+	public static List<Move> GenerateAllLegalMoves(Board boardClass, int pieceColor, bool onlyCaptures = false) {
 		var moves = new List<Move>();
 		int[] board = boardClass.GetBoard();
 

@@ -1,8 +1,8 @@
 using System;
-using System.Diagnostics;
-using Chess;
 
-using static Chess.Piece;
+using Chess.Base;
+
+using static Chess.Base.Piece;
 
 namespace Chess.Bot;
 
@@ -24,7 +24,7 @@ public class ChessBot {
         pieceColor = color;
     }
 
-    public Move SelectMove(int moveTime=50) {
+    public Move SelectMove(int moveTime = 50) {
         moveSearcher.SetTime(moveTime);
         return moveSearcher.SelectMoveIteratively(pieceColor);
     }

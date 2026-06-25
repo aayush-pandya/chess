@@ -1,16 +1,18 @@
 using System;
-using Chess;
-using static Chess.Square;
-using static Chess.Piece;
+
 using Chess.Bot;
+using Chess.Base;
+
+using static Chess.Base.Square;
+using static Chess.Base.Piece;
 
 namespace Chess;
 
 public class UCIRunner {
-    public static Board board;
-    public static ChessBot bot;
+    public Board board;
+    public ChessBot bot;
 
-    public static void Main(string[] args) {
+    public void Main(string[] args) {
         board = new Board();
         bot = new ChessBot(board);
 
@@ -42,17 +44,17 @@ public class UCIRunner {
         }
     }
 
-    public static void UCICommand() {
+    public void UCICommand() {
         Console.WriteLine("uciok");
         Console.WriteLine("id name bob");
         Console.WriteLine("id author me");
     }
 
-    public static void ReadyCommand() {
+    public void ReadyCommand() {
         Console.WriteLine("readyok");
     }
 
-    public static void ParsePosition(string input) {
+    public void ParsePosition(string input) {
         string[] sections = input.Split(" ");
 
         if (sections[1] == "startpos") {
@@ -73,7 +75,7 @@ public class UCIRunner {
         }
     }
 
-    public static void ParseGo(string input) {
+    public void ParseGo(string input) {
         string[] commands = input.Split(" ");
         if (commands[1] == "movetime") {
             bot.SelectMove(int.Parse(commands[2]));
@@ -83,27 +85,27 @@ public class UCIRunner {
         }
     }
 
-    public static Move UCIToMove(string uci) {
-		int promotionPieceType = emptySquare;
+    public Move UCIToMove(string uci) {
+        int promotionPieceType = emptySquare;
 
-		if (uci.Length > 4) {
-			switch (uci[4]) {
-				case 'q': promotionPieceType = Queen; break;
-				case 'r': promotionPieceType = Rook; break;
-				case 'n': promotionPieceType = Knight; break;
-				case 'b': promotionPieceType = Bishop; break;                        
-			}
-		}
+        if (uci.Length > 4) {
+            switch (uci[4]) {
+                case 'q': promotionPieceType = Queen; break;
+                case 'r': promotionPieceType = Rook; break;
+                case 'n': promotionPieceType = Knight; break;
+                case 'b': promotionPieceType = Bishop; break;
+            }
+        }
 
-		Move move = new Move(
-			SQNameToIndex(uci.Substring(0, 2)),
-			SQNameToIndex(uci.Substring(2, 2)),
-			promotionPieceType
-		);
-		return move;
-	}
+        Move move = new Move(
+            SQNameToIndex(uci.Substring(0, 2)),
+            SQNameToIndex(uci.Substring(2, 2)),
+            promotionPieceType
+        );
+        return move;
+    }
 
-    public static string MoveToUCI(Move move) {
+    public string MoveToUCI(Move move) {
         string startingSquare = SQIndexToName(move.startingSquare);
         string targetSquare = SQIndexToName(move.targetSquare);
         string promotionPieceType = "";
@@ -112,7 +114,7 @@ public class UCIRunner {
             case Queen: promotionPieceType = "q"; break;
             case Rook: promotionPieceType = "r"; break;
             case Knight: promotionPieceType = "n"; break;
-            case Bishop: promotionPieceType = "b"; break;                        
+            case Bishop: promotionPieceType = "b"; break;
         }
 
         return startingSquare + targetSquare + promotionPieceType;

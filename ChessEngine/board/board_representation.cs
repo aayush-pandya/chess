@@ -1,11 +1,11 @@
 using System;
+
 using Chess;
-using System.Collections.Generic;
 
-using static Chess.Piece;
-using static Chess.Square;
+using static Chess.Base.Piece;
+using static Chess.Base.Square;
 
-namespace Chess;
+namespace Chess.Base;
 
 public partial class Board {
     public static int[] board;
@@ -20,7 +20,7 @@ public partial class Board {
     public static ushort clocks = 0x1;
 
     // white, 16 is black
-    public static byte nextTurn = White; 
+    public static byte nextTurn = White;
 
     // wk, wq, bk, bq (1 for yes 0 for no)
     public static byte castlingAvailability = 0b0000;

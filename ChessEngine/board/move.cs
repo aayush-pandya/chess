@@ -1,6 +1,4 @@
-using System;
-
-namespace Chess;
+namespace Chess.Base;
 
 public struct Move {
 	public int startingSquare;
