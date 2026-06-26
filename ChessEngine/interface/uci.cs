@@ -21,7 +21,7 @@ public class UCIInterpreter {
         string receivedUCI = "";
 
         while (receivedUCI != "quit") {
-            receivedUCI = Console.ReadLine().ToLower();
+            receivedUCI = Console.ReadLine();
             string[] commands = receivedUCI.Split(" ");
 
             switch (commands[0]) {
@@ -86,6 +86,7 @@ public class UCIInterpreter {
         string[] commands = input.Split(" ");
         if (commands[1] == "movetime") {
             bot.SelectMove(int.Parse(commands[2]));
+            bot.SetColor(Board.nextTurn);
             Move botMove = bot.SelectMove();
             board.MakeMove(botMove);
             Console.WriteLine("bestmove " + MoveToUCI(botMove));
@@ -94,7 +95,8 @@ public class UCIInterpreter {
 
     public void PrintBoard() {
         foreach (int i in board.GetBoard()) {
-            Console.WriteLine(i);
+            Console.Write(i);
+            Console.Write(" ");
         }
     }
 

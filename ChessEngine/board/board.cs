@@ -107,7 +107,7 @@ public partial class Board {
         // for determining draws
         int halfmoveClock = int.Parse(sections[4]); // number of moves (one for each side) since a pawn move or capture
         int fullmoveClock = int.Parse(sections[5]); // number of moves total (both sides move)
-        clocks = (ushort)((halfmoveClock << 16) | fullmoveClock);
+        clocks = (uint)((halfmoveClock << 16) | fullmoveClock);
 
         // if a piece has just moved up two for en passant (either a hyphen or the piece pos)
         string enpassantAvailability = sections[3];

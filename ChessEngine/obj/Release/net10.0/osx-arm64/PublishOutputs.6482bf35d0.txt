@@ -1,0 +1,2 @@
+/Users/aayush/Desktop/chess/ChessEngine/bin/Release/net10.0/osx-arm64/publish/ChessEngine.pdb
+/Users/aayush/Desktop/chess/ChessEngine/bin/Release/net10.0/osx-arm64/publish/ChessEngine
