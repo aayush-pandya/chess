@@ -79,24 +79,4 @@ public static class Square {
 	public static int GetRankIndex(int index) {
 		return (int)Math.Floor(index / 8.0);
 	}
-
-	public static int GetManhattanDistance(int start, int end) {
-		// number of orthogonal steps (king without diagonal)
-		return Math.Abs(GetFileIndex(start) - GetFileIndex(end))
-			+ Math.Abs(GetRankIndex(start) - GetRankIndex(end));
-	}
-
-	public static int GetKingDistance(int start, int end) {
-		// number of king steps
-		return Math.Max(
-			Math.Abs(GetFileIndex(start) - GetFileIndex(end)),
-			Math.Abs(GetRankIndex(start) - GetRankIndex(end))
-		);
-	}
-
-	public static int GetKnightDistance(int start, int end) {
-		// good luck
-		// https://math.stackexchange.com/questions/3270282/chess-board-knight-distance
-		return 0;
-	}
 }

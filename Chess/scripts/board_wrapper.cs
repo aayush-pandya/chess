@@ -80,7 +80,7 @@ public partial class board_wrapper : Node {
 		return DetermineOutcome(board, pieceColor).ToString();
 	}
 
-	// conversions between c# and godot
+    //////////////////////////////////////////////////////////////////////////////////////////
 
 	public Godot.Collections.Array<int> ArrayToGD(List<int> arr) {
 		Godot.Collections.Array<int> gd = [.. arr];

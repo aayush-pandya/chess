@@ -37,7 +37,7 @@ func _ready() -> void:
 		first_move = false
 	
 	set_pieces(pos)
-	board_wrapper.SetBotColor(playing_color)
+	#board_wrapper.SetBotColor(playing_color)
 	board_wrapper.SetBoard(pos)
 
 func get_lfen(string_):
@@ -88,7 +88,7 @@ func piece_moved(node):
 	hint_layer.clear()
 	update_board()
 	await get_tree().create_timer(0.25).timeout
-	make_bot_move()
+	#make_bot_move()
 
 func show_hint_squares(node):
 	hint_layer.clear()
@@ -104,33 +104,31 @@ func show_hint_squares(node):
 		var x = int(move % 8)
 		
 		hint_layer.set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
-
-func make_bot_move():
-	print("making move... ")
-	var white_outcome: String = board_wrapper.GetOutcome(true).to_lower() # white
-	var black_outcome: String = board_wrapper.GetOutcome(false).to_lower() # black
-	
-	var start_time = Time.get_ticks_usec()
-	var num_eval = board_wrapper.MakeBotMove()
-	var end_time = Time.get_ticks_usec()
-	print((end_time - start_time)/1000000.0, " seconds")
-	print("num positions evaluated: ", num_eval)
-	print("max depth reached: ", board_wrapper.GetDepth())
-	#_animate_move()
-	update_board()
-	
-	print("memory used from c# in megabytes")
-	print(board_wrapper.GetCSMemory() / 1024.0, " mb")
-	print("\n\n")
+#
+#func make_bot_move():
+	#print("making move... ")
+	## var white_outcome: String = board_wrapper.GetOutcome(true).to_lower() # white
+	## var black_outcome: String = board_wrapper.GetOutcome(false).to_lower() # black
+	#
+	#var start_time = Time.get_ticks_usec()
+	#board_wrapper.MakeBotMove()
+	#var end_time = Time.get_ticks_usec()
+	#print((end_time - start_time)/1000000.0, " seconds")
+	##_animate_move()
+	#update_board()
+	#
+	#print("memory used from c# in megabytes")
+	#print(board_wrapper.GetCSMemory() / 1024.0, " mb")
+	#print("\n\n")
 
 func update_board():
 	for piece in get_tree().get_nodes_in_group("pieces"): piece.queue_free()
 	set_pieces(board_wrapper.GetBoard())
-
-func _process(delta: float) -> void:
-	if first_move:
-		make_bot_move()
-		first_move = false
+#
+#func _process(delta: float) -> void:
+	#if first_move:
+		#make_bot_move()
+		#first_move = false
 
 func set_pieces(position):
 	var row = 7
