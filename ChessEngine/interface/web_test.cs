@@ -1,11 +1,11 @@
 using System;
 using Chess;
-using static Chess.Square;
-using static Chess.LegalityChecker;
-using static Chess.Piece;
+using static Chess.Base.Square;
+using static Chess.Engine.LegalityChecker;
+using static Chess.Base.Piece;
 using Chess.Bot;
 
-namespace Chess;
+namespace Chess.Interface;
 
 public class WebTest {
     /*

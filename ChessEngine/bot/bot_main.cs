@@ -17,14 +17,14 @@ public class ChessBot {
         boardClass = boardClass_;
 
         moveEvaluater = new Evaluation(boardClass);
-        moveSearcher = new Search(boardClass, moveEvaluater, 50);
+        moveSearcher = new Search(boardClass, moveEvaluater, 500);
     }
 
     public void SetColor(int color) {
         pieceColor = color;
     }
 
-    public Move SelectMove(int moveTime = 50) {
+    public Move SelectMove(int moveTime = 500) {
         moveSearcher.SetTime(moveTime);
         return moveSearcher.SelectMoveIteratively(pieceColor);
     }

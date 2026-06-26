@@ -6,7 +6,7 @@ using Chess.Base;
 using static Chess.Base.Square;
 using static Chess.Base.Piece;
 
-namespace Chess;
+namespace Chess.Interface;
 
 public class UCIInterpreter {
     public Board board;
@@ -40,6 +40,9 @@ public class UCIInterpreter {
                 case "go":
                     ParseGo(receivedUCI);
                     break;
+                case "d":
+                    PrintBoard();
+                    break;
             }
 
             Console.Out.Flush();
@@ -58,6 +61,8 @@ public class UCIInterpreter {
 
     public void ParsePosition(string input) {
         string[] sections = input.Split(" ");
+
+        board.ClearBoard();
 
         if (sections[1] == "startpos") {
             board.ReadFEN("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
@@ -84,6 +89,12 @@ public class UCIInterpreter {
             Move botMove = bot.SelectMove();
             board.MakeMove(botMove);
             Console.WriteLine("bestmove " + MoveToUCI(botMove));
+        }
+    }
+
+    public void PrintBoard() {
+        foreach (int i in board.GetBoard()) {
+            Console.WriteLine(i);
         }
     }
 

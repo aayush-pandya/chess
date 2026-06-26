@@ -145,7 +145,7 @@ public partial class Board {
                 int color = char.IsUpper(piece) ? White : Black;
                 int pieceType = emptySquare;
                 int skipVal = 1;
-                bool pieceMoved = true;
+                bool pieceMoved = false;
 
                 switch (char.ToUpper(piece)) {
                     case 'P':
@@ -178,9 +178,13 @@ public partial class Board {
                         throw new FormatException($"Unknown character detected in pieceData while reading FEN Data: {piece}");
                 }
 
-                int flags = pieceMoved ? hasMoved : ~0;
+                if (color != 0) {
+                    int flags = pieceType | color;
+                    if (pieceMoved) flags |= hasMoved;
 
-                AddPiece(GetSquare(fileIndex, rankIndex), pieceType | color | flags);
+                    AddPiece(GetSquare(fileIndex, rankIndex), flags);
+                }
+
                 fileIndex += skipVal;
             }
         }
