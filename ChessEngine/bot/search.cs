@@ -106,7 +106,7 @@ public class Search {
 
             // captures
             if (captureType != emptySquare || (piece & 32) == isEnpassantSquare) {
-                moveScore = ((10 * moveEvaluater.GetValue(captureType)) - moveEvaluater.GetValue(pieceType)) * captureDifferenceMultiplier;
+                moveScore = ((10 * moveEvaluater.GetValueOpening(captureType)) - moveEvaluater.GetValueOpening(pieceType)) * captureDifferenceMultiplier;
             }
 
             // recpatures
@@ -114,18 +114,10 @@ public class Search {
                 moveScore += recaptureBonus;
             }
 
-            // // checks
-            // boardClass.MakeMove(moves[i]);
-            // if (IsInCheck(boardClass, pieceColor ^ 24))
-            // {
-            //     moveScore += checkBonus;
-            // }
-            // boardClass.UndoMove();
-
             // promotions
             if (pieceType == Pawn) {
                 if (moves[i].promotionPieceType != 0) {
-                    moveScore += moveEvaluater.GetValue(moves[i].promotionPieceType);
+                    moveScore += moveEvaluater.GetValueOpening(moves[i].promotionPieceType);
                 }
             }
 
@@ -135,21 +127,21 @@ public class Search {
                 if ((neighbors[0] != -1)
                     && GetPieceType(boardClass.GetPiece(neighbors[0])) == Pawn
                     && GetPieceColor(boardClass.GetPiece(neighbors[0])) != pieceColor)
-                    moveScore -= moveEvaluater.GetValue(pieceType);
+                    moveScore -= moveEvaluater.GetValueOpening(pieceType);
                 else if ((neighbors[2] != -1)
                     && GetPieceType(boardClass.GetPiece(neighbors[2])) == Pawn
                     && GetPieceColor(boardClass.GetPiece(neighbors[2])) != pieceColor)
-                    moveScore -= moveEvaluater.GetValue(pieceType);
+                    moveScore -= moveEvaluater.GetValueOpening(pieceType);
             }
             else {
                 if ((neighbors[6] != -1)
                     && GetPieceType(boardClass.GetPiece(neighbors[6])) == Pawn
                     && GetPieceColor(boardClass.GetPiece(neighbors[6])) != pieceColor)
-                    moveScore -= moveEvaluater.GetValue(pieceType);
+                    moveScore -= moveEvaluater.GetValueOpening(pieceType);
                 else if ((neighbors[8] != -1)
                     && GetPieceType(boardClass.GetPiece(neighbors[8])) == Pawn
                     && GetPieceColor(boardClass.GetPiece(neighbors[8])) != pieceColor)
-                    moveScore -= moveEvaluater.GetValue(pieceType);
+                    moveScore -= moveEvaluater.GetValueOpening(pieceType);
             }
 
             moveScores[i] = moveScore;
@@ -212,7 +204,7 @@ public class Search {
         // can force a better position, so update best possible position to force
         alpha = Math.Max(alpha, currentEvaluation);
 
-        if (currentEvaluation + deltaMargin + 900 < alpha) { // replace 900 with highest peice value
+        if (currentEvaluation + deltaMargin + 1000 < alpha) { // replace 900 with highest peice value
             return alpha;
         }
 

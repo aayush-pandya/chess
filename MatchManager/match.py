@@ -6,7 +6,7 @@ import subprocess
 import time
 
 engine1path = "Engines/ChessEngineV1" # white
-engine2path = "Engines/ChessEngineV1_2" # black
+engine2path = "Engines/ChessEngineV1-1" # black
 
 def get_opening():
     with open("equal_positions.txt", "r") as file:
@@ -39,7 +39,7 @@ def run_match(time_s=50/1000):
     print(f"{engine1path} vs. {engine2path}")
     print(board.result())
 
-def run_test(num_times=100, time_s=45/1000):
+def run_test(num_times=100, time_s=20/1000):
     board = chess.Board()
     engine1 = chess.engine.SimpleEngine.popen_uci(engine1path)
     engine2 = chess.engine.SimpleEngine.popen_uci(engine2path)

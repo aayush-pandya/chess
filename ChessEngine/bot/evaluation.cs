@@ -25,13 +25,24 @@ public class Evaluation {
         numPositionsEvaluated = 0;
     }
 
-    public int GetValue(int pieceType) {
+    public int GetValueOpening(int pieceType) {
         switch (pieceType) {
             case Pawn: return 100;
             case Knight: return 300;
             case Bishop: return 315;
             case Rook: return 500;
             case Queen: return 900;
+            default: return 0;
+        }
+    }
+
+    public int GetValueEndgame(int pieceType) {
+        switch (pieceType) {
+            case Pawn: return 175;
+            case Knight: return 325;
+            case Bishop: return 340;
+            case Rook: return 700;
+            case Queen: return 1000;
             default: return 0;
         }
     }
@@ -55,7 +66,8 @@ public class Evaluation {
 
             int pieceType = GetPieceType(piece);
             int pieceColor = GetPieceColor(piece);
-            int pieceValue = GetValue(pieceType);
+            int pieceValueOpening = GetValueOpening(pieceType);
+            int pieceValueEndgame = GetValueEndgame(pieceType);
 
             switch (pieceType) {
                 case Knight: case Bishop: gameProgression += 1; break;
@@ -66,7 +78,13 @@ public class Evaluation {
             if (pieceColor == White) {
                 switch (pieceType) {
                     case Pawn:
-                        whiteOpening += wpStartingTable[i]; whiteEndgame += wpEndgameTable[i]; break;
+                        whiteOpening += wpStartingTable[i]; 
+                        whiteEndgame += wpEndgameTable[i]; 
+                        if (GetRankIndex(i) > 1 && GetPieceType(boardClass.GetPiece(i - 8)) == Pawn) {
+                            pieceValueOpening -= 50;
+                            pieceValueEndgame -= 50;
+                        }
+                        break;
                     case Knight:
                         whiteOpening += wnStartingTable[i]; whiteEndgame += nEndgameTable[i]; break;
                     case Bishop:
@@ -81,13 +99,19 @@ public class Evaluation {
                         break;
                 }
 
-                whiteOpening += (2 * pieceValue);
-                whiteEndgame += (2 * pieceValue);
+                whiteOpening += 2 * pieceValueOpening;
+                whiteEndgame += 2 * pieceValueEndgame;
             }
             else {
                 switch (pieceType) {
                     case Pawn:
-                        blackOpening += bpStartingTable[i]; blackEndgame += bpEndgameTable[i]; break;
+                        blackOpening += bpStartingTable[i];
+                        blackEndgame += bpEndgameTable[i];
+                        if (GetRankIndex(i) < 6 && GetPieceType(boardClass.GetPiece(i + 8)) == Pawn) {
+                            pieceValueOpening -= 50;
+                            pieceValueEndgame -= 50;
+                        }
+                        break;
                     case Knight:
                         blackOpening += bnStartingTable[i]; blackEndgame += nEndgameTable[i]; break;
                     case Bishop:
@@ -102,14 +126,14 @@ public class Evaluation {
                         break;
                 }
 
-                blackOpening += (2 * pieceValue);
-                blackEndgame += (2 * pieceValue);
+                blackOpening += 2 * pieceValueOpening;
+                blackEndgame += 2 * pieceValueEndgame;
             }
         }
 
         int endgameDifference = whiteEndgame - blackEndgame;
-        if (endgameDifference >= 250) whiteEndgame += GetKingPosScore(whiteKingPos, blackKingPos);
-        if (endgameDifference <= -250) blackEndgame += GetKingPosScore(blackKingPos, whiteKingPos);
+        if (endgameDifference >= 300) whiteEndgame += GetKingPosScore(whiteKingPos, blackKingPos);
+        if (endgameDifference <= -300) blackEndgame += GetKingPosScore(blackKingPos, whiteKingPos);
 
         if (gameProgression > 24) gameProgression = 24;
 
@@ -128,6 +152,6 @@ public class Evaluation {
         int kingDistance = GetManhattanDistance(selfPos, oppPos); // test to see if chebyshev is better
         int oppDistToCenter = Math.Max(3 - oppFile, oppFile - 4) + Math.Max(3 - oppRank, oppRank - 4);
 
-        return (oppDistToCenter * 100) + ((14 - kingDistance) * 75);
+        return (oppDistToCenter * 100) + ((14 - kingDistance) * 70);
     }
 }
