@@ -19,7 +19,7 @@ public class Search {
 
     // tuning
     public int captureDifferenceMultiplier = 2;
-    public int recaptureBonus = 30;
+    public int recaptureBonus = 50;
     public int checkBonus = 75;
     public int deltaMargin = 200; // for delta pruning in quiescence search
 
@@ -121,7 +121,7 @@ public class Search {
                 }
             }
 
-            // moving to a spot with a pawn on it
+            // moving to a spot attacked by a pawn
             var neighbors = GetSurroundingIndicies(moves[i].targetSquare);
             if (pieceColor == White) {
                 if ((neighbors[0] != -1)

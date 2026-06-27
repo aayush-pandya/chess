@@ -19,3 +19,4 @@ mono_crash.*.json
 .DS_Store
 /MatchManager/output.txt
 /MatchManager/lichess_db_standard_rated_2014-07.pgn.zst
+/MatchManager/Engines/old

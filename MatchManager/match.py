@@ -5,8 +5,8 @@ import random
 import subprocess
 import time
 
-engine1path = "Engines/ChessEngineV1" # white
-engine2path = "Engines/ChessEngineV1-1" # black
+engine1path = "Engines/ChessEngineV1"
+engine2path = "Engines/ChessEngineV1-3"
 
 def get_opening():
     with open("equal_positions.txt", "r") as file:
@@ -14,8 +14,11 @@ def get_opening():
     
     return random.choice(lines)
 
-def run_match(time_s=50/1000):
+def run_match(time_s=50/1000, opening=None):
     board = chess.Board()
+
+    if opening:
+        board.set_fen(opening)
 
     engine1 = chess.engine.SimpleEngine.popen_uci(engine1path)
     engine2 = chess.engine.SimpleEngine.popen_uci(engine2path)
@@ -39,7 +42,7 @@ def run_match(time_s=50/1000):
     print(f"{engine1path} vs. {engine2path}")
     print(board.result())
 
-def run_test(num_times=100, time_s=20/1000):
+def run_test(num_times=100, time_s=50/1000):
     board = chess.Board()
     engine1 = chess.engine.SimpleEngine.popen_uci(engine1path)
     engine2 = chess.engine.SimpleEngine.popen_uci(engine2path)
@@ -84,13 +87,22 @@ def run_test(num_times=100, time_s=20/1000):
         print("game ended... getting result")
         time.sleep(1) # so my computer doesnt overheat
         if board.outcome().winner == chess.WHITE:
-            if i % 2 == 0: engine1wins += 1
-            else: engine2wins += 1
+            if i % 2 == 0:
+                engine1wins += 1
+                print("old engine won")
+            else:
+                engine2wins += 1
+                print("new engine won")
         elif board.outcome().winner == chess.BLACK:
-            if i % 2 == 0: engine2wins += 1
-            else: engine1wins += 1
+            if i % 2 == 0:
+                engine2wins += 1
+                print("new engine won")
+            else:
+                engine1wins += 1
+                print("old engine won")
         else:
             draws += 1
+            print("the bots drew")
 
         print(f"Result: {board.result()}")
         print(f"{engine1wins}-{engine2wins} with {draws} draws")
@@ -100,8 +112,8 @@ def run_test(num_times=100, time_s=20/1000):
 
     print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
     print("Overall result: ")
-    print(f"Engine 1 wins: {engine1wins}")
-    print(f"Engine 2 wins: {engine2wins}")
+    print(f"Engine 1 (old) wins: {engine1wins}")
+    print(f"Engine 2 (new) wins: {engine2wins}")
     print(f"Draws: {draws}")
 
 

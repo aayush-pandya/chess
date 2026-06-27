@@ -58,6 +58,11 @@ public class Evaluation {
         int whiteKingPos = -1;
         int blackKingPos = -1;
 
+        int numWhiteBishops = 0;
+        int numBlackBishops = 0;
+        int numWhiteRooks = 0;
+        int numBlackRooks = 0;
+
         int gameProgression = 0;
 
         for (int i = 0; i < 64; i++) {
@@ -81,20 +86,35 @@ public class Evaluation {
                         whiteOpening += wpStartingTable[i]; 
                         whiteEndgame += wpEndgameTable[i]; 
                         if (GetRankIndex(i) > 1 && GetPieceType(boardClass.GetPiece(i - 8)) == Pawn) {
-                            pieceValueOpening -= 50;
-                            pieceValueEndgame -= 50;
+                            pieceValueOpening -= 55;
+                            pieceValueEndgame -= 55;
+                        }
+                        else if (GetRankIndex(i) > 2 && GetPieceType(boardClass.GetPiece(i - 16)) == Pawn) {
+                            pieceValueOpening -= 80;
+                            pieceValueEndgame -= 80;
                         }
                         break;
                     case Knight:
-                        whiteOpening += wnStartingTable[i]; whiteEndgame += nEndgameTable[i]; break;
+                        whiteOpening += wnStartingTable[i];
+                        whiteEndgame += nEndgameTable[i];
+                        break;
                     case Bishop:
-                        whiteOpening += wbStartingTable[i]; whiteEndgame += bEndgameTable[i]; break;
+                        whiteOpening += wbStartingTable[i];
+                        whiteEndgame += bEndgameTable[i];
+                        numWhiteBishops++;
+                        break;
                     case Rook:
-                        whiteOpening += wrStartingTable[i]; whiteEndgame += rEndgameTable[i]; break;
+                        whiteOpening += wrStartingTable[i];
+                        whiteEndgame += rEndgameTable[i];
+                        numWhiteRooks++;
+                        break;
                     case Queen:
-                        whiteOpening += wqStartingTable[i]; whiteEndgame += qEndgameTable[i]; break;
+                        whiteOpening += wqStartingTable[i];
+                        whiteEndgame += qEndgameTable[i];
+                        break;
                     case King:
-                        whiteOpening += wkStartingTable[i]; whiteEndgame += wkEndgameTable[i];
+                        whiteOpening += wkStartingTable[i];
+                        whiteEndgame += wkEndgameTable[i];
                         whiteKingPos = i;
                         break;
                 }
@@ -111,17 +131,32 @@ public class Evaluation {
                             pieceValueOpening -= 50;
                             pieceValueEndgame -= 50;
                         }
+                        else if (GetRankIndex(i) < 5 && GetPieceType(boardClass.GetPiece(i + 16)) == Pawn) {
+                            pieceValueOpening -= 75;
+                            pieceValueEndgame -= 75;
+                        }
                         break;
                     case Knight:
-                        blackOpening += bnStartingTable[i]; blackEndgame += nEndgameTable[i]; break;
+                        blackOpening += bnStartingTable[i];
+                        blackEndgame += nEndgameTable[i];
+                        break;
                     case Bishop:
-                        blackOpening += bbStartingTable[i]; blackEndgame += bEndgameTable[i]; break;
+                        blackOpening += bbStartingTable[i];
+                        blackEndgame += bEndgameTable[i];
+                        numBlackBishops++;
+                        break;
                     case Rook:
-                        blackOpening += brStartingTable[i]; blackEndgame += rEndgameTable[i]; break;
+                        blackOpening += brStartingTable[i];
+                        blackEndgame += rEndgameTable[i];
+                        numBlackRooks++;
+                        break;
                     case Queen:
-                        blackOpening += bqStartingTable[i]; blackEndgame += qEndgameTable[i]; break;
+                        blackOpening += bqStartingTable[i];
+                        blackEndgame += qEndgameTable[i];
+                        break;
                     case King:
-                        blackOpening += bkStartingTable[i]; blackEndgame += bkEndgameTable[i];
+                        blackOpening += bkStartingTable[i];
+                        blackEndgame += bkEndgameTable[i];
                         blackKingPos = i;
                         break;
                 }
@@ -131,6 +166,14 @@ public class Evaluation {
             }
         }
 
+        // bishop pairs
+        if (numWhiteBishops == 2) whiteEndgame += 35;
+        if (numBlackBishops == 2) blackEndgame += 35;
+
+        // rook pairs
+        if (numWhiteBishops == 2) whiteEndgame += 50;
+        if (numBlackBishops == 2) blackEndgame += 50;
+
         int endgameDifference = whiteEndgame - blackEndgame;
         if (endgameDifference >= 300) whiteEndgame += GetKingPosScore(whiteKingPos, blackKingPos);
         if (endgameDifference <= -300) blackEndgame += GetKingPosScore(blackKingPos, whiteKingPos);
@@ -138,9 +181,10 @@ public class Evaluation {
         if (gameProgression > 24) gameProgression = 24;
 
         int totalEval = (int)((
-                ((whiteOpening - blackOpening) * gameProgression)
-                + ((whiteEndgame - blackEndgame) * (24 - gameProgression))
-                ) / 24.0);
+            ((whiteOpening - blackOpening) * gameProgression)
+            + ((whiteEndgame - blackEndgame) * (24 - gameProgression))
+            ) / 24.0
+        );
 
         return Board.nextTurn == White ? totalEval : -totalEval;
     }
