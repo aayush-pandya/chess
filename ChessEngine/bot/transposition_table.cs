@@ -7,8 +7,8 @@ namespace Chess.Bot;
 public class TranspositionTable {
     TTPosition[] table;
 
-    public TranspositionTable(int sizeMB) {
-        table = new TTPosition[(sizeMB * 1024 * 1024) / Marshal.SizeOf<TTPosition>()];
+    public TranspositionTable(int sizeMB=64) {
+        table = new TTPosition[sizeMB * 1024 * 1024 / Marshal.SizeOf<TTPosition>()];
     }
 }
 
@@ -25,5 +25,11 @@ public struct TTPosition {
         this.move = move;
         this.depth = depth;
         this.flag = flag;
+    }
+}
+
+public static class ZobristHash {
+    public static void GetZobristHash(Board board) {
+        
     }
 }

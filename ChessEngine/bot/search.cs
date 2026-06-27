@@ -12,6 +12,7 @@ namespace Chess.Bot;
 public class Search {
     Board boardClass;
     Evaluation moveEvaluater;
+    TranspositionTable transpositionTable;
 
     public Stopwatch stopwatch = new Stopwatch();
     public bool timeEnded = false;
@@ -34,6 +35,7 @@ public class Search {
         boardClass = boardClass_;
         moveEvaluater = moveEvaluater_;
         timeLimit = timeLimit_;
+        transpositionTable = new TranspositionTable(32);
     }
 
     public void SetTime(int searchTime) {
@@ -162,11 +164,11 @@ public class Search {
 
     public int Minimax(int depth, int alpha, int beta) {
         // iterative deepening check
-        if (stopwatch.ElapsedMilliseconds > timeLimit) {
-            timeEnded = true;
-        }
-
+        if (stopwatch.ElapsedMilliseconds > timeLimit) timeEnded = true;
         if (timeEnded) return 0;
+
+        // transposition tables
+        TTPosition tEntry = transpositionTable[GetZobristHash() % transpositionTable.Length];
 
         // technically its negamax
         if (depth == 0) return QuiescenceSearch(alpha, beta, maxDepth: 100);
