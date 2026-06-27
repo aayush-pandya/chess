@@ -21,7 +21,7 @@ public partial class Board {
         if ((board[move.startingSquare] & 7) == Pawn || (board[move.targetSquare] & 7) != emptySquare) halfmoveClock = 0;
         if (nextTurn == Black) fullmoveClock++;
 
-        clocks = (ushort)((halfmoveClock << 16) | fullmoveClock);
+        clocks = (uint)((halfmoveClock << 16) | fullmoveClock);
 
         ////////// move //////////
 

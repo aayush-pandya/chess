@@ -20,3 +20,33 @@ mono_crash.*.json
 /MatchManager/output.txt
 /MatchManager/lichess_db_standard_rated_2014-07.pgn.zst
 /MatchManager/Engines/old
+
+# C sharp:
+## Build outputs
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Log]s/
+
+## Visual Studio tooling & caching
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+## Rider & JetBrains IDEs
+.idea/
+*.sln.iml
+
+## Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
