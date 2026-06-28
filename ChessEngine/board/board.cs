@@ -89,6 +89,8 @@ public partial class Board {
         RemoveFlag(move.startingSquare, hasMoved);
         moveHistory.Push(move);
 
+        castlingAvailability = GetPseudoCastlingAvailability();
+
         nextTurn ^= 24;
         // zobristHash ^= nextTurnHash;
         zobristHash = GetZobristHash(this);
@@ -103,6 +105,41 @@ public partial class Board {
         zobristHash = zHashHistory.Pop();
         nextTurn ^= 24; // toggles the turn
     }
+
+	public byte GetPseudoCastlingAvailability() {
+		/*
+        This ignores any checks or attacks
+        This is only the static castling availability check (cannot revert)
+        This is also only for one color at a time
+        */
+
+        byte castlingAvailability = 0b0000;
+
+        // white
+		if ((NoFlags(board[60]) == (King | White)) && (board[60] & hasMoved) == 0) {
+            // kingside castling
+			if ((NoFlags(board[63]) == (Rook | White)) && (board[63] & hasMoved) == 0) {
+                castlingAvailability |= 0b1000;
+            }
+            // queenside castling (bum)
+            if ((NoFlags(board[56]) == (Rook | White)) && (board[56] & hasMoved) == 0) {
+                castlingAvailability |= 0b0100;
+            }
+		}
+        // black
+        if ((NoFlags(board[4]) == (King | Black)) && (board[4] & hasMoved) == 0) {
+            // kingside castling
+            if ((NoFlags(board[7]) == (Rook | Black)) && (board[7] & hasMoved) == 0) {
+                castlingAvailability |= 0b0010;
+            }
+            // queenside castling (bum)
+            if ((NoFlags(board[0]) == (Rook | Black)) && (board[0] & hasMoved) == 0) {
+                castlingAvailability |= 0b0001;
+            }
+        }
+
+		return castlingAvailability;
+	}
 
 	public int GetKingSquare(int pieceColor) {
 		int kingSquare = -1;
@@ -131,18 +168,18 @@ public partial class Board {
         if (enpassantAvailability != "-") enpassantSquare = SQNameToIndex(enpassantAvailability);
 
         // if each side can castle (and to which side) (can be a hyphen)
-        string castlingAvailability = sections[2];
-        if (castlingAvailability.Contains("K")) {
-            Board.castlingAvailability |= 0b1000;
+        string castlingAvailabilityFEN = sections[2];
+        if (castlingAvailabilityFEN.Contains("K")) {
+            castlingAvailability |= 0b1000;
         }
-        if (castlingAvailability.Contains("Q")) {
-            Board.castlingAvailability |= 0b0100;
+        if (castlingAvailabilityFEN.Contains("Q")) {
+            castlingAvailability |= 0b0100;
         }
-        if (castlingAvailability.Contains("k")) {
-            Board.castlingAvailability |= 0b0010;
+        if (castlingAvailabilityFEN.Contains("k")) {
+            castlingAvailability |= 0b0010;
         }
-        if (castlingAvailability.Contains("q")) {
-            Board.castlingAvailability |= 0b0001;
+        if (castlingAvailabilityFEN.Contains("q")) {
+            castlingAvailability |= 0b0001;
         }
 
         // which side's turn it is to move

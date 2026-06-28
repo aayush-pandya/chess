@@ -127,19 +127,19 @@ public static class LegalityChecker {
 			}
 
 			if (!ignoreCastling && !hasPieceMoved) {
-				if ((GetCastlingAvailability(boardClass, startingSquare) & 0b1000) > 0) {
-					AddMove(62);
-				}
-				if ((GetCastlingAvailability(boardClass, startingSquare) & 0b0100) > 0) {
-					AddMove(6);
-				}
-				if ((GetCastlingAvailability(boardClass, startingSquare) & 0b0010) > 0) {
-					AddMove(58);
-				}
-				if ((GetCastlingAvailability(boardClass, startingSquare) & 0b0001) > 0) {
-					AddMove(2);
-				}
-				/*
+				// if ((GetCastlingAvailability(boardClass, startingSquare) & 0b1000) > 0) {
+				// 	AddMove(62);
+				// }
+				// if ((GetCastlingAvailability(boardClass, startingSquare) & 0b0100) > 0) {
+				// 	AddMove(6);
+				// }
+				// if ((GetCastlingAvailability(boardClass, startingSquare) & 0b0010) > 0) {
+				// 	AddMove(58);
+				// }
+				// if ((GetCastlingAvailability(boardClass, startingSquare) & 0b0001) > 0) {
+				// 	AddMove(2);
+				// }
+
 				// kingside castling
 				if (pieceColor == White
 					&& GetPieceType(board[63]) == Rook && GetPieceColor(board[63]) == pieceColor && (board[63] & 64) != hasMoved
@@ -173,7 +173,6 @@ public static class LegalityChecker {
 						AddMove(2);
 					}
 				}
-				*/
 			}
 		}
 
@@ -225,53 +224,6 @@ public static class LegalityChecker {
 		}
 
 		return moves;
-	}
-
-	// for one color at a time
-	public static byte GetCastlingAvailability(Board boardClass, int kingSquare) {
-		byte castlingAvailability = 0b0000;
-		int piece = boardClass.GetPiece(kingSquare);
-		int pieceColor = GetPieceColor(piece);
-		int[] board = boardClass.GetBoard();
-
-		if ((board[kingSquare] & hasMoved) > 0) {
-			return 0b0000;
-		}
-
-		if (pieceColor == White
-			&& GetPieceType(board[63]) == Rook && GetPieceColor(board[63]) == pieceColor && (board[63] & 64) != hasMoved
-			&& GetPieceType(board[61]) == emptySquare && GetPieceType(board[62]) == emptySquare) {
-			if (!IsAttacked(boardClass, kingSquare, pieceColor) && !IsAttacked(boardClass, 61, pieceColor) && !IsAttacked(boardClass, 62, pieceColor)) {
-				castlingAvailability |= 0b1000;
-			}
-		}
-
-		else if (pieceColor == Black
-			&& GetPieceType(board[7]) == Rook && GetPieceColor(board[7]) == pieceColor && (board[7] & 64) != hasMoved
-			&& GetPieceType(board[5]) == emptySquare && GetPieceType(board[6]) == emptySquare) {
-			if (!IsAttacked(boardClass, kingSquare, pieceColor) && !IsAttacked(boardClass, 5, pieceColor) && !IsAttacked(boardClass, 6, pieceColor)) {
-				castlingAvailability |= 0b0010;
-			}
-		}
-
-		// queenside castling (bum)
-		if (pieceColor == White
-			&& GetPieceType(board[56]) == Rook && GetPieceColor(board[56]) == pieceColor && (board[56] & 64) != hasMoved
-			&& GetPieceType(board[57]) == emptySquare && GetPieceType(board[58]) == emptySquare && GetPieceType(board[59]) == emptySquare) {
-			if (!IsAttacked(boardClass, kingSquare, pieceColor) && !IsAttacked(boardClass, 58, pieceColor) && !IsAttacked(boardClass, 59, pieceColor)) {
-				castlingAvailability |= 0b0100;
-			}
-		}
-
-		else if (pieceColor == Black
-			&& GetPieceType(board[0]) == Rook && GetPieceColor(board[0]) == pieceColor && (board[0] & 64) != hasMoved
-			&& GetPieceType(board[1]) == emptySquare && GetPieceType(board[2]) == emptySquare && GetPieceType(board[3]) == emptySquare) {
-			if (!IsAttacked(boardClass, kingSquare, pieceColor) && !IsAttacked(boardClass, 2, pieceColor) && !IsAttacked(boardClass, 3, pieceColor)) {
-				castlingAvailability |= 0b0001;
-			}
-		}
-
-		return castlingAvailability;
 	}
 
 	public static bool IsLegal(Board boardClass, int startingSquare, int targetSquare, bool isPseudoLegal = false) {

@@ -22,4 +22,8 @@ public static class Piece {
     public static int GetPieceColor(int piece) {
         return piece & 24;
     }
+
+    public static int NoFlags(int piece) {
+        return piece & 31;
+    }
 }
