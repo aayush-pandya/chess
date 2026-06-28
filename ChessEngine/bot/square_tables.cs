@@ -244,4 +244,3 @@ public static class SquareTables {
         -50,-40,-30,-20,-20,-30,-40,-50,
     };
 }
-

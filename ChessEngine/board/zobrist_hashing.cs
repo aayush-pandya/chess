@@ -9,7 +9,7 @@ namespace Chess.Base;
 
 public static class ZobristHash {
     public static ulong[,,] squareHashes = new ulong[64, 6, 2];
-    public static ulong[] castlingRightHashes = new ulong[4];
+    public static ulong[] castlingAvailabilityHashes = new ulong[4];
     public static ulong[] enpassantFileHashes = new ulong[8]; // just dont xor if no enpassant
     public static ulong nextTurnHash;
 
@@ -29,7 +29,7 @@ public static class ZobristHash {
                 }
             }
         }
-        for (int i = 0; i < 4; i++) castlingRightHashes[i] = GenerateRandomUlong();
+        for (int i = 0; i < 4; i++) castlingAvailabilityHashes[i] = GenerateRandomUlong();
         for (int i = 0; i < 8; i++) enpassantFileHashes[i] = GenerateRandomUlong();
         nextTurnHash = GenerateRandomUlong();
     }
@@ -59,10 +59,10 @@ public static class ZobristHash {
             boardHash ^= nextTurnHash;
         }
 
-        if ((Board.castlingAvailability & 0b1000) != 0) boardHash ^= castlingRightHashes[0];
-        if ((Board.castlingAvailability & 0b0100) != 0) boardHash ^= castlingRightHashes[1];
-        if ((Board.castlingAvailability & 0b0010) != 0) boardHash ^= castlingRightHashes[2];
-        if ((Board.castlingAvailability & 0b0001) != 0) boardHash ^= castlingRightHashes[3];
+        if ((Board.castlingAvailability & 0b1000) != 0) boardHash ^= castlingAvailabilityHashes[0];
+        if ((Board.castlingAvailability & 0b0100) != 0) boardHash ^= castlingAvailabilityHashes[1];
+        if ((Board.castlingAvailability & 0b0010) != 0) boardHash ^= castlingAvailabilityHashes[2];
+        if ((Board.castlingAvailability & 0b0001) != 0) boardHash ^= castlingAvailabilityHashes[3];
 
         if (enpassantSquare != -1) {
             boardHash ^= enpassantFileHashes[GetFileIndex(enpassantSquare)];

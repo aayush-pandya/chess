@@ -76,6 +76,24 @@ public static class Square {
 		return (int)Math.Floor(index / 8.0);
 	}
 
+	public static int[] GetSurroundingIndicies(int index) {
+		// for pawn and king
+		var moves = new int[]
+		{
+			index - 9,  index - 8,  index - 7,
+			index - 1,  index,      index + 1,
+			index + 7,  index + 8,  index + 9
+		};
+
+		if (index <= 7) { moves[2] = -1; moves[1] = -1; moves[0] = -1; } // top
+		else if (index >= 56) { moves[8] = -1; moves[7] = -1; moves[6] = -1; } // bottom
+
+		if (index % 8 == 0) { moves[6] = -1; moves[3] = -1; moves[0] = -1; } // left
+		else if (index % 8 == 7) { moves[2] = -1; moves[5] = -1; moves[8] = -1; } // right
+
+		return moves;
+	}
+
 	public static int GetManhattanDistance(int start, int end) {
 		// number of orthogonal steps (king without diagonal)
 		return Math.Abs(GetFileIndex(start) - GetFileIndex(end))

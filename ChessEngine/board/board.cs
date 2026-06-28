@@ -13,6 +13,7 @@ public partial class Board {
         boardHistory.Push(newBoard);
         clockHistory.Push(clocks);
         castlingAvailabilityHistory.Push(castlingAvailability);
+        zHashHistory.Push(zobristHash);
 
         // update clocks
         ushort fullmoveClock = (ushort)(clocks & 0xFFFF);
@@ -21,19 +22,26 @@ public partial class Board {
         halfmoveClock++;
         if ((board[move.startingSquare] & 7) == Pawn || (board[move.targetSquare] & 7) != emptySquare) halfmoveClock = 0;
         if (nextTurn == Black) fullmoveClock++;
-
         clocks = (uint)((halfmoveClock << 16) | fullmoveClock);
+
+        // reset flag-based hashes
+        // if ((castlingAvailability & 0b1000) > 0) zobristHash ^= castlingAvailabilityHashes[0];
+        // if ((castlingAvailability & 0b0100) > 0) zobristHash ^= castlingAvailabilityHashes[1];
+        // if ((castlingAvailability & 0b0010) > 0) zobristHash ^= castlingAvailabilityHashes[2];
+        // if ((castlingAvailability & 0b0001) > 0) zobristHash ^= castlingAvailabilityHashes[3];
 
         ////////// move //////////
 
         // en passant
         if ((GetPieceType(board[move.startingSquare]) == Pawn) && ((board[move.targetSquare] & 32) == isEnpassantSquare)) {
             RemovePiece(GetSquare(GetFileIndex(move.targetSquare), GetRankIndex(move.startingSquare)));
+            // zobristHash ^= enpassantFileHashes[GetFileIndex(move.targetSquare)];
         }
 
         ClearBoardFlags(isEnpassantSquare);
         if ((Math.Abs(move.startingSquare - move.targetSquare) == 16) && GetPieceType(board[move.startingSquare]) == Pawn) {
             SetFlag((move.startingSquare + move.targetSquare) / 2, isEnpassantSquare);
+            // zobristHash ^= enpassantFileHashes[GetFileIndex(move.targetSquare)];
         }
 
         // castling (assumes its legal)
@@ -74,12 +82,16 @@ public partial class Board {
         else pieceType = GetPieceType(move.promotionPieceType) | GetPieceColor(board[move.startingSquare]);
 
         board[move.targetSquare] = pieceType;
+        // zobristHash ^= GetPieceStateHash(move.targetSquare, pieceType);
         board[move.startingSquare] = emptySquare;
+        // zobristHash ^= GetPieceStateHash(move.startingSquare, pieceType);
         SetFlag(move.targetSquare, hasMoved);
         RemoveFlag(move.startingSquare, hasMoved);
         moveHistory.Push(move);
 
         nextTurn ^= 24;
+        // zobristHash ^= nextTurnHash;
+        zobristHash = GetZobristHash(this);
     }
 
     public void UndoMove() {
@@ -87,18 +99,21 @@ public partial class Board {
         clocks = clockHistory.Pop();
         boardHistory.Pop();
         moveHistory.Pop();
-        castlingAvailabilityHistory.Pop();
+        castlingAvailability = castlingAvailabilityHistory.Pop();
+        zobristHash = zHashHistory.Pop();
         nextTurn ^= 24; // toggles the turn
     }
 
-    public int GetNumPiece(int pieceType, int pieceColor) {
-        int numPieces = 0;
-        foreach (int sq in board) {
-            if (GetPieceType(sq) == pieceType && GetPieceColor(sq) == pieceColor) numPieces++;
-        }
-
-        return numPieces;
-    }
+	public int GetKingSquare(int pieceColor) {
+		int kingSquare = -1;
+		for (int i = 0; i < 64; i++) {
+			if (GetPieceType(board[i]) == King && GetPieceColor(board[i]) == pieceColor) {
+				kingSquare = i;
+				break;
+			}
+		}
+		return kingSquare;
+	}
 
     public void ReadFEN(string fen) {
         ClearBoard();

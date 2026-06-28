@@ -21,3 +21,9 @@ public struct Move {
 // 	public int castlingRights;
 // }
 
+/*
+Todo for the future:
+remove boardhistory stack and use the movehistory stack to manually undo the move
+also could undo the zobrist hashes manualy as well
+*/
+

@@ -4,7 +4,6 @@ using Chess;
 
 using static Chess.Base.Piece;
 using static Chess.Base.Square;
-using static Chess.Base.ZobristHash;
 
 namespace Chess.Base;
 
@@ -15,6 +14,7 @@ public partial class Board {
     public static Stack<uint> clockHistory = new Stack<uint>();
     public static Stack<byte> castlingAvailabilityHistory = new Stack<byte>();
     public static Stack<Move> moveHistory = new Stack<Move>();
+    public static Stack<ulong> zHashHistory = new Stack<ulong>();
 
     // first 8 bits for halfmove clock
     // second 8 bits for fullmove clock
@@ -49,6 +49,15 @@ public partial class Board {
 
     public int GetPiece(int index) {
         return board[index];
+    }
+
+    public int GetNumPiece(int pieceType, int pieceColor) {
+        int numPieces = 0;
+        foreach (int sq in board) {
+            if (GetPieceType(sq) == pieceType && GetPieceColor(sq) == pieceColor) numPieces++;
+        }
+
+        return numPieces;
     }
 
     public void AddPiece(int targetSquare, int pieceType) {
