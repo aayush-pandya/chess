@@ -2,6 +2,7 @@ using Chess;
 
 using static Chess.Base.Piece;
 using static Chess.Base.Square;
+using static Chess.Base.ZobristHash;
 
 namespace Chess.Base;
 
@@ -192,5 +193,7 @@ public partial class Board {
         if (enpassantSquare != null) {
             SetFlag(enpassantSquare ?? 0, isEnpassantSquare);
         }
+
+        zobristHash = GetZobristHash(this);
     }
 }

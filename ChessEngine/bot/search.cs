@@ -6,6 +6,8 @@ using Chess.Base;
 using static Chess.Engine.LegalityChecker;
 using static Chess.Base.GameEnd;
 using static Chess.Base.Piece;
+using static Chess.Base.ZobristHash;
+using static Chess.Bot.TTFlag;
 
 namespace Chess.Bot;
 
@@ -26,6 +28,7 @@ public class Search {
 
     public static int posInf = 999999;
     public static int negInf = -999999;
+    public static int checkmateVal = 500000;
 
     // just for displaying
     public int lastEval = 0;
@@ -81,9 +84,7 @@ public class Search {
         legalMoves = OrderMoves(legalMoves);
         Move bestMove = legalMoves[0];
 
-        int maxDepth = 20;
-
-        for (int depth = 1; depth <= maxDepth; depth++) {
+        for (int depth = 1;; depth++) {
             Move selectedMove = SelectMove(pieceColor, depth);
             if (timeEnded) {
                 depthReached = depth - 1;
@@ -162,60 +163,95 @@ public class Search {
         return moves;
     }
 
+    // technically its negamax not minimax
     public int Minimax(int depth, int alpha, int beta) {
         // iterative deepening check
         if (stopwatch.ElapsedMilliseconds > timeLimit) timeEnded = true;
         if (timeEnded) return 0;
 
         // transposition tables
-        TTPosition tEntry = transpositionTable[GetZobristHash() % transpositionTable.Length];
+        TTFlag tFlag = TTUpper;
+        Move bestMove = new Move();
+        ulong currentHash = GetZobristHash(boardClass);
 
-        // technically its negamax
-        if (depth == 0) return QuiescenceSearch(alpha, beta, maxDepth: 100);
+        TTPosition tEntry = transpositionTable.table[currentHash % (ulong)transpositionTable.table.Length];
+        if (tEntry.zHash == currentHash) {
+            if (tEntry.depth >= depth) {
+                if (tEntry.flag == TTExact) return tEntry.eval;
+                else if (tEntry.flag == TTUpper && tEntry.eval <= alpha) return tEntry.eval;
+                else if (tEntry.flag == TTLower && tEntry.eval >= beta) return tEntry.eval;
+            }
+            // todo: keep best move to add to move ordering
+            bestMove = tEntry.move;
+        }
+
+        if (depth == 0) {
+            int qEval = QuiescenceSearch(alpha, beta, maxDepth: 100);
+            return qEval;
+        }
 
         int nextTurn = Board.nextTurn;
         List<Move> legalMoves = GenerateAllLegalMoves(boardClass, nextTurn);
 
+        // game ended
         if (legalMoves.Count == 0) {
             GameEnd outcome = DetermineOutcome(boardClass, nextTurn);
-            if (outcome == Checkmate) return -500000 - depth;
+            if (outcome == Checkmate) return -checkmateVal - depth;
             else return 0; // stalemated
         }
 
-        legalMoves = OrderMoves(legalMoves);
+        legalMoves = OrderMoves(legalMoves); // update to accout for bestmove
 
         int maxEval = negInf;
         foreach (Move move in legalMoves) {
             boardClass.MakeMove(move);
             int eval = -Minimax(depth - 1, -beta, -alpha);
             boardClass.UndoMove();
+
             maxEval = Math.Max(maxEval, eval);
-            alpha = Math.Max(alpha, eval);
-            if (beta <= alpha) break;
+
+            if (eval >= beta) {
+                transpositionTable.RecordEntry(currentHash, beta, move, (byte)depth, TTLower);
+                return beta;
+            }
+            if (eval > alpha) {
+                alpha = eval;
+                tFlag = TTExact; // new best move
+                bestMove = move;
+            }
+
+            // old:
+            //alpha = Math.Max(alpha, eval);
+            //if (beta <= alpha) break;
         }
 
+        transpositionTable.RecordEntry(currentHash, alpha, bestMove, (byte)depth, tFlag);
         return maxEval;
     }
 
     public int QuiescenceSearch(int alpha, int beta, int maxDepth = 100) {
-
         int currentEvaluation = moveEvaluater.EvaluateBoard();
+        ulong currentHash = GetZobristHash(boardClass);
 
         // too good of a position, opponent would not go here
-        if (currentEvaluation >= beta) return beta;
+        if (currentEvaluation >= beta) {
+            transpositionTable.RecordEntry(currentHash, beta, new Move(), depth: 0, TTLower);
+            return beta;
+        }
         // can force a better position, so update best possible position to force
         alpha = Math.Max(alpha, currentEvaluation);
 
-        if (currentEvaluation + deltaMargin + 1000 < alpha) { // replace 900 with highest peice value
-            return alpha;
-        }
-
-        // taking too long, so it returns
-        if (maxDepth <= 0) {
+        // delta pruning
+        // even with capturing the most valuable piece available, you still can't be winning
+        // lowers in importance near endgame
+        if (currentEvaluation + deltaMargin + 1000 < alpha) { // replace 900 with highest piece value
+            transpositionTable.RecordEntry(currentHash, alpha, new Move(), depth: 0, TTUpper);
             return alpha;
         }
 
         var legalCaptures = OrderMoves(GenerateAllPseudoLegalMoves(boardClass, Board.nextTurn, onlyCaptures: true));
+        var qFlag = TTUpper;
+
         foreach (Move move in legalCaptures) {
             boardClass.MakeMove(move);
             if (IsInCheck(boardClass, Board.nextTurn ^ 24)) {
@@ -228,10 +264,18 @@ public class Search {
             }
 
             // exact same as a few lines above
-            if (currentEvaluation >= beta) return beta;
-            alpha = Math.Max(alpha, currentEvaluation);
+            if (currentEvaluation >= beta) {
+                transpositionTable.RecordEntry(currentHash, beta, new Move(), depth: 0, TTLower);
+                return beta;
+            }
+
+            if (currentEvaluation > alpha) {
+                alpha = currentEvaluation;
+                qFlag = TTExact;
+            }
         }
 
+        transpositionTable.RecordEntry(currentHash, alpha, new Move(), depth: 0, qFlag);
         return alpha; // best possible eval to force
     }
 }

@@ -89,10 +89,10 @@ public class Evaluation {
                             pieceValueOpening -= 55;
                             pieceValueEndgame -= 55;
                         }
-                        else if (GetRankIndex(i) > 2 && GetPieceType(boardClass.GetPiece(i - 16)) == Pawn) {
-                            pieceValueOpening -= 80;
-                            pieceValueEndgame -= 80;
-                        }
+                        // else if (GetRankIndex(i) > 2 && GetPieceType(boardClass.GetPiece(i - 16)) == Pawn) {
+                        //     pieceValueOpening -= 80;
+                        //     pieceValueEndgame -= 80;
+                        // }
                         break;
                     case Knight:
                         whiteOpening += wnStartingTable[i];
@@ -131,10 +131,10 @@ public class Evaluation {
                             pieceValueOpening -= 50;
                             pieceValueEndgame -= 50;
                         }
-                        else if (GetRankIndex(i) < 5 && GetPieceType(boardClass.GetPiece(i + 16)) == Pawn) {
-                            pieceValueOpening -= 75;
-                            pieceValueEndgame -= 75;
-                        }
+                        // else if (GetRankIndex(i) < 5 && GetPieceType(boardClass.GetPiece(i + 16)) == Pawn) {
+                        //     pieceValueOpening -= 75;
+                        //     pieceValueEndgame -= 75;
+                        // }
                         break;
                     case Knight:
                         blackOpening += bnStartingTable[i];
@@ -166,13 +166,13 @@ public class Evaluation {
             }
         }
 
-        // bishop pairs
-        if (numWhiteBishops == 2) whiteEndgame += 35;
-        if (numBlackBishops == 2) blackEndgame += 35;
+        // // bishop pairs
+        // if (numWhiteBishops == 2) whiteEndgame += 35;
+        // if (numBlackBishops == 2) blackEndgame += 35;
 
-        // rook pairs
-        if (numWhiteBishops == 2) whiteEndgame += 50;
-        if (numBlackBishops == 2) blackEndgame += 50;
+        // // rook pairs
+        // if (numWhiteBishops == 2) whiteEndgame += 50;
+        // if (numBlackBishops == 2) blackEndgame += 50;
 
         int endgameDifference = whiteEndgame - blackEndgame;
         if (endgameDifference >= 300) whiteEndgame += GetKingPosScore(whiteKingPos, blackKingPos);

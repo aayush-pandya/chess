@@ -1,15 +1,15 @@
 namespace Chess.Base;
 
 public struct Move {
-	public int startingSquare;
-	public int targetSquare;
+	public byte startingSquare;
+	public byte targetSquare;
 
-	public int promotionPieceType;
+	public byte promotionPieceType;
 
 	public Move(int startingSquare, int targetSquare, int promotionPieceType) {
-		this.startingSquare = startingSquare;
-		this.targetSquare = targetSquare;
-		this.promotionPieceType = promotionPieceType;
+		this.startingSquare = (byte)startingSquare;
+		this.targetSquare = (byte)targetSquare;
+		this.promotionPieceType = (byte)promotionPieceType;
 	}
 }
 

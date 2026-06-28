@@ -4,6 +4,7 @@ using Chess;
 
 using static Chess.Base.Piece;
 using static Chess.Base.Square;
+using static Chess.Base.ZobristHash;
 
 namespace Chess.Base;
 
@@ -25,12 +26,15 @@ public partial class Board {
     // wk, wq, bk, bq (1 for yes 0 for no)
     public static byte castlingAvailability = 0b0000;
 
+    public static ulong zobristHash = 0;
+
     public Board() {
         board = new int[64];
     }
 
     public void ClearBoard() {
         board = new int[64];
+        zobristHash = 0;
     }
 
     public void ResetData() {
