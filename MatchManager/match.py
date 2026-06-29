@@ -5,8 +5,8 @@ import random
 import subprocess
 import time
 
-engine1path = "Engines/ChessEngineV1"
-engine2path = "Engines/ChessEngineV1-3"
+engine1path = "Engines/ChessEngineV2-4"
+engine2path = "Engines/ChessEngineV2-5"
 
 def get_opening():
     with open("equal_positions.txt", "r") as file:
@@ -14,7 +14,7 @@ def get_opening():
     
     return random.choice(lines)
 
-def run_match(time_s=50/1000, opening=None):
+def run_match(time_s=250/1000, opening=None):
     board = chess.Board()
 
     if opening:
@@ -42,7 +42,7 @@ def run_match(time_s=50/1000, opening=None):
     print(f"{engine1path} vs. {engine2path}")
     print(board.result())
 
-def run_test(num_times=100, time_s=50/1000):
+def run_test(num_times=100, time_s=250/1000):
     board = chess.Board()
     engine1 = chess.engine.SimpleEngine.popen_uci(engine1path)
     engine2 = chess.engine.SimpleEngine.popen_uci(engine2path)

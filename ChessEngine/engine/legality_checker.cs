@@ -129,8 +129,6 @@ public static class LegalityChecker {
 			if (!ignoreCastling && !hasPieceMoved) {
 				byte pseudoCastlingAvailability = boardClass.GetPseudoCastlingAvailability();
 				
-				
-
 				// kingside castling
 				if (pieceColor == White && (pseudoCastlingAvailability & 0b1000) > 0
 					&& GetPieceType(board[61]) == emptySquare && GetPieceType(board[62]) == emptySquare) {

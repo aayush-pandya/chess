@@ -34,7 +34,6 @@ public partial class Board {
 
     public void ClearBoard() {
         board = new int[64];
-        zobristHash = 0;
     }
 
     public void ResetData() {

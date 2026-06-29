@@ -72,7 +72,7 @@ public class Evaluation {
             int pieceType = GetPieceType(piece);
             int pieceColor = GetPieceColor(piece);
             int pieceValueOpening = GetValueOpening(pieceType);
-            int pieceValueEndgame = GetValueEndgame(pieceType);
+            int pieceValueEndgame = GetValueOpening(pieceType);
 
             switch (pieceType) {
                 case Knight: case Bishop: gameProgression += 1; break;
@@ -85,10 +85,10 @@ public class Evaluation {
                     case Pawn:
                         whiteOpening += wpStartingTable[i]; 
                         whiteEndgame += wpEndgameTable[i]; 
-                        if (GetRankIndex(i) > 1 && GetPieceType(boardClass.GetPiece(i - 8)) == Pawn) {
-                            pieceValueOpening -= 55;
-                            pieceValueEndgame -= 55;
-                        }
+                        // if (GetRankIndex(i) > 1 && GetPieceType(boardClass.GetPiece(i - 8)) == Pawn) {
+                        //     pieceValueOpening -= 50;
+                        //     pieceValueEndgame -= 50;
+                        // }
                         // else if (GetRankIndex(i) > 2 && GetPieceType(boardClass.GetPiece(i - 16)) == Pawn) {
                         //     pieceValueOpening -= 80;
                         //     pieceValueEndgame -= 80;
@@ -127,10 +127,10 @@ public class Evaluation {
                     case Pawn:
                         blackOpening += bpStartingTable[i];
                         blackEndgame += bpEndgameTable[i];
-                        if (GetRankIndex(i) < 6 && GetPieceType(boardClass.GetPiece(i + 8)) == Pawn) {
-                            pieceValueOpening -= 50;
-                            pieceValueEndgame -= 50;
-                        }
+                        // if (GetRankIndex(i) < 6 && GetPieceType(boardClass.GetPiece(i + 8)) == Pawn) {
+                        //     pieceValueOpening -= 50;
+                        //     pieceValueEndgame -= 50;
+                        // }
                         // else if (GetRankIndex(i) < 5 && GetPieceType(boardClass.GetPiece(i + 16)) == Pawn) {
                         //     pieceValueOpening -= 75;
                         //     pieceValueEndgame -= 75;
@@ -196,6 +196,6 @@ public class Evaluation {
         int kingDistance = GetManhattanDistance(selfPos, oppPos); // test to see if chebyshev is better
         int oppDistToCenter = Math.Max(3 - oppFile, oppFile - 4) + Math.Max(3 - oppRank, oppRank - 4);
 
-        return (oppDistToCenter * 100) + ((14 - kingDistance) * 70);
+        return (oppDistToCenter * 100) + ((14 - kingDistance) * 75);
     }
 }
