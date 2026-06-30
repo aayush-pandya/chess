@@ -14,7 +14,7 @@ public partial class Board {
     public static Stack<uint> clockHistory = new Stack<uint>();
     public static Stack<byte> castlingAvailabilityHistory = new Stack<byte>();
     public static Stack<Move> moveHistory = new Stack<Move>();
-    public static Stack<ulong> zHashHistory = new Stack<ulong>();
+    public static Stack<ulong> zHashHistory = new Stack<ulong>(); // also for repetition detection
 
     // first 8 bits for halfmove clock
     // second 8 bits for fullmove clock

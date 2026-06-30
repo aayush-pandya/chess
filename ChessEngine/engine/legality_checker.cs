@@ -239,9 +239,9 @@ public static class LegalityChecker {
 			if ((board[targetSquare] & 7) == King) return false;
 		}
 
-		// check that the king won't be in check after the move
+		// check that the king won't be in check after the move, promotion piece types don't matter
 		Move tempMove = new Move(startingSquare, targetSquare, 0b000000);
-		boardClass.MakeMove(tempMove);
+		boardClass.MakeMove(tempMove, isInSearch: true);
 
 		if (IsInCheck(boardClass, pieceColor)) {
 			boardClass.UndoMove();
@@ -365,13 +365,25 @@ public static class LegalityChecker {
 		return moves;
 	}
 
+	public static bool CheckRepetitionDraw() {
+		//int searchDepth = Math.Min(Board.zHashHistory.Count, (ushort)(Board.clocks >> 16));
+		// could probably speed this up
+		return Board.zHashHistory.Count(x => x > Board.zobristHash) >= 3;
+	}
+
 	public static GameEnd DetermineOutcome(Board boardClass, int pieceColor) {
+		//if ((Board.clocks >> 16) >= 75) return SeventyFiveMoveRule;
+		if ((Board.clocks >> 16) >= 50) return FiftyMoveRule;
+
 		int numLegalMoves = GenerateAllLegalMoves(boardClass, pieceColor).Count;
 		bool inCheck = IsInCheck(boardClass, pieceColor);
 
 		if (numLegalMoves == 0) {
 			if (inCheck) return Checkmate;
 			else return Stalemate;
+		}
+		else if (CheckRepetitionDraw()) {
+			return ThreefoldRepetition;
 		}
 
 		return Ongoing;

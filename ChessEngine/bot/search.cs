@@ -55,7 +55,7 @@ public class Search {
         int beta = posInf;
 
         foreach (Move move in legalMoves) {
-            boardClass.MakeMove(move);
+            boardClass.MakeMove(move, isInSearch: true);
             int eval = -Minimax(depth, -beta, -alpha);
             boardClass.UndoMove();
 
@@ -204,14 +204,14 @@ public class Search {
         if (legalMoves.Count == 0) {
             GameEnd outcome = DetermineOutcome(boardClass, nextTurn);
             if (outcome == Checkmate) return -500000 - depth;
-            else return 0; // stalemated
+            else return 0; // stalemated, repetition, 50 move rule
         }
 
         legalMoves = OrderMoves(legalMoves, bestMove); // update to accout for bestmove
 
         int maxEval = negInf;
         foreach (Move move in legalMoves) {
-            boardClass.MakeMove(move);
+            boardClass.MakeMove(move, isInSearch: true);
             int eval = -Minimax(depth - 1, -beta, -alpha);
             boardClass.UndoMove();
 
@@ -256,7 +256,7 @@ public class Search {
         var qFlag = TTUpper;
 
         foreach (Move move in legalCaptures) {
-            boardClass.MakeMove(move);
+            boardClass.MakeMove(move, isInSearch: true);
             if (IsInCheck(boardClass, Board.nextTurn ^ 24)) {
                 boardClass.UndoMove();
                 continue;

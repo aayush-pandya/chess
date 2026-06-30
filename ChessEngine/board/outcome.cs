@@ -1,6 +1,5 @@
 namespace Chess.Base;
 
-
 public enum Outcome {
     WhiteWin = 1,
     BlackWin = -1,

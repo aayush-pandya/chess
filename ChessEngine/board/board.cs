@@ -7,13 +7,13 @@ using static Chess.Base.ZobristHash;
 namespace Chess.Base;
 
 public partial class Board {
-    public void MakeMove(Move move) {
+    public void MakeMove(Move move, bool isInSearch=false) {
         // save a copy of everything
         int[] newBoard = (int[])board.Clone();
         boardHistory.Push(newBoard);
         clockHistory.Push(clocks);
         castlingAvailabilityHistory.Push(castlingAvailability);
-        zHashHistory.Push(zobristHash);
+        if (!isInSearch) zHashHistory.Push(zobristHash);
 
         // update clocks
         ushort fullmoveClock = (ushort)(clocks & 0xFFFF);
@@ -102,7 +102,7 @@ public partial class Board {
         boardHistory.Pop();
         moveHistory.Pop();
         castlingAvailability = castlingAvailabilityHistory.Pop();
-        zobristHash = zHashHistory.Pop();
+        //zobristHash = zHashHistory.Pop();
         nextTurn ^= 24; // toggles the turn
     }
 
