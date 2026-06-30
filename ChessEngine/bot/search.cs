@@ -87,8 +87,6 @@ public class Search {
             Move selectedMove = SelectMove(pieceColor, depth);
             if (timeEnded) {
                 depthReached = depth - 1;
-                // Console.WriteLine("depth: ");
-                // Console.WriteLine(depthReached);
                 break;
             }
             bestMove = selectedMove;
@@ -98,7 +96,7 @@ public class Search {
         return bestMove;
     }
 
-    public List<Move> OrderMoves(List<Move> moves, Move? knownBestMove = null) {
+    public List<Move> OrderMoves(List<Move> moves, Move? knownTTBestMove = null) {
         var moveScores = new int[moves.Count];
 
         for (int i = 0; i < moveScores.Length; i++) {
@@ -109,10 +107,10 @@ public class Search {
             int captureType = GetPieceType(boardClass.GetPiece(moves[i].targetSquare));
 
             // already know best move
-            if (knownBestMove != null) {
-                Move knownMove = knownBestMove.Value;;
+            if (knownTTBestMove != null) {
+                Move knownMove = knownTTBestMove.Value;
                 if (moves[i].startingSquare == knownMove.startingSquare && moves[i].targetSquare == knownMove.targetSquare && moves[i].promotionPieceType == knownMove.promotionPieceType) {
-                    moveScore += 100000;
+                    moveScore += 200000;
                 }
             }
 

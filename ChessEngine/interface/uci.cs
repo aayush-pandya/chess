@@ -5,6 +5,7 @@ using Chess.Base;
 
 using static Chess.Base.Square;
 using static Chess.Base.Piece;
+using static Chess.Engine.LegalityChecker;
 
 namespace Chess.Interface;
 
@@ -12,16 +13,19 @@ public class UCIInterpreter {
     public Board board;
     public ChessBot bot;
 
+    private bool isWebTest;
+
     public UCIInterpreter() {
         board = new Board();
         bot = new ChessBot(board);
     }
 
     public void Run() {
+        isWebTest = false;
         string receivedUCI = "";
 
         while (receivedUCI != "quit") {
-            receivedUCI = Console.ReadLine();
+            receivedUCI = Console.ReadLine() ?? "";
             string[] commands = receivedUCI.Split(" ");
 
             switch (commands[0]) {
@@ -43,10 +47,16 @@ public class UCIInterpreter {
                 case "d":
                     PrintBoard();
                     break;
-            }
 
+                // manual input (custom)
+                case "webtest":
+                    isWebTest = true;
+                    break;
+            }
+            if (isWebTest) break;
             Console.Out.Flush();
         }
+        if (isWebTest) RunWebTest();
     }
 
     public void UCICommand() {
@@ -97,6 +107,61 @@ public class UCIInterpreter {
         foreach (int i in board.GetBoard()) {
             Console.Write(i);
             Console.Write(" ");
+        }
+    }
+
+    public void RunWebTest() {
+        Console.WriteLine("Loading web test...");
+
+        // resetting everything
+        board.ClearBoard();
+        board.ResetData();
+        Board.zobristHash = 0;
+        board.ReadFEN("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+        bot.Reset();
+
+        // controls
+        Console.WriteLine("Input the amount of time to search for: ");
+        int searchTime = int.Parse(Console.ReadLine() ?? "500");
+        Console.WriteLine("Which color is the opponent playing as?");
+        int botColor = ((Console.ReadLine() ?? "white").ToLower() == "white") ? Black : White;
+        bot.SetColor(botColor);
+
+        Console.WriteLine("The game is starting.\n");
+        Console.WriteLine("==========================================\n");
+        
+        if (botColor == White) {
+            Move botMove = bot.SelectMove(moveTime: searchTime);
+            Console.WriteLine("Bot's move: " + MoveToUCI(botMove));
+            board.MakeMove(botMove);
+            Console.WriteLine();
+        }
+
+        while (true) {
+            if (Board.nextTurn == botColor) {
+                Move botMove = bot.SelectMove(moveTime: searchTime);
+                board.MakeMove(botMove);
+                Console.WriteLine("Bot's move: " + MoveToUCI(botMove));
+            }
+            else {
+                Console.WriteLine("Enter a move:");
+                Move userMove = UCIToMove((Console.ReadLine() ?? "").ToLower());
+                bool isLegal = IsLegal(board, userMove.startingSquare, userMove.targetSquare);
+
+                if (isLegal) {
+                    board.MakeMove(userMove);
+                }
+                else {
+                    Console.WriteLine("Illegal move, try again.");
+                }
+
+            }
+            Console.WriteLine();
+
+            // if (IsGameOver(board)) {
+            //     Console.WriteLine("Game over.");
+            //     break;
+            // }
         }
     }
 
