@@ -368,12 +368,12 @@ public static class LegalityChecker {
 	public static bool CheckRepetitionDraw() {
 		//int searchDepth = Math.Min(Board.zHashHistory.Count, (ushort)(Board.clocks >> 16));
 		// could probably speed this up
-		return Board.zHashHistory.Count(x => x > Board.zobristHash) >= 3;
+		return Board.zHashHistory.Count(x => x == Board.zobristHash) >= 2;
 	}
 
 	public static GameEnd DetermineOutcome(Board boardClass, int pieceColor) {
-		//if ((Board.clocks >> 16) >= 75) return SeventyFiveMoveRule;
-		if ((Board.clocks >> 16) >= 50) return FiftyMoveRule;
+		//if ((Board.clocks >> 16) >= 150) return SeventyFiveMoveRule;
+		// if ((Board.clocks >> 16) >= 100) return FiftyMoveRule;
 
 		int numLegalMoves = GenerateAllLegalMoves(boardClass, pieceColor).Count;
 		bool inCheck = IsInCheck(boardClass, pieceColor);
@@ -382,9 +382,9 @@ public static class LegalityChecker {
 			if (inCheck) return Checkmate;
 			else return Stalemate;
 		}
-		else if (CheckRepetitionDraw()) {
-			return ThreefoldRepetition;
-		}
+		// else if (CheckRepetitionDraw()) {
+		// 	return ThreefoldRepetition;
+		// }
 
 		return Ongoing;
 	}

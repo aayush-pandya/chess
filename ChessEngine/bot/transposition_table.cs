@@ -6,13 +6,19 @@ namespace Chess.Bot;
 
 public class TranspositionTable {
     public TTPosition[] table;
+    private int sizeMB;
 
     public TranspositionTable(int sizeMB=64) {
-        table = new TTPosition[sizeMB * 1024 * 1024 / Marshal.SizeOf<TTPosition>()];
+        this.sizeMB = sizeMB;
+        table = new TTPosition[this.sizeMB * 1024 * 1024 / Marshal.SizeOf<TTPosition>()];
     }
 
     public void RecordEntry(ulong boardHash, int eval, Move move, byte depth, TTFlag tFlag) {
         table[boardHash % (ulong)table.Length] = new TTPosition(boardHash, eval, move, depth, tFlag);
+    }
+
+    public void Reset() {
+        table = new TTPosition[sizeMB * 1024 * 1024 / Marshal.SizeOf<TTPosition>()];
     }
 }
 

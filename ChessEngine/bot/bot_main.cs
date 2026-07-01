@@ -31,7 +31,6 @@ public class ChessBot {
 
     public void Reset() {
         moveEvaluater.ResetNumPositionsEvaluated();
-        moveSearcher.lastEval = 0;
-        moveSearcher.depthReached = 1;
+        moveSearcher.Reset();
     }
 }

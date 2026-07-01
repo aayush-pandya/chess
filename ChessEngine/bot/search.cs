@@ -176,6 +176,10 @@ public class Search {
         if (stopwatch.ElapsedMilliseconds > timeLimit) timeEnded = true;
         if (timeEnded) return 0;
 
+        // outcome
+        //if (CheckRepetitionDraw()) return 0;
+        //if ((Board.clocks & 0xFFFF) >= 100) return 0;
+
         // transposition tables
         TTFlag tFlag = TTUpper;
         Move bestMove = new Move();
@@ -188,7 +192,6 @@ public class Search {
                 else if (tEntry.flag == TTUpper && tEntry.eval <= alpha) return tEntry.eval;
                 else if (tEntry.flag == TTLower && tEntry.eval >= beta) return tEntry.eval;
             }
-            // todo: keep best move to add to move ordering
             bestMove = tEntry.move;
         }
 
@@ -204,7 +207,7 @@ public class Search {
         if (legalMoves.Count == 0) {
             GameEnd outcome = DetermineOutcome(boardClass, nextTurn);
             if (outcome == Checkmate) return -500000 - depth;
-            else return 0; // stalemated, repetition, 50 move rule
+            else return 0; // stalemate
         }
 
         legalMoves = OrderMoves(legalMoves, bestMove); // update to accout for bestmove
@@ -280,5 +283,12 @@ public class Search {
 
         if (!timeEnded) transpositionTable.RecordEntry(currentHash, alpha, new Move(), depth: 0, qFlag);
         return alpha; // best possible eval to force
+    }
+
+    public void Reset() {
+        lastEval = 0;
+        depthReached = 1;
+        timeEnded = false;
+        transpositionTable.Reset();
     }
 }

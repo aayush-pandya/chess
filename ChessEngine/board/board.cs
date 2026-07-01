@@ -13,7 +13,7 @@ public partial class Board {
         boardHistory.Push(newBoard);
         clockHistory.Push(clocks);
         castlingAvailabilityHistory.Push(castlingAvailability);
-        if (!isInSearch) zHashHistory.Push(zobristHash);
+        zHashHistory.Push(zobristHash);
 
         // update clocks
         ushort fullmoveClock = (ushort)(clocks & 0xFFFF);
@@ -102,7 +102,7 @@ public partial class Board {
         boardHistory.Pop();
         moveHistory.Pop();
         castlingAvailability = castlingAvailabilityHistory.Pop();
-        //zobristHash = zHashHistory.Pop();
+        zobristHash = zHashHistory.Pop();
         nextTurn ^= 24; // toggles the turn
     }
 
