@@ -4,8 +4,8 @@ import chess.pgn
 import random
 import time
 
-engine1path = "Engines/ChessEngineV2-5"
-engine2path = "Engines/ChessEngineV2-8"
+engine1path = "Engines/ChessEngineV2-8T"
+engine2path = "Engines/ChessEngineV2-5"
 
 def get_opening():
     with open("equal_positions.txt", "r") as file:
@@ -210,10 +210,10 @@ def run_eq_test(num_openings=50, time_s=0.1):
 
     print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
     print("Overall result: ")
-    print(f"Engine 1 (old) wins: {engine1wins}")
-    print(f"Engine 2 (new) wins: {engine2wins}")
+    print(f"{engine1name} wins: {engine1wins}")
+    print(f"{engine2name} wins: {engine2wins}")
     print(f"Draws: {draws}")
 
 
 if __name__ == "__main__":
-    run_test()
+    run_eq_test()

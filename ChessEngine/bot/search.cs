@@ -177,7 +177,7 @@ public class Search {
         if (timeEnded) return 0;
 
         // outcome
-        //if (CheckRepetitionDraw()) return 0;
+        if (CheckRepetitionDraw()) return 0;
         //if ((Board.clocks & 0xFFFF) >= 100) return 0;
 
         // transposition tables

@@ -18,7 +18,9 @@ Version 2:
 - *2.4: re-add accessing, but remove the exact bound code for the flags
 - *2.5: test if iterative deepening is the cause of the bug 
 - ?2.6: detects repetition and 50 move rule
-- 2.7: bugfixes
+- ?2.7: bugfixes (broken)
+- 2.8: revert and rest bugfix and retest
+
 */
 
 public class Program {
