@@ -15,7 +15,6 @@ public partial class Board {
     public static Stack<byte> castlingAvailabilityHistory = new Stack<byte>();
     public static Stack<Move> moveHistory = new Stack<Move>();
     public static Stack<ulong> zHashHistory = new Stack<ulong>();
-    //public static Stack<ulong> repetitionHistory = new Stack<ulong>();
 
     // first 16 bits for fullmove clock
     // second 16 bits for halfmove clock

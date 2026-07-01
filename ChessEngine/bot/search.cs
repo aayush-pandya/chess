@@ -63,7 +63,7 @@ public class Search {
                 bestMove = move;
                 bestEval = eval;
             }
-            alpha = Math.Max(alpha, bestEval);
+            alpha = Math.Max(alpha, eval);
 
             if (beta <= alpha) {
                 break;
@@ -85,6 +85,7 @@ public class Search {
 
         for (int depth = 1;; depth++) {
             Move selectedMove = SelectMove(pieceColor, depth);
+            //Console.WriteLine("Eval: " + lastEval);
             if (timeEnded) {
                 depthReached = depth - 1;
                 break;
@@ -178,7 +179,7 @@ public class Search {
 
         // outcome
         if (CheckRepetitionDraw()) return 0;
-        //if ((Board.clocks & 0xFFFF) >= 100) return 0;
+        if ((Board.clocks & 0xFFFF) >= 100) return 0;
 
         // transposition tables
         TTFlag tFlag = TTUpper;

@@ -372,9 +372,6 @@ public static class LegalityChecker {
 	}
 
 	public static GameEnd DetermineOutcome(Board boardClass, int pieceColor) {
-		//if ((Board.clocks >> 16) >= 150) return SeventyFiveMoveRule;
-		// if ((Board.clocks >> 16) >= 100) return FiftyMoveRule;
-
 		int numLegalMoves = GenerateAllLegalMoves(boardClass, pieceColor).Count;
 		bool inCheck = IsInCheck(boardClass, pieceColor);
 
@@ -382,9 +379,6 @@ public static class LegalityChecker {
 			if (inCheck) return Checkmate;
 			else return Stalemate;
 		}
-		// else if (CheckRepetitionDraw()) {
-		// 	return ThreefoldRepetition;
-		// }
 
 		return Ongoing;
 	}

@@ -4,8 +4,8 @@ import chess.pgn
 import random
 import time
 
-engine1path = "Engines/ChessEngineV2-8T"
-engine2path = "Engines/ChessEngineV2-5"
+engine1path = "Engines/ChessEngineV1"
+engine2path = "Engines/ChessEngineV2-4"
 
 def get_opening():
     with open("equal_positions.txt", "r") as file:
@@ -117,8 +117,8 @@ def run_test(num_times=50, time_s=0.1):
 
 def run_eq_test(num_openings=50, time_s=0.1):
     board = chess.Board()
-    engine1 = chess.engine.SimpleEngine.popen_uci(engine1path)
-    engine2 = chess.engine.SimpleEngine.popen_uci(engine2path)
+    # engine1 = chess.engine.SimpleEngine.popen_uci(engine1path)
+    # engine2 = chess.engine.SimpleEngine.popen_uci(engine2path)
 
     # engine variables
     engine1name = engine1path.split("/")[-1]
@@ -132,6 +132,8 @@ def run_eq_test(num_openings=50, time_s=0.1):
 
     for i in range(num_openings):
         # round 1
+        engine1 = chess.engine.SimpleEngine.popen_uci(engine1path)
+        engine2 = chess.engine.SimpleEngine.popen_uci(engine2path)
         if True:
             start_time = time.perf_counter()
             moves = 0
@@ -168,7 +170,12 @@ def run_eq_test(num_openings=50, time_s=0.1):
 
             print(f"Engine 1: {engine1wins}\tEngine2:{engine2wins}\tDraws: {draws}")
         
-        # round 2
+                # round 2
+        engine1.quit()
+        engine2.quit()
+
+        engine1 = chess.engine.SimpleEngine.popen_uci(engine1path)
+        engine2 = chess.engine.SimpleEngine.popen_uci(engine2path)
         if True:
             start_time = time.perf_counter()
             moves = 0
@@ -204,9 +211,8 @@ def run_eq_test(num_openings=50, time_s=0.1):
                 draws += 1
 
             print(f"Engine 1: {engine1wins}\tEngine2:{engine2wins}\tDraws: {draws}")
-    
-    engine1.quit()
-    engine2.quit()
+        engine1.quit()
+        engine2.quit()
 
     print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
     print("Overall result: ")
