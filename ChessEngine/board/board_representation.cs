@@ -28,7 +28,7 @@ public partial class Board {
 
     public static ulong zobristHash = 0;
 
-    public Board() {
+    static Board() {
         board = new int[64];
     }
 

@@ -185,7 +185,6 @@ def run_eq_test(num_openings=50, time_s=0.1):
             print(f"{engine2name} as white {engine1name} as black")
 
             board.reset()
-            opening = get_opening()
             board.set_fen(opening)
             print(f"Opening: {opening}")
             print("Starting game...")
