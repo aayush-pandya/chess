@@ -4,8 +4,8 @@ import chess.pgn
 import random
 import time
 
-engine1path = "Engines/ChessEngineV1"
-engine2path = "Engines/ChessEngineV2-4"
+engine1path = "Engines/ChessEngineV2-4"
+engine2path = "Engines/ChessEngineV3-1"
 
 def get_opening():
     with open("equal_positions.txt", "r") as file:
@@ -221,4 +221,4 @@ def run_eq_test(num_openings=50, time_s=0.1):
 
 
 if __name__ == "__main__":
-    run_eq_test()
+    run_eq_test(time_s=0.05)

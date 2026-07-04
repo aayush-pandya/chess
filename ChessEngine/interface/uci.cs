@@ -14,6 +14,12 @@ public class UCIInterpreter {
     public ChessBot bot;
 
     private bool isWebTest;
+    //r2qk2r/pp1nbppp/2p2n2/3pp3/3P4/2NBPP1P/PPP2P2/R1BQ1RK1 w kq - 2 9
+
+    /*
+    equal eval test: r6R/1kp5/1p4p1/1P4P1/1p4p1/1P4P1/5PK1/r6R w - - 0 1
+    not equal (equal material) eval test: r6R/1kp3p1/1p4P1/1P6/1p4p1/1P4P1/5PK1/r6R w - - 0 1
+    */
 
     public UCIInterpreter() {
         board = new Board();
@@ -44,13 +50,13 @@ public class UCIInterpreter {
                 case "go":
                     ParseGo(receivedUCI);
                     break;
-                case "d":
-                    PrintBoard();
-                    break;
 
                 // manual input (custom)
                 case "webtest":
                     isWebTest = true;
+                    break;
+                case "q":
+                    ParseQ(receivedUCI);
                     break;
             }
             if (isWebTest) break;
@@ -100,6 +106,38 @@ public class UCIInterpreter {
             Move botMove = bot.SelectMove();
             board.MakeMove(botMove);
             Console.WriteLine("bestmove " + MoveToUCI(botMove));
+        }
+    }
+
+    public void ParseQ(string input) {
+        string[] sections = input.Split(" ");
+
+        if (sections[1] == "eval") {
+            if (sections[2] == "static") { // static eval at pos
+                Console.WriteLine(bot.GetStaticEval());
+            }
+            else { // searched eval
+                try {
+                    Console.WriteLine(bot.GetEval(int.Parse(sections[2])));
+                }
+                catch {
+                    Console.WriteLine($"no eval type for '{sections[2]}'");
+                }
+            }
+        }
+        else if (sections[1] == "d") {
+            PrintBoard();
+        }
+        else if (sections[1] == "get") {
+            
+        }
+        else if (sections[1] == "set") {
+            /*
+            settings:
+            gametype [normal, ...]
+            eprint
+            bongcloud
+            */
         }
     }
 

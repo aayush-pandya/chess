@@ -85,7 +85,6 @@ public class Search {
 
         for (int depth = 1;; depth++) {
             Move selectedMove = SelectMove(pieceColor, depth);
-            //Console.WriteLine("Eval: " + lastEval);
             if (timeEnded) {
                 depthReached = depth - 1;
                 break;

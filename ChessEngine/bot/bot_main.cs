@@ -29,6 +29,16 @@ public class ChessBot {
         return moveSearcher.SelectMoveIteratively(pieceColor);
     }
 
+    public int GetEval(int searchTime = 500) {
+        moveSearcher.SetTime(searchTime);
+        moveSearcher.SelectMoveIteratively(pieceColor);
+        return moveSearcher.lastEval;
+    }
+
+    public int GetStaticEval() {
+        return moveEvaluater.EvaluateBoard();
+    }
+
     public void Reset() {
         moveEvaluater.ResetNumPositionsEvaluated();
         moveSearcher.Reset();
